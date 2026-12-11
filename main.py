@@ -1361,12 +1361,12 @@ class MainWindow(QMainWindow):
 
         act_home = QAction("Ir para o Início", self)
         act_home.setShortcut(QKeySequence("Ctrl+H"))
-        act_home.triggered.connect(lambda: self.run_js("switchView('home')"))
+        act_home.triggered.connect(lambda: self.go_view("home"))
         menu.addAction(act_home)
 
         act_dashboard = QAction("Abrir Dashboard", self)
         act_dashboard.setShortcut(QKeySequence("Ctrl+D"))
-        act_dashboard.triggered.connect(lambda: self.run_js("switchView('dashboard')"))
+        act_dashboard.triggered.connect(lambda: self.go_view("dashboard"))
         menu.addAction(act_dashboard)
 
         menu.addSeparator()
@@ -1462,6 +1462,27 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------
     def run_js(self, code: str):
         self.web_view.page().runJavaScript(code)
+
+    def _on_app_page(self) -> bool:
+        """True quando a janela mostra o app (site/index.html), e não uma
+        página informativa (Aprender, Sobre, Termos...) nem o offline.html."""
+        u = self.web_view.url()
+        if not u.isLocalFile():
+            return False
+        current = os.path.normcase(os.path.abspath(u.toLocalFile()))
+        index = os.path.normcase(os.path.abspath(os.path.join(site_dir(), "index.html")))
+        return current == index
+
+    def go_view(self, view: str):
+        """Vai para uma aba do app. Se a janela estiver numa página informativa
+        (ex.: Aprender), volta antes para o index.html -- o switchView só existe lá."""
+        if self._on_app_page():
+            self.run_js("switchView(%s)" % json.dumps(view))
+            return
+        target = site_index_url()
+        if view != "home":
+            target.setFragment(view)
+        self.web_view.setUrl(target)
 
     def go_back(self):
         if self.web_view.page().history().canGoBack():
