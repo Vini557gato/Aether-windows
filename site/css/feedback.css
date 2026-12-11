@@ -2,7 +2,7 @@
 .fb-launcher{
   position:fixed; right:1rem; bottom:1rem; z-index:45; display:flex; align-items:center; gap:.45rem;
   padding:.5rem .8rem; border-radius:999px; background:var(--surface); border:1px solid var(--border2);
-  color:var(--sub); font:600 .72rem 'IBM Plex Sans',sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.35);
+  color:var(--sub); font:600 .72rem 'Instrument Sans',sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.35);
   transition:color .15s, border-color .15s;
 }
 .fb-launcher:hover{ color:var(--green); border-color:rgba(var(--accent-rgb),.5); }
@@ -23,13 +23,13 @@
 .fb-modal h3{ font-size:1.1rem; margin-bottom:.25rem; }
 .fb-sub{ font-size:.74rem; color:var(--sub); line-height:1.5; margin-bottom:1rem; }
 .fb-types{ display:grid; grid-template-columns:repeat(3,1fr); gap:.35rem; margin-bottom:.9rem; }
-.fb-types button{ display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:.6rem .3rem; border-radius:9px; border:1px solid var(--border2); background:var(--surface); color:var(--sub); font:600 .68rem 'IBM Plex Sans',sans-serif; transition:all .15s; }
+.fb-types button{ display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:.6rem .3rem; border-radius:9px; border:1px solid var(--border2); background:var(--surface); color:var(--sub); font:600 .68rem 'Instrument Sans',sans-serif; transition:all .15s; }
 .fb-types button.on{ color:var(--green); border-color:rgba(var(--accent-rgb),.55); background:rgba(var(--accent-rgb),.09); }
-.fb-l{ display:block; font:500 .62rem 'IBM Plex Mono',monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--sub); margin:.8rem 0 .35rem; }
-#fb-area,#fb-text{ width:100%; background:var(--surface); border:1px solid var(--border2); border-radius:8px; color:var(--text); font:400 .82rem 'IBM Plex Sans',sans-serif; padding:.6rem .7rem; outline:none; }
+.fb-l{ display:block; font:500 .62rem 'Geist Mono',monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--sub); margin:.8rem 0 .35rem; }
+#fb-area,#fb-text{ width:100%; background:var(--surface); border:1px solid var(--border2); border-radius:8px; color:var(--text); font:400 .82rem 'Instrument Sans',sans-serif; padding:.6rem .7rem; outline:none; }
 #fb-area:focus,#fb-text:focus{ border-color:var(--green); }
 #fb-text{ resize:vertical; min-height:110px; line-height:1.5; }
-.fb-count{ text-align:right; font:400 .58rem 'IBM Plex Mono',monospace; color:var(--sub); margin-top:.25rem; }
+.fb-count{ text-align:right; font:400 .58rem 'Geist Mono',monospace; color:var(--sub); margin-top:.25rem; }
 .fb-check{ display:flex; align-items:flex-start; gap:.5rem; margin-top:.7rem; font-size:.72rem; color:var(--sub); line-height:1.4; }
 .fb-check input{ margin-top:.15rem; accent-color:var(--green); }
 .fb-check b{ color:var(--text); font-weight:500; word-break:break-all; }

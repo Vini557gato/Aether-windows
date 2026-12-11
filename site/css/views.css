@@ -101,7 +101,7 @@
 
     /* ── ad components ── */
     .ad-tag {
-      font-family: 'IBM Plex Mono', monospace; font-size: .55rem;
+      font-family: 'Geist Mono', monospace; font-size: .55rem;
       letter-spacing: .1em; text-transform: uppercase; color: var(--sub);
       border: 1px solid var(--border2); border-radius: 4px;
       padding: .15rem .4rem; width: fit-content;
@@ -112,7 +112,7 @@
       gap: .4rem; border: 1px dashed var(--border2); border-radius: 8px;
       color: var(--sub); font-size: .7rem; text-align: center; padding: 1rem;
     }
-    .ad-placeholder-size { font-family: 'IBM Plex Mono', monospace; font-size: .6rem; opacity: .7; }
+    .ad-placeholder-size { font-family: 'Geist Mono', monospace; font-size: .6rem; opacity: .7; }
 
     .feed-ads {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: .7rem;
@@ -128,13 +128,13 @@
     .feed-ad-logo {
       width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .75rem;
-      color: #060a0e;
+      font-family: 'Geist Mono', monospace; font-weight: 700; font-size: .75rem;
+      color: #080a14;
     }
     .feed-ad-name { font-size: .82rem; font-weight: 600; color: var(--text); }
     .feed-ad-tagline { font-size: .68rem; color: var(--sub); line-height: 1.4; flex: 1; }
     .feed-ad-cta {
-      align-self: flex-start; font-family: 'IBM Plex Sans', sans-serif;
+      align-self: flex-start; font-family: 'Instrument Sans', sans-serif;
       font-size: .68rem; font-weight: 600; color: var(--green);
       background: rgba(var(--accent-rgb),.08); border: 1px solid rgba(var(--accent-rgb),.25);
       border-radius: 6px; padding: .35rem .7rem; cursor: pointer;
@@ -161,6 +161,6 @@
     .mover-symbol.mover-name { } /* alias target for hover */
     .mover-cat { font-size: .62rem; color: var(--sub); }
     .mover-right { text-align: right; }
-    .mover-price { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; color: var(--text); }
-    .mover-change { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; }
+    .mover-price { font-family: 'Geist Mono', monospace; font-size: .75rem; color: var(--text); }
+    .mover-change { font-family: 'Geist Mono', monospace; font-size: .68rem; }
 

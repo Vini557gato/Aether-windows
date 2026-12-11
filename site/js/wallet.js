@@ -259,7 +259,7 @@ function renderPortfolio(){
     const startValue = sessionStartValueOf(symbol);
     const diff = currentValue - startValue;
     const pct = startValue > 0 ? (diff / startValue) * 100 : (currentValue > 0 ? 100 : 0);
-    const color = diff >= 0 ? 'var(--green)' : 'var(--red)';
+    const color = diff >= 0 ? 'var(--up)' : 'var(--red)';
     return `
       <tr>
         <td>
@@ -271,10 +271,10 @@ function renderPortfolio(){
             </div>
           </div>
         </td>
-        <td style="font-family:'IBM Plex Mono',monospace">${h.qty}</td>
-        <td style="font-family:'IBM Plex Mono',monospace">R$ ${fmt(avgPrice)}</td>
-        <td style="font-family:'IBM Plex Mono',monospace">R$ ${fmt(price)}</td>
-        <td style="font-family:'IBM Plex Mono',monospace;color:${color}">${diff >= 0 ? '+' : ''}R$ ${fmt(Math.abs(diff))} (${pct >= 0 ? '+' : ''}${fmt(pct)}%)</td>
+        <td style="font-family:'Geist Mono',monospace">${h.qty}</td>
+        <td style="font-family:'Geist Mono',monospace">R$ ${fmt(avgPrice)}</td>
+        <td style="font-family:'Geist Mono',monospace">R$ ${fmt(price)}</td>
+        <td style="font-family:'Geist Mono',monospace;color:${color}">${diff >= 0 ? '+' : ''}R$ ${fmt(Math.abs(diff))} (${pct >= 0 ? '+' : ''}${fmt(pct)}%)</td>
         <td style="text-align:right">
           <button class="market-buy-btn" onclick="openTrade('${symbol}')">Negociar</button>
         </td>
@@ -288,7 +288,7 @@ function renderPortfolio(){
     const avgPrice = Number.isFinite(h.avgPrice) ? h.avgPrice : 0;
     const diff = (price - avgPrice) * h.qty;
     const pct = avgPrice > 0 ? ((price - avgPrice) / avgPrice) * 100 : 0;
-    const color = diff >= 0 ? 'var(--green)' : 'var(--red)';
+    const color = diff >= 0 ? 'var(--up)' : 'var(--red)';
     return `
       <div class="market-card">
         <div class="market-card-top">
@@ -365,13 +365,13 @@ function renderHistory(){
     const dateStr = isNaN(date) ? '—' : date.toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
     return `
       <tr>
-        <td style="font-family:'IBM Plex Mono',monospace">${o.symbol}</td>
+        <td style="font-family:'Geist Mono',monospace">${o.symbol}</td>
         <td><span class="pill ${o.side === 'buy' ? 'buy' : 'sell'}">${o.side === 'buy' ? 'COMPRA' : 'VENDA'}</span></td>
         <td>${o.qty}</td>
-        <td style="font-family:'IBM Plex Mono',monospace">R$ ${fmt(o.price)}</td>
-        <td style="font-family:'IBM Plex Mono',monospace">R$ ${fmt(o.total)}</td>
+        <td style="font-family:'Geist Mono',monospace">R$ ${fmt(o.price)}</td>
+        <td style="font-family:'Geist Mono',monospace">R$ ${fmt(o.total)}</td>
         <td style="color:var(--sub)">—</td>
-        <td style="color:var(--sub);font-family:'IBM Plex Mono',monospace;font-size:.68rem">${dateStr}</td>
+        <td style="color:var(--sub);font-family:'Geist Mono',monospace;font-size:.68rem">${dateStr}</td>
       </tr>`;
   }).join('');
 

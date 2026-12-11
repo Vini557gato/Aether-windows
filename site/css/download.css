@@ -34,7 +34,7 @@
 }
 .download-platform.available:hover{
   border-color: var(--green);
-  background: rgba(0,229,122,.06);
+  background: rgba(var(--accent-rgb),.06);
   transform: translateY(-1px);
 }
 .download-platform.available:active{ transform: scale(.98); }
@@ -56,7 +56,7 @@
 
 .dl-info{ flex: 1; min-width: 0; }
 .dl-name{
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: .86rem; font-weight: 600; color: var(--text);
 }
 .dl-desc{
@@ -70,7 +70,7 @@
 
 .dl-badge{
   flex-shrink: 0;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: .62rem; letter-spacing: .03em;
   color: var(--sub);
   background: var(--card);

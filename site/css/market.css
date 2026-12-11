@@ -1,0 +1,70 @@
+    /* ═══════════════════════════════
+       MARKET VIEW
+    ═══════════════════════════════ */
+    .market-toolbar {
+      display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+    }
+    .market-search {
+      flex: 1; min-width: 220px; display: flex; align-items: center; gap: .5rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: .55rem .8rem; color: var(--sub);
+    }
+    .market-search input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: .8rem;
+    }
+    .market-filters { display: flex; gap: .4rem; }
+    .market-filter {
+      font-family: 'IBM Plex Sans', sans-serif; font-size: .72rem; font-weight: 600;
+      color: var(--sub); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: .5rem .85rem; cursor: url('../link.cur'), pointer; transition: all .15s;
+      white-space: nowrap;
+    }
+    .market-filter:hover { border-color: var(--border2); color: var(--text); }
+    .market-filter.active { background: rgba(var(--accent-rgb),.1); border-color: rgba(var(--accent-rgb),.35); color: var(--green); }
+    .market-refresh {
+      width: 36px; height: 36px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--sub); cursor: url('../link.cur'), pointer; transition: all .2s;
+    }
+    .market-refresh:hover { color: var(--green); border-color: rgba(var(--accent-rgb),.35); }
+    .market-refresh.spinning svg { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .market-note {
+      font-size: .7rem; color: var(--sub); display: none;
+      border: 1px solid var(--border2); border-radius: 8px; padding: .55rem .8rem;
+      background: var(--surface);
+    }
+    .market-note.show { display: block; }
+    .market-note strong { color: var(--text); }
+
+    .market-table-wrap { overflow-x: auto; }
+    .market-table tbody tr { cursor: default; }    .market-asset-cell { display: flex; align-items: center; gap: .6rem; }
+    .market-asset-icon {
+      width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .65rem; color: #060a0e;
+    }
+    .market-asset-symbol { font-weight: 600; color: var(--text); font-size: .8rem; }
+    .market-asset-fullname { font-size: .65rem; color: var(--sub); }
+    .market-cat-pill {
+      font-family: 'IBM Plex Mono', monospace; font-size: .6rem; text-transform: uppercase; letter-spacing: .06em;
+      border-radius: 5px; padding: .2rem .5rem; display: inline-block;
+    }
+    .market-cat-pill.acao { background: rgba(var(--accent-rgb),.08); color: var(--green); border: 1px solid rgba(var(--accent-rgb),.2); }
+    .market-cat-pill.cripto { background: rgba(255,184,0,.08); color: #ffb800; border: 1px solid rgba(255,184,0,.2); }
+    .market-buy-btn {
+      font-family: 'IBM Plex Sans', sans-serif; font-size: .72rem; font-weight: 600;
+      background: var(--green); color: #060a0e; border: none; border-radius: 6px;
+      padding: .42rem .9rem; cursor: url('../link.cur'), pointer; transition: background .2s;
+    }
+    .market-buy-btn:hover { background: var(--green2); }
+    .market-chat-btn {
+      width: 30px; height: 30px; border-radius: 6px; flex-shrink: 0; margin-left: .4rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border); color: var(--sub);
+      cursor: url('../link.cur'), pointer; transition: all .15s;
+    }
+    .market-chat-btn:hover { color: var(--green); border-color: rgba(var(--accent-rgb),.35); }
+

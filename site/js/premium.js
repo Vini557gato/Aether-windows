@@ -41,7 +41,7 @@ const PREMIUM_COLOR_PRESETS = ['#f5c542', '#ff6b9d', '#9b5cff', '#2ee6d6', '#ff7
 // Recursos listados no popup. status: 'now' (já funciona) | 'soon' (em breve)
 const PREMIUM_FEATURES = [
   { name: 'Sem anúncios',                     free: 'Com anúncios', pro: 'Nenhum',   status: 'now'  },
-  { name: 'Cores exclusivas do app',          free: '—',            pro: 'Incluído', status: 'now'  },
+  { name: 'Cor personalizada + cores exclusivas', free: '—',        pro: 'Incluído', status: 'now'  },
   { name: 'Selo de apoiador',                 free: '—',            pro: 'Incluído', status: 'now'  },
   { name: 'Sandbox com dados manipuláveis',   free: '—',            pro: 'Incluído', status: 'now'  },
   { name: 'Relatórios avançados + exportação',free: '—',            pro: 'Incluído', status: 'now'  },
@@ -65,15 +65,15 @@ const Premium = (function(){
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-  const LOCK  = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
   // ── estado da interface ───────────────────────────────────────────────
   function apply(){
     const on = isActive();
     document.body.classList.toggle('is-premium', on);
 
-    // se perdeu o Premium, volta ao verde padrão caso estivesse numa cor exclusiva
-    if(S.loaded && !on && typeof currentCustomColor !== 'undefined' && isPremiumColor(currentCustomColor)){
+    // cor personalizada é PRO: se não tem (ou perdeu) o Premium, volta ao verde padrão
+    if(S.loaded && !on && typeof customColorEnabled !== 'undefined' && (customColorEnabled || isPremiumColor(currentCustomColor))){
+      customColorEnabled = false;
       currentCustomColor = '#00e57a';
       if(typeof applyAccentState === 'function') applyAccentState();
     }
@@ -83,7 +83,6 @@ const Premium = (function(){
 
     const pill = $('prem-pill'); if(pill) pill.style.display = on ? '' : 'none';
     const lbl  = $('prem-menu-label'); if(lbl) lbl.textContent = on ? 'Meu plano Premium' : 'Aether Premium';
-    document.querySelectorAll('.prem-swatch').forEach(b => b.classList.toggle('locked', !on));
     renderModal();
   }
 
@@ -95,30 +94,9 @@ const Premium = (function(){
   }
   function reset(){ S.until = null; S.plan = null; S.loaded = false; apply(); }
 
-  // ── cores exclusivas ──────────────────────────────────────────────────
-  function buildPremiumSwatches(){
-    const wrap = $('premium-swatches');
-    if(!wrap || wrap.children.length) return;
-    PREMIUM_COLOR_PRESETS.forEach(hex => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'custom-swatch prem-swatch locked';
-      b.dataset.color = hex;
-      b.style.background = hex;
-      b.title = 'Cor exclusiva Premium';
-      b.innerHTML = `<span class="prem-swatch-lock">${LOCK}</span>`;
-      b.onclick = () => {
-        if(!require('palette')) return;
-        if(typeof customColorEnabled !== 'undefined' && !customColorEnabled && typeof toggleCustomColor === 'function') toggleCustomColor(true);
-        selectCustomColor(hex);
-      };
-      wrap.appendChild(b);
-    });
-  }
-
   // ── popup de planos ───────────────────────────────────────────────────
   const REASONS = {
-    palette: 'Essa cor é exclusiva do Premium.',
+    palette: 'A cor personalizada é exclusiva do Premium.',
     ads:     'Quer navegar sem anúncios?',
     sandbox: 'O Sandbox é exclusivo do Premium.',
     report:  'O Relatório avançado é exclusivo do Premium.',
@@ -224,8 +202,8 @@ const Premium = (function(){
     apply();
   }
 
-  document.addEventListener('DOMContentLoaded', () => { buildPremiumSwatches(); apply(); });
-  if(document.readyState !== 'loading'){ buildPremiumSwatches(); apply(); }
+  document.addEventListener('DOMContentLoaded', () => { apply(); });
+  if(document.readyState !== 'loading'){ apply(); }
 
   return { isActive, isPremiumColor, setFromProfile, reset, openModal, closeModal, bgClose, require, pick, checkout, devToggle };
 })();

@@ -100,8 +100,8 @@ function renderAssetChart(){
         label: symbol,
         type: 'candlestick',
         data: candles.map((c, i) => ({ x: labels[i], o: c.o, h: c.h, l: c.l, c: c.c })),
-        color: { up: '#00e57a', down: '#ff5c5c', unchanged: '#5a6478' },
-        borderColor: { up: '#00e57a', down: '#ff5c5c', unchanged: '#5a6478' },
+        color: { up: '#3ee0a1', down: '#ff6b81', unchanged: '#7f86a8' },
+        borderColor: { up: '#3ee0a1', down: '#ff6b81', unchanged: '#7f86a8' },
       },
       {
         label: `Média móvel (${Math.min(SMA_PERIOD, candles.length)})`,
@@ -121,8 +121,8 @@ function renderAssetChart(){
     maintainAspectRatio: false,
     animation: false,
     scales: {
-      x: { type: 'category', ticks: { color: '#5a6478', maxRotation: 0, autoSkip: true, font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.04)' } },
-      y: { ticks: { color: '#5a6478', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.04)' } },
+      x: { type: 'category', ticks: { color: '#7f86a8', maxRotation: 0, autoSkip: true, font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.04)' } },
+      y: { ticks: { color: '#7f86a8', font: { size: 9 } }, grid: { color: 'rgba(255,255,255,.04)' } },
     },
     plugins: {
       legend: { labels: { color: '#8891a3', font: { size: 10 } } },

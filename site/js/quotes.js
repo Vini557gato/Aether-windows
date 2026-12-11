@@ -389,7 +389,7 @@ function renderMarketList(){
     const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? '—' : '...');
     const chg = d && d.changePct != null ? d.changePct : null;
     const chgStr = chg == null ? '—' : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
-    const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--green)' : 'var(--red)');
+    const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--up)' : 'var(--red)');
     return `
       <tr>
         <td>
@@ -401,8 +401,8 @@ function renderMarketList(){
             </div>
           </div>
         </td>
-        <td style="font-family:'IBM Plex Mono',monospace">${price}</td>
-        <td style="font-family:'IBM Plex Mono',monospace;color:${chgColor}">${chgStr}</td>
+        <td style="font-family:'Geist Mono',monospace">${price}</td>
+        <td style="font-family:'Geist Mono',monospace;color:${chgColor}">${chgStr}</td>
         <td><span class="market-cat-pill ${a.cat}">${a.cat === 'acao' ? 'Ação' : 'Cripto'}</span><span class="risk-pill ${a.risk}">${RISK_LABELS[a.risk] || ''}</span></td>
         <td style="text-align:right;white-space:nowrap">
           <button class="market-buy-btn" ${d?.price == null ? 'disabled style="opacity:.4;cursor:not-allowed"' : ''} onclick="openTrade('${a.symbol}')">Investir</button>
@@ -420,7 +420,7 @@ function renderMarketList(){
       const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? '—' : '...');
       const chg = d && d.changePct != null ? d.changePct : null;
       const chgStr = chg == null ? '—' : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
-      const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--green)' : 'var(--red)');
+      const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--up)' : 'var(--red)');
       return `
         <div class="market-card">
           <div class="market-card-top">
@@ -464,7 +464,7 @@ function renderHomeMovers(){
 
   el.innerHTML = list.map(a => {
     const chg = a.d.changePct ?? 0;
-    const color = chg >= 0 ? 'var(--green)' : 'var(--red)';
+    const color = chg >= 0 ? 'var(--up)' : 'var(--red)';
     return `
       <div class="mover-row" onclick="switchView('market')">
         <div class="mover-left">

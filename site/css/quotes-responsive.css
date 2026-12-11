@@ -25,8 +25,8 @@
     .market-card-symbol { font-weight: 700; font-size: .85rem; color: var(--text); }
     .market-card-name { font-size: .65rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .market-card-price-block { text-align: right; flex-shrink: 0; }
-    .market-card-price { font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: var(--text); }
-    .market-card-change { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; margin-top: .15rem; }
+    .market-card-price { font-family: 'Geist Mono', monospace; font-size: .82rem; color: var(--text); }
+    .market-card-change { font-family: 'Geist Mono', monospace; font-size: .68rem; margin-top: .15rem; }
     .market-card-bottom { display: flex; align-items: center; gap: .5rem; }
     .market-card-bottom .market-cat-pill { margin-right: auto; }
     .market-card-bottom .market-buy-btn { flex: 1; text-align: center; padding: .55rem; }

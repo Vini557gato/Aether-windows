@@ -21,6 +21,8 @@
 
 const VIEW_LOADING_MIN_MS = 0500; // "de 2 a ∞", conforme o sistema
 
+const VIEW_LOADING_MAX_MS = 8000; // teto: depois disso o loading some mesmo sem os dados
+let _viewLoadingMaxTimer = null;
 let _viewLoadingEl    = null;
 let _viewLoadingDepth = 0; // troca de aba rápida demais não fecha a tela cedo
 
@@ -29,9 +31,13 @@ function ensureViewLoadingEl(){
   const el = document.createElement('div');
   el.id = 'view-loading-overlay';
   el.className = 'view-loading-overlay';
+  // estilos essenciais INLINE: se view-loading.css falhar/atrasar/vier do cache antigo, o loading
+  // não vira um anel gigante solto no fim da página (e nunca fica visível sem o JS mandar)
+  el.style.cssText = 'position:fixed;inset:0;z-index:58;display:flex;align-items:center;justify-content:center;' +
+    'background:rgba(8,10,18,.78);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,visibility 0s linear .15s;';
   el.innerHTML =
   '<div class="view-loading-box">' +
-    '<img src="loading.gif" class="view-loading-gif" alt="Carregando">' +
+    '<img src="loading.gif" class="view-loading-gif" alt="Carregando" width="88" height="88" style="display:block;width:88px;height:88px;object-fit:contain">' +
   '</div>';
   document.body.appendChild(el);
   _viewLoadingEl = el;
@@ -42,6 +48,10 @@ async function showViewLoading(){
   _viewLoadingDepth++;
   const el = ensureViewLoadingEl();
   el.classList.add('open');
+  el.style.opacity = '1'; el.style.visibility = 'visible'; el.style.pointerEvents = 'all'; el.style.transition = 'opacity .15s ease';
+  // teto de segurança: se a aba nunca terminar de carregar, o loading não trava a tela para sempre
+  clearTimeout(_viewLoadingMaxTimer);
+  _viewLoadingMaxTimer = setTimeout(() => { _viewLoadingDepth = 1; hideViewLoading(); }, VIEW_LOADING_MAX_MS);
 
   if(window.setBusyCursor) setBusyCursor(true);
 }
@@ -50,7 +60,12 @@ function hideViewLoading(){
   _viewLoadingDepth = Math.max(0, _viewLoadingDepth - 1);
   if(_viewLoadingDepth > 0) return; // ainda tem outra troca "empilhada" rolando
 
-  if(_viewLoadingEl) _viewLoadingEl.classList.remove('open');
+  clearTimeout(_viewLoadingMaxTimer);
+  if(_viewLoadingEl){
+    _viewLoadingEl.classList.remove('open');
+    _viewLoadingEl.style.opacity = '0'; _viewLoadingEl.style.pointerEvents = 'none';
+    _viewLoadingEl.style.transition = 'opacity .15s ease, visibility 0s linear .15s'; _viewLoadingEl.style.visibility = 'hidden';
+  }
   if(window.setBusyCursor) setBusyCursor(false);
 }
 

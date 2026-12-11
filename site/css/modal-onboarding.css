@@ -40,7 +40,7 @@
 
     .slide-icon { margin-bottom: .85rem; animation: slideIn .4s cubic-bezier(.22,1,.36,1) both; }
     .slide-tag {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .63rem; color: var(--green);
       letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem;
       animation: slideIn .4s cubic-bezier(.22,1,.36,1) .05s both;

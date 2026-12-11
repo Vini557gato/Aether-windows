@@ -1,4 +1,4 @@
-const phrases = ['executar estratégia.algo --live','analisar portfólio --realtime','otimizar retorno --risco=baixo'];
+const phrases = ['cotações reais de ações da B3','criptomoedas, 24 horas por dia','estratégias que operam sozinhas','metas diárias e ranking'];
 const typedEl = document.getElementById('typed');
 const ctaEl   = document.getElementById('cta');
 const statsEl = document.getElementById('stats');
@@ -14,9 +14,9 @@ async function whileVisible(){
 async function type(s){ for(const c of s){ await whileVisible(); typedEl.textContent+=c; await sleep(38+Math.random()*20); } }
 async function erase(){ while(typedEl.textContent.length){ await whileVisible(); typedEl.textContent=typedEl.textContent.slice(0,-1); await sleep(18); } }
 async function landingLoop(){
-  await sleep(600); await type(phrases[0]);
-  await sleep(900); ctaEl.classList.add('show');
-  await sleep(300); statsEl.classList.add('show');
+  ctaEl.classList.add('show');
+  await sleep(250); statsEl.classList.add('show');
+  await sleep(350); await type(phrases[0]);
   await sleep(1800); pi=1;
   while(true){ await erase(); await sleep(300); await type(phrases[pi%phrases.length]); pi++; await sleep(2400); }
 }

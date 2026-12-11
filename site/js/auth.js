@@ -170,11 +170,11 @@ function checkStrengthFor(pass, barId, fillId, labelId){
   if(/[^A-Za-z0-9]/.test(pass)) score++;
 
   const levels = [
-    { w:'20%', color:'#ff4d6a', text:'Fraca' },
+    { w:'20%', color:'#ff6b81', text:'Fraca' },
     { w:'40%', color:'#ff914d', text:'Razoável' },
     { w:'60%', color:'#e3b341', text:'Média' },
     { w:'80%', color:'#58c97a', text:'Boa' },
-    { w:'100%',color:'#00e57a', text:'Forte' },
+    { w:'100%',color:'#3ee0a1', text:'Forte' },
   ];
   const lvl = levels[Math.min(score, 4)];
   fill.style.width      = lvl.w;

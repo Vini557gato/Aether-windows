@@ -241,12 +241,12 @@ function equityPalette(chart){
   const lastPt = ds && ds.length ? ds[ds.length - 1] : null;
   const last = lastPt ? lastPt.y : equityData[equityData.length - 1];
   const up = !Number.isFinite(last) || last >= (chart && chart.$base != null ? chart.$base : sessionBaselineEquity());
-  let rgb = '0,229,122';
+  let rgb = '62,224,161';
   if(up && typeof getComputedStyle === 'function'){
-    const v = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb');
+    const v = getComputedStyle(document.body).getPropertyValue('--up-rgb');
     if(v && v.trim()) rgb = v.trim();
   } else if(!up){
-    rgb = '255,77,106';
+    rgb = '255,107,129';
   }
   return { up, rgb, main: `rgb(${rgb})` };
 }
@@ -295,7 +295,7 @@ const moveMarkers = {
       const p = pts[i];
       if(!m || !p) return;
       const up = m.delta > 0;
-      const rgb = up ? '0,229,122' : '255,77,106';
+      const rgb = up ? '62,224,161' : '255,107,129';
       const dir = up ? -1 : 1;
       const y0 = p.y + dir * 11;
       // pontinho sobre a linha
@@ -310,7 +310,7 @@ const moveMarkers = {
       // rótulo só no maior movimento da janela
       if(i === topIdx){
         const txt = (chart.$range === '1D' ? fmtClock(m.t) : fmtStamp(m.t)) + '  ' + (up ? '+' : '−') + 'R$ ' + Math.abs(m.delta).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
-        ctx.font = '600 9px "IBM Plex Mono", monospace';
+        ctx.font = '600 9px "Geist Mono", monospace';
         ctx.textAlign = 'center'; ctx.textBaseline = up ? 'bottom' : 'top';
         const w = ctx.measureText(txt).width / 2;
         const x = Math.min(Math.max(p.x, chartArea.left + w + 2), chartArea.right - w - 2);
@@ -345,7 +345,7 @@ const lastValuePointer = {
       ctx.setLineDash([2, 5]); ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(chartArea.left, yBase); ctx.lineTo(chartArea.right, yBase); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = '500 9px "IBM Plex Mono", monospace';
+      ctx.font = '500 9px "Geist Mono", monospace';
       ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.textBaseline = 'bottom';
       ctx.fillText('início', chartArea.left + 4, yBase - 3);
     }
@@ -365,7 +365,7 @@ const lastValuePointer = {
 
     // etiqueta com o valor
     const text = 'R$ ' + raw.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    ctx.font = '600 10px "IBM Plex Mono", monospace';
+    ctx.font = '600 10px "Geist Mono", monospace';
     const padX = 7, h = 20, w = ctx.measureText(text).width + padX * 2;
     const x = chartArea.right + 6;
     const ty = Math.min(Math.max(y - h / 2, chartArea.top), chartArea.bottom - h);
@@ -418,7 +418,7 @@ function makeEquityChart(canvasId){
         displayColors:false, padding:10, cornerRadius:10, caretSize:0,
         backgroundColor:'rgba(11,15,20,.94)', borderColor:'rgba(255,255,255,.08)', borderWidth:1,
         titleColor:'#6b768a', bodyColor:'#e6edf5', footerColor:'#8a96aa',
-        titleFont:{family:'IBM Plex Mono',size:10}, bodyFont:{family:'IBM Plex Mono',size:12,weight:'600'}, footerFont:{family:'IBM Plex Mono',size:10},
+        titleFont:{family:'Geist Mono',size:10}, bodyFont:{family:'Geist Mono',size:12,weight:'600'}, footerFont:{family:'Geist Mono',size:10},
         callbacks:{
           title: items => { const t = items[0].parsed.x; return items[0].chart.$range === '1D' ? fmtClock(t, true) : fmtStamp(t, false); },
           label: c => 'R$ ' + fmtBRL(c.parsed.y),
@@ -434,11 +434,11 @@ function makeEquityChart(canvasId){
       }},
       scales:{
         x:{ type:'linear', grid:{display:false}, border:{display:false},
-            ticks:{color:'#4d576b',font:{family:'IBM Plex Mono',size:9},maxTicksLimit:5,maxRotation:0,
+            ticks:{color:'#6b7295',font:{family:'Geist Mono',size:9},maxTicksLimit:5,maxRotation:0,
               callback(v){ const sc = this; const span = (sc.max - sc.min); return span < 36 * 3600000 ? fmtClock(v) : fmtDay(v); } } },
         y:{
           grid:{color:'rgba(255,255,255,.04)', drawTicks:false}, border:{display:false},
-          ticks:{color:'#4d576b',font:{family:'IBM Plex Mono',size:9},padding:8,maxTicksLimit:5,callback:v=>'R$'+fmtBRL(v)},
+          ticks:{color:'#6b7295',font:{family:'Geist Mono',size:9},padding:8,maxTicksLimit:5,callback:v=>'R$'+fmtBRL(v)},
           // eixo automático (dá zoom nos dados) com uma amplitude mínima de
           // 0,2% do saldo inicial, pra variações pequenas ficarem visíveis
           // sem que o ruído de centavos vire um "terremoto"
@@ -655,11 +655,11 @@ function pushRecentOrder(o){
   if(!ordersBody) return;
   ordersBody.innerHTML = ordersBuf.map(x => `
     <tr>
-      <td style="font-family:'IBM Plex Mono',monospace;font-size:.73rem">${x.asset}</td>
+      <td style="font-family:'Geist Mono',monospace;font-size:.73rem">${x.asset}</td>
       <td><span class="pill ${x.isBuy?'buy':'sell'}">${x.isBuy?'COMPRA':'VENDA'}</span></td>
       <td>${x.qty}</td>
       <td>R$ ${fmt(x.price)}</td>
-      <td style="color:var(--sub);font-family:'IBM Plex Mono',monospace;font-size:.68rem">${x.time}</td>
+      <td style="color:var(--sub);font-family:'Geist Mono',monospace;font-size:.68rem">${x.time}</td>
     </tr>`).join('');
 }
 

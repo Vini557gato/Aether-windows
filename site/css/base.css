@@ -8,31 +8,62 @@
 * { -webkit-tap-highlight-color: transparent; }
 
 :root {
-      --bg:      #080b10;
-      --surface: #0e1219;
-      --card:    #111720;
+      /* ── Aether Night: tinta azul-violeta, detalhes em íris/ciano ── */
+      --bg:      #090a12;
+      --surface: #0e1019;
+      --card:    #131522;
+      --border:  #1d2033;
+      --border2: #2a2e47;
+      --text:    #e9ebf7;
+      --sub:     #8087aa;
+
+      /* destaque da marca (o nome --green é legado; o JS troca esse valor via "cor personalizada") */
       --green:   #00e57a;
       --green2:  #00ff99;
-      --red:     #ff4d6a;
-      --amber:   #ffb800;
-      --text:    #d4dde8;
-      --sub:     #5a6478;
-      --border:  #1a2030;
-      --border2: #222a3a;
       --accent:     var(--green);
       --accent-rgb: 0,229,122;
+      --accent2: #5ee3f2;                 /* ciano — par do degradê */
+      --grad:    linear-gradient(120deg, var(--green) 0%, var(--accent2) 100%);
+
+      /* semântica de mercado: independe da cor de destaque */
+      --up:       #3ee0a1;  --up-rgb:   62,224,161;
+      --down:     #ff6b81;  --down-rgb: 255,107,129;
+      --red:      #ff6b81;
+      --amber:    #ffbf5e;
+
+      /* forma e movimento */
+      --r-sm: 10px; --r: 16px; --r-lg: 24px;
+      --shadow-card: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 32px -16px rgba(0,0,0,.6);
+      --ease: cubic-bezier(.22,1,.36,1);
+
+      /* tipografia */
+      --font-display: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+      --font-body:    'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-mono:    'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
     }
 
     html, body {
       height: 100%;
       background: var(--bg);
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: var(--font-body);
       color: var(--text);
       overflow: hidden;
       cursor: auto;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
-    /* Deixa o Chromium e o sistema operacional escolherem os cursores padrão. */
+    /* aurora fixa no fundo — uma luz fria no topo e uma quente no canto (barata: só gradientes, sem blur) */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 12% -10%, rgba(var(--accent-rgb), .16), transparent 70%),
+        radial-gradient(50% 45% at 95% 0%, rgba(94,227,242,.08), transparent 70%),
+        radial-gradient(45% 40% at 80% 110%, rgba(255,191,94,.04), transparent 70%);
+    }
+
+/* Deixa o Chromium e o sistema operacional escolherem os cursores padrão. */
     input[type="text"], input[type="email"], input[type="password"],
     input[type="number"], input[type="search"], textarea, [contenteditable="true"] {
       cursor: text;
@@ -43,19 +74,7 @@
       cursor: pointer;
     }
 
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(rgba(var(--accent-rgb),.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(var(--accent-rgb),.03) 1px, transparent 1px);
-      background-size: 56px 56px;
-      opacity: .18;
-      pointer-events: none; z-index: 0;
-    }
-
-
-/* ═══ INDICADOR DE MERCADO FECHADO ═══
+    /* ═══ INDICADOR DE MERCADO FECHADO ═══
    Pill discreto que só aparece quando o mercado de ações (B3) está fechado
    — fins de semana e fora do horário de pregão (10h até 17h/18h, seg–sex, horário
    de Brasília). Cripto não usa esse indicador: opera 24/7.
@@ -67,10 +86,10 @@
   gap: .4rem;
   padding: .3rem .65rem;
   border-radius: 20px;
-  background: rgba(255,184,0,.08);
-  border: 1px solid rgba(255,184,0,.22);
+  background: rgba(255,191,94,.08);
+  border: 1px solid rgba(255,191,94,.22);
   color: var(--amber);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: .62rem;
   letter-spacing: .02em;
   white-space: nowrap;

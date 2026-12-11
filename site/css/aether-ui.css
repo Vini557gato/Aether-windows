@@ -1,0 +1,362 @@
+/* ═══════════════════════════════════════════════════════════════
+   AETHER UI — camada de design (carrega por último)
+   Redefine forma, tipografia e superfícies dos componentes do app.
+   Cores vêm dos tokens de base.css; nada aqui depende da cor de
+   destaque escolhida pelo usuário (tudo usa var(--green)/--accent-rgb).
+═══════════════════════════════════════════════════════════════ */
+
+/* ── tipografia ── */
+h1, h2, h3, .pay-amount, .card-value, .perf-card-value, .home-hero-title, .auth-title,
+.panel-title, .slide-title, .eng-hub-title, .premium-title { font-family: var(--font-display); letter-spacing: -.02em; }
+.pay-amount { font-weight: 800; letter-spacing: -.035em; }
+.card-label, .pay-label, .pay-split small, .eng-c-tx small, .eng-c-kpis small, .panel-group-title,
+.perf-card-label { font-family: var(--font-mono); letter-spacing: .07em; }
+
+/* ── avisos do topo: uma faixa fina, não duas barras pesadas ── */
+.banner {
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), .10), rgba(var(--accent-rgb), .03) 60%, transparent);
+  border-bottom: 1px solid rgba(var(--accent-rgb), .16);
+  font-family: var(--font-body); font-size: clamp(.72rem, 1.3vw, .8rem);
+  padding-top: .38rem; padding-bottom: .38rem;
+}
+.banner-dot { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .2); }
+.banner-label { font-family: var(--font-body); }
+.banner-dismiss { border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; }
+.banner-dismiss:hover { background: rgba(255,255,255,.07); }
+.demo-login { border-radius: 999px; padding: .32rem .9rem; font-size: .74rem; }
+body.theme-light .banner { background: linear-gradient(90deg, rgba(var(--accent-rgb), .1), transparent); border-color: rgba(var(--accent-rgb), .18); }
+
+/* ── barra superior ── */
+.navbar {
+  position: relative; z-index: 30;
+  /* SEM backdrop-filter aqui: ele viraria "raiz de fundo" e os itens de vidro filhos
+     (menu do perfil) deixariam de desfocar o conteúdo da página */
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  border-bottom: 1px solid var(--border);
+  padding-top: .55rem; padding-bottom: .55rem;
+}
+.nav-logo { margin-right: 1rem; }
+.nav-logo:hover { opacity: 1; }
+.nav-links {
+  gap: .15rem; padding: .22rem; border-radius: 999px;
+  background: rgba(255,255,255,.035); border: 1px solid var(--border);
+}
+body.theme-light .nav-links { background: rgba(20,24,70,.04); }
+.nav-link { border-radius: 999px; padding: .42rem .85rem; font-weight: 500; color: var(--sub); }
+.nav-link:hover { background: rgba(255,255,255,.05); color: var(--text); }
+.nav-link.active {
+  color: var(--text); background: var(--card);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 4px 14px -6px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--accent-rgb), .35);
+}
+.nav-link.active svg { color: var(--green); }
+.nav-link.active::after { display: none; }
+body.theme-light .nav-link.active { box-shadow: 0 1px 2px rgba(30,40,100,.12), 0 0 0 1px rgba(var(--accent-rgb), .3); }
+
+.nav-avatar {
+  width: 34px; height: 34px; font-family: var(--font-display); font-weight: 700; font-size: .72rem;
+  background: var(--card); border: 1px solid var(--border2);
+}
+.nav-avatar.logged { background: rgba(var(--accent-rgb), .14); }
+.nav-avatar:hover { border-color: var(--green); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .14); }
+
+.profile-menu {
+  border-radius: 18px; width: 240px; padding: .2rem 0;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border2); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+}
+.profile-item { border-radius: 10px; margin: 0 .35rem; width: calc(100% - .7rem); padding: .55rem .7rem; font-size: .84rem; }
+.profile-item.prem-item .prem-pill, .prem-pill {
+  font-family: var(--font-mono); font-size: .56rem; letter-spacing: .08em; padding: .12rem .4rem; border-radius: 999px;
+  background: linear-gradient(120deg, #ffbf5e, #ff8f6b); color: #1b1203; font-weight: 700;
+}
+
+/* ── superfícies (cards) ── */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012) 40%), var(--card);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r); box-shadow: var(--shadow-card);
+  padding: 1.1rem 1.2rem;
+}
+body.theme-light .card { background: var(--card); border-color: var(--border); }
+.card-label { font-size: .66rem; }
+.card-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.card-badge { border-radius: 999px; padding: .18rem .6rem; font-family: var(--font-mono); font-weight: 500; }
+.card-badge.neutral { background: rgba(255,255,255,.06); }
+
+/* início: cartão do patrimônio vira o "hero" do app */
+#view-home .pay-hero {
+  position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 1.6rem 1.7rem 1.4rem;
+  background:
+    radial-gradient(70% 120% at 100% -20%, rgba(var(--accent-rgb), .24), transparent 60%),
+    radial-gradient(50% 90% at 0% 120%, rgba(94,227,242,.08), transparent 60%),
+    var(--card);
+  border-color: rgba(var(--accent-rgb), .22);
+}
+.pay-hello { font-size: .92rem; }
+.pay-sim { font-family: var(--font-mono); background: rgba(255,255,255,.04); border-color: var(--border2); }
+.pay-amount { font-size: clamp(2.2rem, 6.4vw, 3.6rem); }
+.pay-split { border-top-color: rgba(255,255,255,.07); }
+.pay-split b { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; }
+.pay-alloc-bar { height: 10px; border-radius: 999px; }
+.pay-alloc-bar i { border-radius: 999px; }
+.pay-actions { gap: .6rem; margin-top: .8rem; }
+.pay-actions button {
+  flex-direction: row !important; justify-content: center; gap: .5rem !important;
+  padding: .7rem .5rem !important; border-radius: 14px !important;
+  background: rgba(255,255,255,.04) !important; border: 1px solid var(--border2) !important;
+  color: var(--text) !important; font-weight: 600; font-size: .82rem !important;
+  transition: transform .2s var(--ease), background .2s, border-color .2s;
+}
+.pay-actions button span { color: var(--green) !important; }
+.pay-actions button:hover { transform: translateY(-2px); background: rgba(var(--accent-rgb), .12) !important; border-color: rgba(var(--accent-rgb), .45) !important; }
+body.theme-light .pay-actions button { background: rgba(20,24,70,.03) !important; }
+.pay-pos { border-radius: 12px; padding: .65rem .55rem; border-bottom-color: transparent; transition: background .15s; }
+.pay-pos:hover { background: rgba(255,255,255,.04); }
+
+/* ── botões ── */
+.btn-main, .market-buy-btn, .panel-save, .auth-btn, .banner-btn, .home-hero-cta {
+  border-radius: 999px; font-family: var(--font-body); font-weight: 600;
+}
+.auth-btn, .panel-save { box-shadow: 0 8px 22px -10px rgba(var(--accent-rgb), .7); }
+.auth-btn:hover, .panel-save:hover { box-shadow: 0 12px 28px -10px rgba(var(--accent-rgb), .85); }
+.btn-ghost { border-radius: 999px; }
+.pay-empty .btn-main { padding: .7rem 1.3rem; font-size: .85rem; }
+
+/* ── abas e filtros: pílulas ── */
+.chart-tab, .market-filter, .eng-toggle {
+  border-radius: 999px; font-family: var(--font-mono); padding: .28rem .8rem;
+  border: 1px solid var(--border2); background: rgba(255,255,255,.03); color: var(--sub);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.chart-tab:hover, .market-filter:hover { color: var(--text); border-color: var(--sub); }
+.chart-tab.active, .market-filter.active { background: rgba(var(--accent-rgb), .16); color: var(--text); border-color: rgba(var(--accent-rgb), .55); }
+.market-filter { font-family: var(--font-body); font-weight: 600; font-size: .8rem; padding: .5rem 1rem; }
+
+/* ── mercado ── */
+.market-search { border-radius: 999px; background: var(--card); border-color: var(--border2); }
+.market-search:focus-within { border-color: var(--green); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .14); }
+.market-refresh, .market-chart-btn { border-radius: 12px; background: var(--card); border-color: var(--border2); }
+.market-note { border-radius: 14px; background: rgba(255,191,94,.07); border-color: rgba(255,191,94,.2); }
+.market-table-wrap { border: 1px solid var(--border); border-radius: var(--r); background: var(--card); overflow: hidden; }
+.market-table-wrap table { border-collapse: separate; border-spacing: 0; }
+.market-table-wrap thead th, .market-table-wrap th { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); padding-top: .8rem; padding-bottom: .7rem; background: rgba(255,255,255,.02); }
+.market-table-wrap tbody tr { transition: background .15s; }
+.market-table-wrap tbody tr:hover { background: rgba(255,255,255,.035); }
+.market-asset-icon { border-radius: 12px; font-family: var(--font-mono); font-weight: 700; }
+.market-cat-pill { border-radius: 999px; font-family: var(--font-mono); }
+.market-buy-btn { padding: .42rem 1.05rem; font-size: .8rem; }
+.mover-row { border-radius: 12px; }
+.mover-row:hover { background: rgba(255,255,255,.04); }
+
+/* ── dashboard / estratégias / tabelas gerais ── */
+.strat-item { border-radius: 14px; background: rgba(255,255,255,.03); border-color: var(--border); }
+.strat-status { border-radius: 999px; padding: .15rem .55rem; font-family: var(--font-mono); }
+table th { font-family: var(--font-mono); font-weight: 500; letter-spacing: .06em; }
+
+/* ── barra inferior (celular): dock flutuante ── */
+html[data-device="phone"] .bottom-nav {
+  left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid rgba(255,255,255,.1); border-radius: 26px;
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(22px) saturate(1.3); -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 20px 40px -12px rgba(0,0,0,.65), 0 1px 0 rgba(255,255,255,.08) inset;
+  padding: .35rem;
+}
+body.theme-light .bottom-nav { border-color: var(--border); box-shadow: 0 16px 34px -12px rgba(40,50,120,.3); }
+.bnav-item { border-radius: 20px; padding: .5rem .1rem .42rem; gap: .18rem; position: relative; }
+.bnav-item span { font-size: .62rem; font-weight: 600; }
+.bnav-item.active { color: var(--text); background: rgba(var(--accent-rgb), .18); box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .4) inset; }
+.bnav-item.active svg { color: var(--green); }
+html[data-device="phone"] body.has-bottom-nav .dash-body,
+html[data-device="phone"] body.has-bottom-nav .view-port { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* ── modais, painéis e login ── */
+.auth-overlay, .panel-overlay, .modal-overlay {
+  background: rgba(6,7,14,.62);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.auth-box, .panel-box, .modal {
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%), var(--card);
+  border: 1px solid rgba(255,255,255,.1); border-radius: 26px;
+  box-shadow: 0 50px 100px -30px rgba(0,0,0,.85), 0 1px 0 rgba(255,255,255,.08) inset;
+}
+body.theme-light .auth-box, body.theme-light .panel-box, body.theme-light .modal { background: var(--card); border-color: var(--border); box-shadow: 0 40px 80px -30px rgba(40,50,120,.4); }
+.auth-field input, .panel-field input, .panel-field select, .custom-hex-input {
+  border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border2);
+  font-family: var(--font-body); transition: border-color .2s, box-shadow .2s, background .2s;
+}
+body.theme-light .auth-field input, body.theme-light .panel-field input { background: var(--surface); }
+.auth-field input:focus, .panel-field input:focus, .panel-field select:focus {
+  border-color: var(--green); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .15); outline: none; background: rgba(var(--accent-rgb), .04);
+}
+.auth-close, .panel-close, .modal-close { border-radius: 50%; }
+.oauth-btn { border-radius: 14px; }
+.theme-btn { border-radius: 12px; }
+.panel-tag, .slide-tag { border-radius: 999px; font-family: var(--font-mono); }
+.perf-card, .perf-best, .toggle-row { border-radius: 14px; }
+.modal-progress-fill { background: var(--grad); }
+.modal-dot.active { background: var(--green); }
+.modal-nav-btn { border-radius: 999px; }
+
+/* ── selo de versão, feedback e rolagem ── */
+.version-badge { font-family: var(--font-mono); background: color-mix(in srgb, var(--card) 85%, transparent); backdrop-filter: blur(10px); }
+.fb-launcher { border-radius: 999px !important; backdrop-filter: blur(12px); background: color-mix(in srgb, var(--card) 85%, transparent) !important; }
+.dash-body::-webkit-scrollbar, .view-port::-webkit-scrollbar { width: 6px; }
+.dash-body::-webkit-scrollbar-thumb, .view-port::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::selection { background: rgba(var(--accent-rgb), .35); }
+
+/* ── foco acessível ── */
+:where(button, a, input, select, [role="button"]):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* ── movimento reduzido ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* o cartão do início precisa manter a altura natural (o grid do #view-home tem linhas flexíveis) */
+#view-home .pay-hero { flex-shrink: 0; overflow: visible; }
+.pay-actions button { min-width: 0; }
+@media (max-width: 520px) { .pay-actions { grid-template-columns: repeat(2, 1fr); } }
+input[type="checkbox"] { accent-color: var(--green); }
+
+/* ── celular: ajustes finos do dock flutuante ── */
+html[data-device="phone"] body.has-bottom-nav .fb-launcher { bottom: calc(6.4rem + env(safe-area-inset-bottom, 0px)); }
+html[data-device="phone"] body.has-bottom-nav .version-badge { bottom: calc(6.2rem + env(safe-area-inset-bottom, 0px)); left: 12px; }
+html[data-device="phone"] body.has-bottom-nav .eng-toasts { bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   LIQUID GLASS — pouco vidro, bastante desfoque
+   Só nos itens flutuantes pequenos (dock, menu, balões, selo, feedback).
+   Camadas de tela cheia (login, painéis) continuam sem blur: é o que o
+   css/touch-perf.css protege no Android.
+   Receita: tinta bem fraca + blur forte + saturação (cores de trás "acendem")
+   + brilho especular fino no topo + sombra interna suave + reflexo diagonal.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --glass-tint: linear-gradient(180deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.012) 60%, rgba(255,255,255,.03) 100%);
+  --glass-edge: rgba(255,255,255,.16);
+  --glass-spec: rgba(255,255,255,.34);
+  --glass-blur: 30px;
+}
+body.theme-light {
+  --glass-tint: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.35));
+  --glass-edge: rgba(255,255,255,.75);
+  --glass-spec: rgba(255,255,255,.95);
+}
+
+html[data-device] .bottom-nav,
+.profile-menu,
+.version-badge,
+.fb-launcher,
+.lp-float,
+.eng-toast {
+  background: var(--glass-tint) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6) brightness(1.02) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.6) brightness(1.02) !important;
+  border: 1px solid transparent !important;   /* o aro de luz é desenhado no ::after */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 14px 34px -12px rgba(0,0,0,.55) !important;
+  position: relative;
+}
+body.theme-light .bottom-nav, body.theme-light .profile-menu, body.theme-light .version-badge,
+body.theme-light .fb-launcher, body.theme-light .lp-float, body.theme-light .eng-toast {
+  box-shadow: inset 0 1px 0 var(--glass-spec), 0 14px 34px -14px rgba(40,50,120,.35) !important;
+}
+/* brilho de topo + reflexo diagonal (não intercepta toque) */
+html[data-device] .bottom-nav::before,
+.profile-menu::before, .lp-float::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 30%),
+    linear-gradient(115deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,.03) 100%);
+}
+/* aro de luz em degradê: forte no canto superior esquerdo e inferior direito, quase some no resto */
+html[data-device] .bottom-nav::after,
+.profile-menu::after, .lp-float::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.08) 28%, rgba(255,255,255,.03) 62%, rgba(255,255,255,.36));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+body.theme-light .bottom-nav::after, body.theme-light .profile-menu::after, body.theme-light .lp-float::after {
+  background: linear-gradient(135deg, #fff, rgba(255,255,255,.4) 30%, rgba(255,255,255,.2) 65%, #fff);
+}
+/* position:relative acima quebrava os elementos fixos: reafirma */
+html[data-device] .bottom-nav, .fb-launcher, .version-badge { position: fixed; }
+.profile-menu { position: absolute; }
+.lp-float { position: absolute; }
+
+/* aba ativa do dock = "lente" de vidro com leve cor de destaque */
+.bnav-item.active {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(var(--accent-rgb), .14));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 0 1px rgba(var(--accent-rgb), .35);
+}
+body.theme-light .bnav-item.active { background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(var(--accent-rgb), .14)); }
+
+/* sem suporte a blur, ou usuário pediu menos transparência: volta a superfície sólida */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-device] .bottom-nav, .profile-menu, .version-badge, .fb-launcher, .lp-float, .eng-toast { background: var(--card) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-device] .bottom-nav, .profile-menu, .version-badge, .fb-launcher, .lp-float, .eng-toast {
+    background: var(--card) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+}
+
+/* ═══ Liquid Glass (js/glass.js, motor de shuding/liquid-glass, MIT) ═══
+   O JS cria um filtro SVG por elemento e põe --lg-f nele. Ordem igual ao original:
+   refração → blur → brilho/saturação (sem contraste: no app escuro ele vira preto). */
+/* ── AJUSTE RÁPIDO do vidro ── */
+:root {
+  --lg-blur: 0.5px;          /* desfoque: 0 = nítido · 2 = vidro limpo · 6+ = fosco */
+  --lg-bright: 0.75;       /* brilho do que passa por trás */
+  --lg-sat: 1.4;           /* saturação */
+  --lg-tint-top: .08;      /* transparência: 0 = totalmente transparente · .3 = bem leitoso */
+  --lg-tint-bot: .025;
+}
+html.lg-refract[data-device] .bottom-nav,
+html.lg-refract .profile-menu, html.lg-refract .version-badge, html.lg-refract .fb-launcher,
+html.lg-refract .eng-toast, html.lg-refract .lp-float {
+  -webkit-backdrop-filter: var(--lg-f, blur(0px)) blur(var(--lg-blur)) brightness(var(--lg-bright)) saturate(var(--lg-sat)) !important;
+  backdrop-filter: var(--lg-f, blur(0px)) blur(var(--lg-blur)) brightness(var(--lg-bright)) saturate(var(--lg-sat)) !important;
+  background: linear-gradient(180deg, rgba(255,255,255,var(--lg-tint-top)), rgba(255,255,255,var(--lg-tint-bot))) !important;   /* tinta clara: sem ela o fundo escuro do app vira preto */
+  border-color: transparent !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,.25), 0 -10px 25px inset rgba(0,0,0,.15), inset 0 1px 0 rgba(255,255,255,.2) !important;
+}
+html.lg-refract .profile-menu { background: linear-gradient(180deg, rgba(255,255,255,var(--lg-tint-top)), rgba(255,255,255,var(--lg-tint-bot))), rgba(22,28,46,.38) !important; }
+body.theme-light.lg-refract .bottom-nav, html.lg-refract body.theme-light .bottom-nav, html.lg-refract body.theme-light .version-badge,
+html.lg-refract body.theme-light .fb-launcher, html.lg-refract body.theme-light .eng-toast, html.lg-refract body.theme-light .lp-float { background: rgba(255,255,255,.4) !important; }
+html.lg-refract body.theme-light .profile-menu { background: rgba(255,255,255,.6) !important; }
+/* o brilho/aro CSS fica só como acabamento sutil */
+html.lg-refract[data-device] .bottom-nav::after, html.lg-refract .profile-menu::after, html.lg-refract .lp-float::after { opacity: .35; }
+html.lg-refract[data-device] .bottom-nav::before, html.lg-refract .profile-menu::before, html.lg-refract .lp-float::before { opacity: .5; }
+
+/* vidro transparente: ícones/rótulos inativos mais claros + sombra leve para ler sobre qualquer cor */
+html[data-device] .bottom-nav .bnav-item:not(.active) { color: color-mix(in srgb, var(--text) 72%, transparent); text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+body.theme-light .bottom-nav .bnav-item:not(.active) { color: color-mix(in srgb, var(--text) 80%, transparent); text-shadow: none; }
+
+/* menu do perfil tem muito texto: vidro com tinta escura leve para ler sobre qualquer conteúdo */
+.profile-menu {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)), rgba(10,12,22,.42) !important;
+}
+body.theme-light .profile-menu { background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5)) !important; }
+.profile-menu .profile-item { color: color-mix(in srgb, var(--text) 86%, transparent); }
+.profile-menu .profile-item:hover { color: var(--text); background: rgba(255,255,255,.07); }
+
+/* ═══ Efeito de vidro desligado (Configurações → Aparência, ou padrão em celular/tablet) ═══
+   Volta cada item flutuante para a superfície sólida do tema, sem blur nem brilho. */
+html.no-glass[data-device] .bottom-nav, html.no-glass .profile-menu, html.no-glass .version-badge,
+html.no-glass .fb-launcher, html.no-glass .lp-float, html.no-glass .eng-toast {
+  background: var(--card) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 1px solid var(--border2) !important;
+  box-shadow: 0 10px 28px -14px rgba(0,0,0,.5) !important;
+}
+html.no-glass[data-device] .bottom-nav::before, html.no-glass[data-device] .bottom-nav::after,
+html.no-glass .profile-menu::before, html.no-glass .profile-menu::after,
+html.no-glass .lp-float::before, html.no-glass .lp-float::after { display: none !important; }
+html.no-glass[data-device] .bottom-nav .bnav-item:not(.active) { text-shadow: none; }
