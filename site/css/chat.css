@@ -4,7 +4,7 @@
     .chat-launcher {
       position: fixed; bottom: 1.4rem; right: 1.4rem; z-index: 60;
       width: 52px; height: 52px; border-radius: 50%;
-      background: var(--green); color: #060a0e;
+      background: var(--green); color: #080a14;
       display: flex; align-items: center; justify-content: center;
       cursor: pointer; box-shadow: 0 4px 18px rgba(var(--accent-rgb),.35);
       transition: transform .15s, background .2s;
@@ -40,7 +40,7 @@
     .chat-box-avatar {
       width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .68rem; color: #060a0e;
+      font-family: 'Geist Mono', monospace; font-weight: 700; font-size: .68rem; color: #080a14;
       background: var(--green);
     }
     .chat-box-name { font-size: .8rem; font-weight: 600; color: var(--text); }
@@ -61,7 +61,7 @@
       border-radius: 10px; word-wrap: break-word;
     }
     .chat-msg.user {
-      align-self: flex-end; background: var(--green); color: #060a0e; border-bottom-right-radius: 3px;
+      align-self: flex-end; background: var(--green); color: #080a14; border-bottom-right-radius: 3px;
     }
     .chat-msg.company {
       align-self: flex-start; background: var(--surface); color: var(--text);
@@ -74,12 +74,12 @@
     }
     .chat-box-input-row input {
       flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-      padding: .55rem .8rem; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: .78rem; outline: none;
+      padding: .55rem .8rem; color: var(--text); font-family: 'Instrument Sans', sans-serif; font-size: .78rem; outline: none;
     }
     .chat-box-input-row input:focus { border-color: var(--green); }
     .chat-box-input-row button {
       width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; border: none;
-      background: var(--green); color: #060a0e; display: flex; align-items: center; justify-content: center;
+      background: var(--green); color: #080a14; display: flex; align-items: center; justify-content: center;
       cursor: pointer; transition: background .2s;
     }
     .chat-box-input-row button:hover { background: var(--green2); }

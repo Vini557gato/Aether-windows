@@ -35,7 +35,7 @@
     }
     .panel-head-left { display: flex; flex-direction: column; gap: .2rem; }
     .panel-tag {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .62rem; color: var(--green);
       letter-spacing: .1em; text-transform: uppercase;
     }
@@ -58,7 +58,7 @@
       background: rgba(var(--accent-rgb),.08);
       border: 2px solid rgba(var(--accent-rgb),.2);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: 1.2rem; font-weight: 700; color: var(--green);
       overflow: hidden; cursor: pointer; position: relative;
       transition: border-color .2s;
@@ -70,7 +70,7 @@
       background: rgba(0,0,0,.55);
       display: flex; align-items: center; justify-content: center;
       opacity: 0; transition: opacity .2s;
-      font-size: .55rem; font-family: 'IBM Plex Mono', monospace;
+      font-size: .55rem; font-family: 'Geist Mono', monospace;
       color: #fff; letter-spacing: .06em; text-transform: uppercase;
     }
     .avatar-preview:hover .avatar-hover { opacity: 1; }
@@ -78,7 +78,7 @@
     .avatar-upload-title { font-size: .85rem; font-weight: 600; color: var(--text); }
     .avatar-upload-sub { font-size: .72rem; color: var(--sub); line-height: 1.5; }
     .avatar-upload-btn {
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .75rem; font-weight: 600;
       background: var(--surface); border: 1px solid var(--border2);
       color: var(--sub); border-radius: 6px;
@@ -91,20 +91,20 @@
     /* field group */
     .panel-group { display: flex; flex-direction: column; gap: .9rem; }
     .panel-group-title {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .62rem; color: var(--sub);
       letter-spacing: .1em; text-transform: uppercase;
       padding-bottom: .5rem; border-bottom: 1px solid var(--border);
     }
     .panel-field { display: flex; flex-direction: column; gap: .35rem; }
     .panel-field label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .62rem; color: var(--sub); letter-spacing: .08em; text-transform: uppercase;
     }
     .panel-field input, .panel-field select {
       background: var(--surface); border: 1px solid var(--border2);
       border-radius: 7px; padding: .65rem .9rem;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .86rem; color: var(--text);
       outline: none; transition: border-color .2s, box-shadow .2s; width: 100%;
     }
@@ -143,8 +143,8 @@
 
     /* danger zone */
     .danger-zone {
-      background: rgba(255,77,106,.05);
-      border: 1px solid rgba(255,77,106,.15);
+      background: rgba(255,107,129,.05);
+      border: 1px solid rgba(255,107,129,.15);
       border-radius: 8px; padding: .9rem 1rem;
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
@@ -152,20 +152,20 @@
     .danger-title { font-size: .82rem; font-weight: 600; color: var(--red); }
     .danger-sub   { font-size: .7rem; color: var(--sub); }
     .danger-btn {
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .75rem; font-weight: 600;
-      background: none; border: 1px solid rgba(255,77,106,.4);
+      background: none; border: 1px solid rgba(255,107,129,.4);
       color: var(--red); border-radius: 6px;
       padding: .38rem .8rem; cursor: pointer; flex-shrink: 0;
       transition: background .2s, border-color .2s;
     }
-    .danger-btn:hover { background: rgba(255,77,106,.1); border-color: var(--red); }
+    .danger-btn:hover { background: rgba(255,107,129,.1); border-color: var(--red); }
 
     /* save button */
     .panel-save {
       width: 100%; padding: .78rem;
-      background: var(--green); color: #060a0e;
-      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--green); color: #080a14;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .88rem; font-weight: 600;
       border: none; border-radius: 7px; cursor: pointer;
       transition: background .2s, box-shadow .2s, transform .15s;
@@ -181,7 +181,7 @@
       border-radius: 8px; padding: .9rem 1rem;
     }
     .perf-card-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .58rem; color: var(--sub);
       letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem;
     }
@@ -196,12 +196,12 @@
       border-radius: 8px; padding: .9rem 1rem;
     }
     .perf-best-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .58rem; color: var(--green);
       letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem;
     }
     .perf-best-name { font-size: .9rem; font-weight: 600; color: var(--text); }
-    .perf-best-ret  { font-family: 'IBM Plex Mono', monospace; font-size: .8rem; color: var(--green); margin-top: .2rem; }
+    .perf-best-ret  { font-family: 'Geist Mono', monospace; font-size: .8rem; color: var(--green); margin-top: .2rem; }
 
     .perf-bar-wrap { display: flex; flex-direction: column; gap: .5rem; }
     .perf-bar-row  { display: flex; align-items: center; gap: .7rem; }
@@ -211,5 +211,5 @@
     }
     .perf-bar-fill { height: 100%; background: var(--green); border-radius: 3px; transition: width .6s ease; }
     .perf-bar-fill.red { background: var(--red); }
-    .perf-bar-val { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; color: var(--sub); width: 52px; text-align: right; flex-shrink: 0; }
+    .perf-bar-val { font-family: 'Geist Mono', monospace; font-size: .7rem; color: var(--sub); width: 52px; text-align: right; flex-shrink: 0; }
 

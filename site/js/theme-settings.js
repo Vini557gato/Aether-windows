@@ -6,19 +6,19 @@ let fullColorize = false;           // colore fundos/bordas também, não só de
 let systemThemeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
 // cores predefinidas da paleta custom
-const CUSTOM_THEME_PRESETS = ['#00e57a', '#00c2ff', '#7c4dff', '#ff4d9e', '#ff8a3d', '#ffd60a', '#4dd0e1', '#ff5c5c'];
+const CUSTOM_THEME_PRESETS = ['#00e57a', '#5ee3f2', '#a06cff', '#ff4d9e', '#ff8a3d', '#ffd60a', '#3ee0a1', '#ff6b81'];
 
 // neutros-base de cada fundo (os mesmos valores de css/base.css e do bloco body.theme-light)
 const BASE_NEUTRALS = {
-  dark:  { bg: '#080b10', surface: '#0e1219', card: '#111720', border: '#1a2030', border2: '#222a3a' },
-  light: { bg: '#f0f2f5', surface: '#e4e8ee', card: '#ffffff', border: '#d0d6e0', border2: '#c0c8d4' },
+  dark:  { bg: '#090a12', surface: '#0e1019', card: '#131522', border: '#1d2033', border2: '#2a2e47' },
+  light: { bg: '#f4f5fb', surface: '#eceef8', card: '#ffffff', border: '#dcdff0', border2: '#cdd1e8' },
 };
 // alvo de luminosidade (L, 0-100) de cada neutro — extraído do HSL real da
 // paleta acima, pra manter o MESMO nível de "quase preto"/claridade não
 // importa qual matiz o usuário escolha
 const NEUTRAL_LIGHTNESS = {
-  dark:  { bg: 4.7,  surface: 7.6,  card: 9.6,  border: 14.5, border2: 18.0 },
-  light: { bg: 95.1, surface: 91.4, card: 98,   border: 84.7, border2: 79.2 },
+  dark:  { bg: 5.5,  surface: 8.8,  card: 11.6, border: 15.9, border2: 22.0 },
+  light: { bg: 96.8, surface: 94.0, card: 98,   border: 89.5, border2: 85.0 },
 };
 // saturação alvo — baixa de propósito ("estilo Android"/Material You: mesma
 // matiz do accent escolhido, mas croma bem reduzido, então o fundo fica
@@ -138,8 +138,7 @@ function applyAccentState(){
     s.classList.toggle('active', customColorEnabled && s.dataset.color?.toLowerCase() === currentCustomColor.toLowerCase()));
   const hexInput = document.getElementById('custom-color-hex');
   if(hexInput && document.activeElement !== hexInput) hexInput.value = currentCustomColor;
-  const colorInput = document.getElementById('custom-color-picker');
-  if(colorInput) colorInput.value = currentCustomColor;
+  if(window.AetherColorPicker) AetherColorPicker.sync(currentCustomColor);   // seletor embutido (js/color-picker.js)
 
   localStorage.setItem('aether-theme', currentTheme);
   localStorage.setItem('aether-custom-enabled', customColorEnabled ? '1' : '0');
@@ -165,6 +164,13 @@ function selectCustomColor(hex){
 }
 
 function toggleCustomColor(enabled){
+  // Cor personalizada é recurso PRO: quem não é Premium cai no popup de compra
+  // e o interruptor volta para desligado (applyAccentState sincroniza o checkbox)
+  if(enabled && window.Premium && !Premium.isActive()){
+    Premium.openModal('palette');
+    applyAccentState();
+    return;
+  }
   customColorEnabled = enabled;
   applyAccentState();
 }
@@ -183,7 +189,9 @@ systemThemeQuery.addEventListener('change', () => {
 function buildCustomSwatches(){
   const wrap = document.getElementById('custom-swatches');
   if(!wrap || wrap.children.length) return;
-  CUSTOM_THEME_PRESETS.forEach(hex => {
+  // as cores que antes ficavam na barra "Cores exclusivas" agora fazem parte da paleta (tudo é Pro)
+  const extra = (typeof PREMIUM_COLOR_PRESETS !== 'undefined') ? PREMIUM_COLOR_PRESETS : [];
+  CUSTOM_THEME_PRESETS.concat(extra).forEach(hex => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'custom-swatch';

@@ -38,7 +38,7 @@
 
     .auth-logo {
       display: flex; align-items: center; gap: .45rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .8rem; font-weight: 700; letter-spacing: .04em;
       margin-bottom: .6rem;
     }
@@ -56,7 +56,7 @@
     /* fields */
     .auth-field { display: flex; flex-direction: column; gap: .38rem; }
     .auth-field label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .63rem; color: var(--sub);
       letter-spacing: .08em; text-transform: uppercase;
     }
@@ -64,15 +64,15 @@
       background: var(--surface);
       border: 1px solid var(--border2);
       border-radius: 7px; padding: .7rem .9rem;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .88rem; color: var(--text);
       outline: none; transition: border-color .2s, box-shadow .2s;
       width: 100%;
     }
     .auth-field input::placeholder { color: var(--sub); opacity: .6; }
     .auth-field input:focus {
-      border-color: rgba(0,229,122,.4);
-      box-shadow: 0 0 0 3px rgba(0,229,122,.08);
+      border-color: rgba(var(--accent-rgb),.4);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb),.08);
     }
 
     /* extra field only shown on register */
@@ -84,14 +84,14 @@
       font-size: .75rem; color: var(--sub);
       background: none; border: none; cursor: pointer;
       align-self: flex-end; margin-top: -.5rem;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       transition: color .15s; padding: 0;
     }
     .auth-forgot:hover { color: var(--green); }
 
     .auth-field-error {
       font-size: .7rem; color: var(--red);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       min-height: .9rem; margin-top: .15rem;
     }
 
@@ -106,7 +106,7 @@
       width: 0%;
     }
     .pass-strength-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .62rem; letter-spacing: .06em;
       text-transform: uppercase; flex-shrink: 0;
     }
@@ -120,12 +120,12 @@
       background: var(--surface); border: 1px solid var(--border2);
       color: var(--sub); border-radius: 7px;
       padding: .55rem .5rem; cursor: pointer;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .78rem; font-weight: 400;
       transition: all .2s;
     }
     .theme-btn:hover { color: var(--text); border-color: var(--sub); }
-    .theme-btn.active { background: rgba(0,229,122,.08); border-color: rgba(0,229,122,.35); color: var(--green); }
+    .theme-btn.active { background: rgba(var(--accent-rgb),.08); border-color: rgba(var(--accent-rgb),.35); color: var(--green); }
 
     /* ── paleta do tema custom ── */
     .custom-palette {
@@ -161,7 +161,7 @@
     .custom-hex-input {
       width: 84px; background: var(--surface); border: 1px solid var(--border2);
       border-radius: 7px; padding: .4rem .55rem; color: var(--text);
-      font-family: 'IBM Plex Mono', monospace; font-size: .74rem;
+      font-family: 'Geist Mono', monospace; font-size: .74rem;
       text-transform: lowercase; cursor: text;
     }
     .custom-hex-input:focus { outline: none; border-color: rgba(var(--accent-rgb),.4); }
@@ -182,55 +182,54 @@
 
     /* ── light theme ── */
     body.theme-light {
-      --bg:      #f0f2f5;
-      --surface: #e4e8ee;
+      --bg:      #f4f5fb;
+      --surface: #eceef8;
       --card:    #ffffff;
-      --text:    #1a2030;
-      --sub:     #6b7585;
-      --border:  #d0d6e0;
-      --border2: #c0c8d4;
+      --text:    #151729;
+      --sub:     #5f668a;
+      --border:  #dcdff0;
+      --border2: #cdd1e8;
       --green:   #00aa55;
       --green2:  #00cc66;
-      --red:     #e03050;
       --accent-rgb: 0,170,85;
+      --accent2: #0aa7bd;
+      --up:      #0d9a68;  --up-rgb:   13,154,104;
+      --down:    #e0344f;  --down-rgb: 224,52,79;
+      --red:     #e0344f;
+      --amber:   #b97400;
+      --shadow-card: 0 1px 0 rgba(255,255,255,.9) inset, 0 10px 28px -14px rgba(40,50,110,.22);
     }
-    body.theme-light body::before {
-      background-image:
-        linear-gradient(rgba(0,150,80,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,150,80,.04) 1px, transparent 1px);
+    body.theme-light::after {
+      background:
+        radial-gradient(60% 50% at 12% -10%, rgba(var(--accent-rgb), .10), transparent 70%),
+        radial-gradient(50% 45% at 95% 0%, rgba(10,167,189,.07), transparent 70%);
     }
-    body.theme-light .glow-landing {
-      background: radial-gradient(ellipse, rgba(0,180,90,.08) 0%, transparent 70%);
-    }
-    body.theme-light .term-line {
-      background: rgba(0,150,80,.06);
-      border-color: rgba(0,150,80,.2);
-    }
+    body.theme-light .glow-landing { display: none; }
     body.theme-light .auth-overlay,
     body.theme-light .panel-overlay,
     body.theme-light .modal-overlay {
       background: rgba(180,190,210,.7);
     }
     body.theme-light .banner {
-      background: rgba(0,180,90,.08);
-      border-color: rgba(0,180,90,.2);
+      background: rgba(var(--accent-rgb),.08);
+      border-color: rgba(var(--accent-rgb),.2);
     }
     .auth-btn {
       width: 100%; padding: .8rem;
-      background: var(--green); color: #060a0e;
-      font-family: 'IBM Plex Sans', sans-serif;
+      background: var(--green); color: #080a14;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .9rem; font-weight: 600;
       border: none; border-radius: 7px; cursor: pointer;
       transition: background .2s, box-shadow .2s, transform .15s;
       letter-spacing: .01em;
     }
-    .auth-btn:hover { background: var(--green2); box-shadow: 0 0 22px rgba(0,229,122,.35); transform: translateY(-1px); }
+    .auth-btn:hover { background: var(--green2); box-shadow: 0 0 22px rgba(var(--accent-rgb),.35); transform: translateY(-1px); }
     .auth-btn:active { transform: scale(.98); }
 
     /* divider */
     .auth-divider {
       display: flex; align-items: center; gap: .8rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .6rem; color: var(--sub); letter-spacing: .08em;
     }
     .auth-divider::before, .auth-divider::after {
@@ -243,7 +242,7 @@
       flex: 1; display: flex; align-items: center; justify-content: center; gap: .5rem;
       background: var(--surface); border: 1px solid var(--border2);
       border-radius: 7px; padding: .65rem .5rem;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .8rem; font-weight: 400; color: var(--sub);
       cursor: pointer; transition: border-color .2s, color .2s, transform .15s;
     }
@@ -254,7 +253,7 @@
     .auth-switch {
       text-align: center;
       font-size: .78rem; color: var(--sub);
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
     }
     .auth-switch button {
       background: none; border: none; cursor: pointer;
@@ -267,7 +266,7 @@
     .auth-spinner {
       display: inline-block; width: 16px; height: 16px;
       border: 2px solid rgba(6,10,14,.3);
-      border-top-color: #060a0e;
+      border-top-color: #080a14;
       border-radius: 50%;
       animation: spin .7s linear infinite;
     }

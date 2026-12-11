@@ -23,8 +23,8 @@
 // ║  o menu "Sobre" (js/about.js) e o console do navegador (main.js) leem  ║
 // ║  direto daqui. Não crie outro número de versão em outro arquivo.       ║
 // ╚══════════════════════════════════════════════════════════════════════╝
-const APP_VERSION = '2.21.6-release';
-const APP_VERSION_DATE = '2026-11-04';       // AAAA-MM-DD — data desta versão, sempre atualizar junto
+const APP_VERSION = '3.0.0-release';
+const APP_VERSION_DATE = '2026-11-20';       // AAAA-MM-DD — data desta versão, sempre atualizar junto
 // Versão dos Termos/Privacidade que o usuário precisa aceitar. Mude esta data quando os textos mudarem
 // de forma relevante: todos terão que aceitar de novo no próximo acesso.
 const TERMS_VERSION = '2026-10-03';
@@ -79,7 +79,7 @@ const ASSET_CATALOG = [
 
 function assetColor(symbol){
   // cor determinística a partir do símbolo, pra dar identidade visual a cada ativo
-  const palette = ['#00e57a','#3ea6ff','#ffb800','#ff7a59','#b388ff','#ff4d6a','#2ee6c4','#f4c95d'];
+  const palette = ['#00e57a','#3ea6ff','#ffbf5e','#ff7a59','#b388ff','#ff6b81','#2ee6c4','#f4c95d'];
   let h = 0; for(const c of symbol) h = (h * 31 + c.charCodeAt(0)) % palette.length;
   return palette[h];
 }

@@ -13,11 +13,13 @@
   background: rgba(8, 11, 16, .78);
   backdrop-filter: blur(2px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity .15s ease;
+  transition: opacity .15s ease, visibility 0s linear .15s;
 }
 .view-loading-overlay.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: all;
 }
 .view-loading-box {

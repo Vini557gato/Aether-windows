@@ -16,7 +16,7 @@
       padding: .5rem max(1.2rem, calc((100vw - 1280px) / 2 + 1.2rem));
       display: flex; align-items: center; justify-content: space-between;
       gap: .8rem; flex-shrink: 0;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: clamp(.6rem, 1.3vw, .72rem);
       flex-wrap: wrap;
     }
@@ -25,9 +25,9 @@
     .banner-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--green); }
     .banner-right { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
     .banner-btn {
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .75rem; font-weight: 600;
-      background: var(--green); color: #060a0e;
+      background: var(--green); color: #080a14;
       border: none; border-radius: 5px;
       padding: .28rem .8rem; cursor: pointer;
       transition: background .2s; white-space: nowrap;
@@ -45,7 +45,7 @@
     }
     .nav-logo {
       display: flex; align-items: center; gap: .5rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: clamp(.8rem, 1.8vw, .95rem); font-weight: 700;
       letter-spacing: .04em; margin-right: .6rem;
       cursor: pointer; user-select: none;
@@ -58,7 +58,7 @@
       font-size: clamp(.70rem, 1.25vw, .76rem); color: var(--sub);
       background: none; border: none;
       padding: .4rem .7rem; border-radius: 8px;
-      cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500;
+      cursor: pointer; font-family: 'Instrument Sans', sans-serif; font-weight: 500;
       transition: color .15s, background .15s; white-space: nowrap;
       position: relative;
     }
@@ -76,7 +76,7 @@
       width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
       background: var(--border2); border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .6rem; color: var(--sub); cursor: pointer;
       transition: border-color .2s;
     }
@@ -112,7 +112,7 @@
       background: rgba(var(--accent-rgb),.1);
       border: 1px solid rgba(var(--accent-rgb),.25);
       display: flex; align-items: center; justify-content: center;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .72rem; font-weight: 700; color: var(--green);
     }
     .profile-info { min-width: 0; }
@@ -132,14 +132,14 @@
     .profile-item {
       display: flex; align-items: center; gap: .65rem;
       padding: .52rem 1rem;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
       font-size: .8rem; color: var(--sub);
       background: none; border: none; width: 100%;
       text-align: left; cursor: pointer;
       transition: background .15s, color .15s;
     }
     .profile-item:hover { background: rgba(255,255,255,.04); color: var(--text); }
-    .profile-item.danger:hover { background: rgba(255,77,106,.07); color: var(--red); }
+    .profile-item.danger:hover { background: rgba(255,107,129,.07); color: var(--red); }
     .profile-item svg { flex-shrink: 0; opacity: .6; }
     .profile-item:hover svg { opacity: 1; }
 
@@ -170,7 +170,7 @@
       min-width: 0;
     }
     .card-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: clamp(.58rem, 1.2vw, .65rem); color: var(--sub);
       letter-spacing: .08em; text-transform: uppercase; margin-bottom: .5rem;
     }
@@ -178,16 +178,16 @@
       font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700;
       color: var(--text); letter-spacing: -.01em;
     }
-    .card-value.green { color: var(--green); }
-    .card-value.red   { color: var(--red); }
+    .card-value.green { color: var(--up); }
+    .card-value.red   { color: var(--down); }
     .card-badge {
       display: inline-flex; align-items: center; gap: .3rem;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .65rem; margin-top: .3rem;
       padding: .15rem .45rem; border-radius: 4px;
     }
-    .card-badge.up   { background: rgba(var(--accent-rgb),.1); color: var(--green); }
-    .card-badge.down { background: rgba(255,77,106,.1); color: var(--red); }
+    .card-badge.up   { background: rgba(var(--up-rgb),.1); color: var(--up); }
+    .card-badge.down { background: rgba(var(--down-rgb),.1); color: var(--down); }
     .card-badge.neutral { background: rgba(255,255,255,.07); color: var(--sub); }
 
     .card-s1 { grid-area: s1; }
@@ -200,17 +200,17 @@
     .chart-title { font-weight: 600; font-size: clamp(.8rem, 1.6vw, .9rem); }
     .chart-tabs { display: flex; gap: .3rem; }
     .chart-tab {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .62rem; padding: .2rem .5rem;
       border-radius: 4px; border: 1px solid var(--border);
       background: none; color: var(--sub); cursor: pointer; transition: all .15s;
     }
     .chart-tab.active { background: rgba(var(--accent-rgb),.1); color: var(--green); border-color: rgba(var(--accent-rgb),.25); }
     canvas#perfChart { width: 100% !important; }
-    .chart-range-note { font-family: 'IBM Plex Mono', monospace; font-size: .64rem; color: var(--text, #e6edf5); margin-top: .55rem; line-height: 1.5; }
+    .chart-range-note { font-family: 'Geist Mono', monospace; font-size: .64rem; color: var(--text, #e6edf5); margin-top: .55rem; line-height: 1.5; }
     .chart-range-note b { font-weight: 600; }
-    .chart-range-note b.up { color: var(--green); }
-    .chart-range-note b.down { color: var(--red); }
+    .chart-range-note b.up { color: var(--up); }
+    .chart-range-note b.down { color: var(--down); }
     .chart-range-note .sub { color: var(--sub); }
     .chart-range-note:empty { display: none; }
 
@@ -223,16 +223,16 @@
     .strat-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .3rem; }
     .strat-name { font-size: clamp(.75rem, 1.4vw, .82rem); font-weight: 600; }
     .strat-status {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .58rem; padding: .13rem .4rem;
       border-radius: 3px; text-transform: uppercase; letter-spacing: .06em;
     }
     .strat-status.live { background: rgba(var(--accent-rgb),.12); color: var(--green); }
     .strat-status.idle { background: rgba(90,100,120,.15); color: var(--sub); }
     .strat-meta { font-size: .7rem; color: var(--sub); display: flex; gap: .8rem; }
-    .strat-ret { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; }
-    .strat-ret.pos { color: var(--green); }
-    .strat-ret.neg { color: var(--red); }
+    .strat-ret { font-family: 'Geist Mono', monospace; font-size: .75rem; }
+    .strat-ret.pos { color: var(--up); }
+    .strat-ret.neg { color: var(--down); }
 
     .card-orders { grid-area: or; }
 
@@ -246,7 +246,7 @@
     }
     .portfolio-section-stat{
       display:flex; flex-direction:column; align-items:flex-end; text-align:right;
-      font-family:'IBM Plex Mono',monospace; flex-shrink:0;
+      font-family:'Geist Mono',monospace; flex-shrink:0;
     }
     .portfolio-section-stat span{ font-size: 1.05rem; font-weight:600; }
     .portfolio-section-stat small{ color: var(--sub); font-size:.62rem; }
@@ -263,7 +263,7 @@
     }
     .orders-table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
     .orders-table th {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Geist Mono', monospace;
       font-size: .6rem; color: var(--sub);
       text-align: left; padding: .28rem .4rem;
       letter-spacing: .06em; border-bottom: 1px solid var(--border);
@@ -275,11 +275,11 @@
     }
     .orders-table tr:last-child td { border-bottom: none; }
     .pill {
-      display: inline-block; font-family: 'IBM Plex Mono', monospace;
+      display: inline-block; font-family: 'Geist Mono', monospace;
       font-size: .58rem; padding: .1rem .38rem; border-radius: 3px;
     }
     .pill.buy  { background: rgba(var(--accent-rgb),.1); color: var(--green); }
-    .pill.sell { background: rgba(255,77,106,.1); color: var(--red); }
+    .pill.sell { background: rgba(255,107,129,.1); color: var(--red); }
 
     /* ── tablet ── */
     @media(max-width: 900px) {
@@ -339,10 +339,10 @@
 /* legenda discreta sob o gráfico de patrimônio */
 .chart-hint{
   margin-top: .55rem;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: .62rem;
   color: var(--sub);
   display: flex; align-items: center; gap: .3rem; flex-wrap: wrap;
 }
-.chart-hint .up{ color: var(--green); }
-.chart-hint .down{ color: var(--red); margin-right: .2rem; }
+.chart-hint .up{ color: var(--up); }
+.chart-hint .down{ color: var(--down); margin-right: .2rem; }

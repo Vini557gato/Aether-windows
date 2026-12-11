@@ -1,0 +1,48 @@
+/* ═══ Seletor de cor embutido (js/color-picker.js) — substitui o <input type="color"> nativo ═══ */
+/* botão "+": miolo liso (igual às outras bolinhas) com um aro arco-íris fino.
+   Quando a cor atual não é nenhuma das prontas, o miolo mostra essa cor. */
+.custom-swatch-picker.cp-btn {
+  --cp-fill: var(--surface);
+  border: 2px solid transparent; color: var(--sub); padding: 0;
+  background:
+    linear-gradient(var(--cp-fill), var(--cp-fill)) padding-box,
+    conic-gradient(from 90deg, #ff5a5a, #ffc83d, #5ae07a, #3fd8e8, #5a82ff, #b45aff, #ff5a5a) border-box;
+}
+.custom-swatch-picker.cp-btn:hover { color: var(--text); border-color: transparent; }
+.custom-swatch-picker.cp-btn.cp-on { --cp-fill: var(--cp-color, var(--surface)); color: #fff; }
+.custom-swatch-picker.cp-btn.cp-on svg { filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.custom-swatch-picker.cp-btn[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--text); }
+
+.cp-panel {
+  flex-basis: 100%; width: 100%; max-width: 280px; box-sizing: border-box;
+  margin-top: .2rem; padding: .7rem; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border2);
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.cp-panel[hidden] { display: none; }
+
+.cp-sv, .cp-hue { position: relative; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; outline: none; }
+.cp-sv {
+  height: 150px; border-radius: 10px;
+  background-image:
+    linear-gradient(to top, #000, rgba(0,0,0,0)),
+    linear-gradient(to right, #fff, rgba(255,255,255,0));
+}
+.cp-hue {
+  height: 14px; border-radius: 999px; cursor: ew-resize;
+  background: linear-gradient(to right, #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+.cp-thumb {
+  position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.45);
+  pointer-events: none;
+}
+.cp-hue .cp-thumb { top: 50%; }
+.cp-sv:focus-visible, .cp-hue:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .cp-panel { max-width: none; }
+  .cp-sv { height: 170px; }
+  .cp-hue { height: 18px; }
+  .cp-thumb { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+}

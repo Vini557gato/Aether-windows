@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <title>AetherTrade</title>
+  <meta name="theme-color" content="#090a12"/>
   <meta name="description" content="Simulador gratuito de investimentos: pratique com R$ 10.000 virtuais, cotações reais de ações e criptomoedas, gráficos, carteira e estratégias automatizadas. Sem risco e sem dinheiro real."/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="AetherTrade — simulador de investimentos com saldo virtual"/>
@@ -27,7 +28,7 @@
   <!-- Google AdSense (somente web — lógica em js/ads.js). onerror avisa o ads.js se o script foi bloqueado -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6015830030051136"
      crossorigin="anonymous" onerror="window.__adsScriptFailed=true"></script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
   
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/landing.css">
@@ -36,6 +37,7 @@
 <link rel="stylesheet" href="css/modal-onboarding.css">
 <link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="css/panels.css">
+<style>.view-loading-overlay{position:fixed;inset:0;z-index:58;opacity:0;visibility:hidden;pointer-events:none}.view-loading-gif{width:88px;height:88px}</style>
 <link rel="stylesheet" href="css/view-loading.css">
 <link rel="stylesheet" href="css/views.css">
 <link rel="stylesheet" href="css/quotes.css">
@@ -50,10 +52,12 @@
 <link rel="stylesheet" href="css/engagement.css">
 <link rel="stylesheet" href="css/container.css">
 <link rel="stylesheet" href="css/premium.css">
+<link rel="stylesheet" href="css/color-picker.css">
 <link rel="stylesheet" href="css/sandbox.css">
 <link rel="stylesheet" href="css/report.css">
 <link rel="stylesheet" href="css/ads.css">
 <link rel="stylesheet" href="css/touch-perf.css">
+<link rel="stylesheet" href="css/aether-ui.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -70,38 +74,126 @@
 </button>
 
 <!-- ═══ LANDING ═══ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ae-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e57a"/><stop offset="1" stop-color="#00ff99"/>
+    </linearGradient>
+  </defs>
+</svg>
 <div id="landing">
-  <div class="mono-tag">// investimentos &amp; algoritmos</div>
+  <header class="lp-top">
+    <a class="lp-brand" href="/" aria-label="AetherTrade">
+      <svg class="ae-cloud" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lp-word">Aether<b>.Trade</b></span>
+    </a>
+    <nav class="lp-nav" aria-label="Principal">
+      <a href="/aprender/">Aprender</a>
+      <a href="/sobre">Sobre</a>
+      <button class="lp-login" onclick="startOrLogin()">Entrar</button>
+    </nav>
+  </header>
 
-  <div class="hero">
-    <h1>Invista com a<br/>precisão de um <span class="accent">algoritmo</span></h1>
-    <p>Estratégias automatizadas, análise em tempo real e controle total — tudo numa plataforma feita por devs, para investidores.</p>
-  </div>
+  <main class="lp-main">
+    <section class="lp-hero">
+      <div class="lp-copy">
+        <div class="lp-chip"><span class="lp-pulse"></span><span id="typed"></span><span class="cursor-b"></span></div>
+        <h1>Invista de mentira.<br/><span class="lp-grad">Aprenda de verdade.</span></h1>
+        <p class="lp-lead">Comece com <strong>R$ 10.000 virtuais</strong>, compre ações e criptomoedas com cotações reais, monte estratégias automáticas e suba no ranking — sem arriscar um centavo.</p>
+        <div class="cta" id="cta">
+          <button class="btn-main lp-primary" onclick="startOrLogin()">Começar agora
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <button class="lp-demo" onclick="enterDemo()">ou explore sem criar conta →</button>
 
-  <div class="term-wrap">
-    <div class="term-line">
-      <span class="term-prompt">$</span>
-      <span id="typed"></span><span class="cursor-b"></span>
-    </div>
-  </div>
+        <div class="stats" id="stats">
+          <div class="stat"><div class="stat-n">R$&nbsp;10<span>mil</span></div><div class="stat-l">de saldo virtual</div></div>
+          <div class="vsep"></div>
+          <div class="stat"><div class="stat-n">8<span> ativos</span></div><div class="stat-l">ações e cripto reais</div></div>
+          <div class="vsep"></div>
+          <div class="stat"><div class="stat-n">0<span>%</span></div><div class="stat-l">de risco real</div></div>
+        </div>
+      </div>
 
-  <div class="cta" id="cta">
-    <button class="btn-main" onclick="startOrLogin()">Começar agora →</button>
-  </div>
+      <div class="lp-stage" aria-hidden="true">
+        <div class="lp-device">
+          <div class="lp-dev-head"><span>Patrimônio total</span><i>conta simulada</i></div>
+          <div class="lp-dev-amount">R$ 12.480<small>,32</small></div>
+          <div class="lp-dev-delta"><b>▲ 24,8%</b><span>desde que você entrou</span></div>
+          <svg class="lp-spark" viewBox="0 0 320 110" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lp-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ee0a1" stop-opacity=".35"/><stop offset="1" stop-color="#3ee0a1" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path class="lp-area" d="M0 88 C30 84 44 70 70 74 S112 92 140 66 S190 40 214 52 S262 22 320 12 V110 H0Z" fill="url(#lp-area)"/>
+            <path class="lp-line" d="M0 88 C30 84 44 70 70 74 S112 92 140 66 S190 40 214 52 S262 22 320 12" fill="none" stroke="#3ee0a1" stroke-width="2.4" stroke-linecap="round" pathLength="1"/>
+            <circle class="lp-dot" cx="320" cy="12" r="4.5" fill="#3ee0a1"/>
+          </svg>
+          <ul class="lp-pos">
+            <li><span class="lp-ico" style="--c:#4da3ff">PE</span><div><b>PETR4</b><small>Petrobras PN</small></div><em class="up">+2,31%</em></li>
+            <li><span class="lp-ico" style="--c:#f7931a">BT</span><div><b>BTC</b><small>Bitcoin</small></div><em class="up">+5,87%</em></li>
+            <li><span class="lp-ico" style="--c:#b48cff">IT</span><div><b>ITUB4</b><small>Itaú Unibanco PN</small></div><em class="dn">−0,64%</em></li>
+          </ul>
+        </div>
+        <div class="lp-float lp-f1"><span class="lp-f-ic">🔥</span><div><b>Meta do dia</b><small>2 de 3 concluídas</small></div></div>
+        <div class="lp-float lp-f2"><span class="lp-f-ic">🏆</span><div><b>Ranking</b><small>subiu 4 posições</small></div></div>
+        <div class="lp-note">exemplo ilustrativo</div>
+      </div>
+    </section>
 
-  <div class="stats" id="stats">
-    <div class="stat"><div class="stat-n">R$&nbsp;10<span>mil</span></div><div class="stat-l">de saldo virtual para começar</div></div>
-    <div class="vsep"></div>
-    <div class="stat"><div class="stat-n">8<span> ativos</span></div><div class="stat-l">ações e criptomoedas reais</div></div>
-    <div class="vsep"></div>
-    <div class="stat"><div class="stat-n">0<span>%</span></div><div class="stat-l">de risco: dinheiro 100% simulado</div></div>
-  </div>
+    <section class="lp-sec" aria-labelledby="lp-h-how">
+      <div class="lp-eyebrow">como funciona</div>
+      <h2 id="lp-h-how">Três passos para virar investidor</h2>
+      <ol class="lp-steps">
+        <li><span class="lp-n">01</span><h3>Receba seu saldo</h3><p>Crie sua conta e ganhe R$ 10.000 virtuais para praticar. Nenhum dinheiro de verdade entra ou sai.</p></li>
+        <li><span class="lp-n">02</span><h3>Invista em ativos reais</h3><p>Compre e venda ações da B3 e criptomoedas com cotações reais, gráficos de candles e carteira em tempo real.</p></li>
+        <li><span class="lp-n">03</span><h3>Evolua todo dia</h3><p>Cumpra metas diárias, mantenha sua sequência, acompanhe seu desempenho e compare-se no ranking.</p></li>
+      </ol>
+    </section>
 
-  <nav class="landing-links" aria-label="Informações">
-    <a href="/sobre">Sobre</a><a href="/aprender/">Aprender</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/contato">Contato</a>
-  </nav>
+    <section class="lp-sec" aria-labelledby="lp-h-feat">
+      <div class="lp-eyebrow">dentro do app</div>
+      <h2 id="lp-h-feat">Tudo para aprender praticando</h2>
+      <div class="lp-bento">
+        <article class="lp-tile lp-t-wide">
+          <div class="lp-t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+          <h3>Estratégias automáticas</h3>
+          <p>Configure um robô, escolha os ativos e veja como a sua estratégia se comporta enquanto você faz outra coisa.</p>
+        </article>
+        <article class="lp-tile">
+          <div class="lp-t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Metas diárias</h3>
+          <p>Pequenos desafios todo dia, com pontos e sequência para criar o hábito.</p>
+        </article>
+        <article class="lp-tile">
+          <div class="lp-t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+          <h3>Ranking</h3>
+          <p>Veja onde você está entre os outros investidores e mire no topo.</p>
+        </article>
+        <article class="lp-tile lp-t-wide">
+          <div class="lp-t-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h6"/></svg></div>
+          <h3>Guias para aprender</h3>
+          <p>Risco, diversificação, preço médio, candles: explicações curtas em português, sem jargão desnecessário.</p>
+          <a class="lp-t-link" href="/aprender/">Ver os guias →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Pronto para o primeiro investimento?</h2>
+      <p>É de graça, leva um minuto e você não arrisca nada.</p>
+      <button class="btn-main lp-primary" onclick="startOrLogin()">Criar minha conta</button>
+    </section>
+  </main>
+
+  <footer class="lp-foot">
+    <div class="lp-foot-brand">Feito pela <b>Aether</b></div>
+    <nav class="landing-links" aria-label="Informações">
+      <a href="/sobre">Sobre</a><a href="/aprender/">Aprender</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/contato">Contato</a>
+    </nav>
+    <p class="lp-disc">AetherTrade é um simulador educacional. Nada aqui é recomendação de investimento e nenhum valor real é movimentado.</p>
+  </footer>
 </div>
-
 <div class="glow-landing"></div>
 
 <!-- ═══ DASHBOARD ═══ -->
@@ -142,7 +234,7 @@
   </div>
 
   <!-- alerta de risco -->
-  <div id="risk-alert" style="display:none;background:rgba(255,77,106,.08);border-bottom:1px solid rgba(255,77,106,.25);padding:.45rem 1.2rem;align-items:center;justify-content:space-between;gap:.8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;flex-shrink:0;">
+  <div id="risk-alert" style="display:none;background:rgba(255,107,129,.08);border-bottom:1px solid rgba(255,107,129,.25);padding:.45rem 1.2rem;align-items:center;justify-content:space-between;gap:.8rem;font-family:'Geist Mono',monospace;font-size:.68rem;flex-shrink:0;">
     <div style="display:flex;align-items:center;gap:.5rem;color:var(--red);">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
       <strong>Alerta de risco</strong> &nbsp;—&nbsp;
@@ -153,10 +245,8 @@
 
   <div class="navbar">
     <div class="nav-logo" onclick="goHome()" title="Voltar ao início">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span><span style="color:var(--green)">Aether</span><span style="color:var(--sub)">.Trade</span></span>
+      <svg class="ae-cloud" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lp-word">Aether<b>.Trade</b></span>
     </div>
     <div class="nav-links">
       <button class="nav-link active" data-view="home" onclick="switchView('home')">
@@ -703,7 +793,7 @@
         Dica: é a senha mais fácil que existe.
       </p>
       <input type="password" id="paper-password-input" inputmode="numeric" maxlength="4" placeholder="****" autocomplete="off"
-             style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:.85rem;outline:none;margin-bottom:.6rem"
+             style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;color:var(--text);font-family:'Geist Mono',monospace;font-size:.85rem;outline:none;margin-bottom:.6rem"
              onkeydown="if(event.key==='Enter') confirmPaperPassword()"/>
       <div id="paper-password-error" style="display:none;font-size:.7rem;color:var(--red);margin-bottom:.6rem"></div>
       <button class="btn-main" style="width:100%;padding:.6rem;font-size:.82rem" onclick="confirmPaperPassword()">Confirmar</button>
@@ -836,7 +926,7 @@
       <p class="download-sub">Escolha sua plataforma para baixar o app.</p>
 
       <div class="download-platforms">
-        <a href="/downloads/latest.json" class="download-platform available" onclick="downloadWindowsInstaller(event)">
+        <a href="/api/download?asset=installer" class="download-platform available">
           <div class="dl-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 5.5L10 4.5V11.3H3V5.5Z" fill="currentColor"/><path d="M11 4.35L21 3V11.2H11V4.35Z" fill="currentColor"/><path d="M3 12.3H10V19.1L3 18.1V12.3Z" fill="currentColor"/><path d="M11 12.3H21V20.6L11 19.25V12.3Z" fill="currentColor"/></svg>
           </div>
@@ -913,10 +1003,8 @@
     <div class="auth-head">
       <button class="auth-close" onclick="closeAuth()">✕</button>
       <div class="auth-logo">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-          <path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span><span style="color:var(--green)">Aether</span><span style="color:var(--sub)">.Trade</span></span>
+        <svg class="ae-cloud" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="lp-word">Aether<b>.Trade</b></span>
       </div>
       <div class="auth-title" id="auth-title">Entrar na conta</div>
       <div class="auth-sub"  id="auth-sub">Acesse seu simulador de investimentos</div>
@@ -1160,6 +1248,13 @@
             </div>
             <label class="toggle"><input type="checkbox" id="cfg-grid" checked/><div class="toggle-track"></div></label>
           </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Efeito de vidro (Experimental)</div>
+              <div class="toggle-sub">Vidro líquido com desfoque e refração. Ligado por padrão no PC; pode pesar em aparelhos mais fracos</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-glass" onchange="window.AetherGlass && AetherGlass.set(this.checked)"/><div class="toggle-track"></div></label>
+          </div>
           <div class="panel-field" style="margin-top:.4rem">
             <label>Tema</label>
             <div class="theme-selector" id="theme-selector">
@@ -1180,7 +1275,7 @@
 
           <div class="toggle-row">
             <div class="toggle-info">
-              <div class="toggle-label">Cor personalizada</div>
+              <div class="toggle-label">Cor personalizada <span class="prem-pill">PRO</span></div>
               <div class="toggle-sub">Trocar o verde padrão por outra cor, funciona junto com Escuro/Claro/Sistema</div>
             </div>
             <label class="toggle"><input type="checkbox" id="custom-color-toggle" onchange="toggleCustomColor(this.checked)"/><div class="toggle-track"></div></label>
@@ -1188,17 +1283,15 @@
 
           <div class="custom-palette" id="custom-palette" style="display:none">
             <div class="custom-swatches" id="custom-swatches"></div>
-            <label class="custom-swatch custom-swatch-picker" for="custom-color-picker">
-              <input type="color" id="custom-color-picker" oninput="selectCustomColor(this.value)">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            </label>
+            <button type="button" class="custom-swatch custom-swatch-picker cp-btn" id="cp-toggle" title="Escolher outra cor" aria-label="Escolher outra cor" aria-expanded="false" aria-controls="cp-panel">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
             <input type="text" id="custom-color-hex" class="custom-hex-input" maxlength="7" placeholder="#00e57a"
                    oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value)) selectCustomColor(this.value)">
-          </div>
-
-          <div id="premium-palette-wrap">
-            <div class="prem-palette-title">Cores exclusivas <span class="prem-pill">PRO</span></div>
-            <div class="custom-palette" style="display:flex"><div class="custom-swatches" id="premium-swatches"></div></div>
+            <div class="cp-panel" id="cp-panel" hidden>
+              <div class="cp-sv" id="cp-sv" tabindex="0" role="slider" aria-label="Saturação e brilho"><div class="cp-thumb"></div></div>
+              <div class="cp-hue" id="cp-hue" tabindex="0" role="slider" aria-label="Matiz" aria-valuemin="0" aria-valuemax="360"><div class="cp-thumb"></div></div>
+            </div>
           </div>
 
           <div class="toggle-row" id="full-colorize-row" style="display:none">
@@ -1324,7 +1417,7 @@
     </div>
     <div class="modal-footer" style="justify-content:flex-end;gap:.6rem">
       <button class="btn-ghost" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="closeConfirm(false)">Cancelar</button>
-      <button id="confirm-ok-btn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--red);color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;font-weight:600;padding:.6rem 1.2rem;border:none;border-radius:7px;cursor:pointer;transition:opacity .2s" onmouseenter="this.style.opacity='.85'" onmouseleave="this.style.opacity='1'" onclick="closeConfirm(true)">
+      <button id="confirm-ok-btn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--red);color:#fff;font-family:'Instrument Sans',sans-serif;font-size:.82rem;font-weight:600;padding:.6rem 1.2rem;border:none;border-radius:7px;cursor:pointer;transition:opacity .2s" onmouseenter="this.style.opacity='.85'" onmouseleave="this.style.opacity='1'" onclick="closeConfirm(true)">
         Sim, resetar
       </button>
     </div>
@@ -1390,15 +1483,17 @@
 <script defer src="js/wallet.js"></script>
 <script defer src="js/simulation.js"></script>
 <script defer src="js/theme-settings.js"></script>
+<script defer src="js/color-picker.js"></script>
 <script defer src="js/paper-mode.js"></script>
 <script defer src="js/onboarding.js"></script>
-<script defer src="js/download.js"></script>
+<script defer src="js/download.js?v=3.0.0"></script>
 <script defer src="js/feedback.js"></script>
 <script defer src="js/home.js"></script>
 <script defer src="js/auth.js"></script>
 <script defer src="js/profile.js"></script>
 <script defer src="js/about.js"></script>
 <script defer src="js/view-loading.js"></script>
+<script defer src="js/glass.js"></script>
 <script defer src="js/engagement.js"></script>
 <script defer src="js/main.js"></script>
 <script src="qrc:///qtwebchannel/qwebchannel.js"></script>

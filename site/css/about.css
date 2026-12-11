@@ -14,7 +14,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--sub);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: .68rem;
   cursor: pointer;
   opacity: 0;
@@ -28,7 +28,7 @@
 .version-badge:hover{ opacity: 1; transform: translateY(-1px); }
 .version-badge .version-dot{
   width: 6px; height: 6px; border-radius: 50%;
-  background: var(--green, #00e57a);
+  background: var(--green, var(--green));
   flex-shrink: 0;
 }
 
@@ -55,10 +55,10 @@ body:has(.modal-overlay.open) .version-badge {
 .about-creator-avatar{
   width: 64px; height: 64px;
   border-radius: 50%;
-  background: var(--accent, #00e57a);
+  background: var(--accent, var(--green));
   color: #0a0a0a;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-weight: 700;
   font-size: 1.1rem;
   overflow: hidden;
@@ -76,7 +76,7 @@ body:has(.modal-overlay.open) .version-badge {
   border-top: 1px solid var(--border);
 }
 .about-version-row .v-num{
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: .9rem;
   color: var(--text);
 }

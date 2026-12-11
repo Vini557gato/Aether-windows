@@ -22,7 +22,7 @@
       gap: .2rem; padding: .4rem .1rem; border-radius: 10px;
       background: none; border: none; color: var(--sub); cursor: pointer;
       transition: color .15s, background .15s;
-      font-family: 'IBM Plex Sans', sans-serif;
+      font-family: 'Instrument Sans', sans-serif;
     }
     .bnav-item span {
       max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;

@@ -26,6 +26,8 @@ let paperModeTempStage = false; // true só depois de reiniciar o site, uma vez 
 function applyPaperMode(on){
   document.body.classList.toggle('paper-mode', !!on);
   paperModeEnabled = !!on;
+  // Modo Papel não tem efeito de vidro: faz o glass.js reavaliar (ligado ou não nas opções)
+  try{ if(window.AetherGlass && AetherGlass.refresh) AetherGlass.refresh(); }catch(e){}
 }
 
 function updatePaperButtonUI(){

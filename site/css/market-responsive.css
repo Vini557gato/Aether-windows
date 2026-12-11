@@ -1,0 +1,34 @@
+    /* ═══════════════════════════════
+       MARKET — cards em telas pequenas, tabela em telas maiores
+    ═══════════════════════════════ */
+    .market-cards { display: none; flex-direction: column; gap: .6rem; }
+
+    @media(max-width: 680px) {
+      .market-table-wrap { display: none; }
+      .market-cards { display: flex; }
+    }
+
+    .market-card-skel {
+      height: 84px; border-radius: 10px;
+      background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+      background-size: 200% 100%; animation: skelShine 1.4s infinite;
+    }
+
+    .market-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: .85rem .9rem;
+      background: var(--surface); display: flex; flex-direction: column; gap: .7rem;
+    }
+    .market-card-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+    .market-card-asset { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+    .market-card-asset .market-asset-icon { width: 34px; height: 34px; font-size: .68rem; flex-shrink: 0; }
+    .market-card-asset-info { min-width: 0; }
+    .market-card-symbol { font-weight: 700; font-size: .85rem; color: var(--text); }
+    .market-card-name { font-size: .65rem; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .market-card-price-block { text-align: right; flex-shrink: 0; }
+    .market-card-price { font-family: 'IBM Plex Mono', monospace; font-size: .82rem; color: var(--text); }
+    .market-card-change { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; margin-top: .15rem; }
+    .market-card-bottom { display: flex; align-items: center; gap: .5rem; }
+    .market-card-bottom .market-cat-pill { margin-right: auto; }
+    .market-card-bottom .market-buy-btn { flex: 1; text-align: center; padding: .55rem; }
+    .market-card-bottom .market-chat-btn { width: 38px; height: 38px; margin-left: 0; }
+

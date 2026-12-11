@@ -40,7 +40,7 @@ body.paper-mode.paper-mode-texture {
    com o seletor universal; carregado por último no <head>, então vence o
    empate de especificidade contra as regras originais */
 body.paper-mode * {
-  font-family: 'Patrick Hand', 'IBM Plex Sans', cursive, sans-serif !important;
+  font-family: 'Patrick Hand', 'Instrument Sans', cursive, sans-serif !important;
 }
 
 body.paper-mode h1,
@@ -88,6 +88,22 @@ body.paper-mode .btn-ghost,
 body.paper-mode .strategy-config-row {
   box-shadow: 1px 2px 0 rgba(58,47,28,.08);
 }
+
+/* SEM VIDRO no Modo Papel (esteja "Efeito de vidro" ligado ou não nas opções).
+   O principal é feito por js/glass.js, que põe html.no-glass enquanto body.paper-mode
+   existir (superfície sólida var(--card), sem refração/blur/brilho). Aqui ficam o
+   cinto-e-suspensório (nenhum backdrop-filter em nada, nem no desfoque dos overlays)
+   e o acabamento da aba ativa do dock, que no tema normal é uma "lente" esbranquiçada. */
+body.paper-mode,
+body.paper-mode * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.paper-mode .bnav-item.active {
+  background: rgba(var(--accent-rgb), .14);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .35) inset;
+}
+body.paper-mode .profile-menu .profile-item:hover { background: rgba(58,47,28,.07); }
 
 /* fundo dos overlays (por trás de modais/painéis) com tom quente em vez do
    preto padrão, pra não quebrar a vibe assim que um modal abre */
