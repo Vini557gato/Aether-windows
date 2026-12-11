@@ -1,0 +1,166 @@
+    /* ═══════════════════════════════
+       VIEW SYSTEM (Início / Mercado / Portfólio / Histórico)
+    ═══════════════════════════════ */
+    .view-port {
+      flex: 1;
+      min-height: 0;
+      width: min(calc(100% - 2.5rem), 1280px);
+      max-width: 100%;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      grid-template-rows: minmax(0, 1fr);
+      column-gap: 1rem;
+    }
+    .view { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; animation: viewIn .25s ease; }
+
+    .app-ad-rail {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      align-self: start;
+      position: sticky;
+      top: 1rem;
+      padding: 1.5rem .75rem 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .ad-rail-slot { min-height: 250px; display: flex; flex-direction: column; gap: .55rem; }
+    .app-ad-rail .ad-google-slot { display: block; width: 100%; min-height: 250px; }
+    .mobile-ad-inline { display: none; }
+    .native-shell .view-port { grid-template-columns: minmax(0, 1fr); }
+    .native-shell .app-ad-rail,
+    .native-shell .mobile-ad-inline { display: none !important; }
+
+    @media(max-width: 1100px) {
+      .view-port { grid-template-columns: minmax(0, 1fr); }
+      .app-ad-rail { display: none; }
+      .mobile-ad-inline {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        gap: .55rem;
+        min-height: 250px;
+        margin-top: 1.25rem;
+      }
+      .mobile-ad-inline .ad-google-slot { display: block; width: 100%; min-height: 250px; }
+    }
+    @media(max-height: 700px) and (min-width: 1101px) {
+      .app-ad-rail { padding-top: 1rem; }
+      .app-ad-rail .ad-rail-slot:nth-child(n + 2) { display: none; }
+    }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* views that aren't the strategy dashboard use a simple stacked grid */
+    #view-home, #view-market, #view-portfolio, #view-history {
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-areas: none;
+    }
+    #view-ranking { grid-template-columns: minmax(0, 1fr); }
+    #view-home > *, #view-market > *, #view-portfolio > *, #view-history > * {
+      grid-area: auto;
+      grid-column: span 12;
+    }
+    #view-home .card-s1, #view-home .card-s2, #view-home .card-s3,
+    #view-portfolio .card-s1, #view-portfolio .card-s2, #view-portfolio .card-s3 {
+      grid-area: auto;
+      grid-column: span 4;
+    }
+    #view-home .card-chart { grid-area: visible; grid-column: span 8; }
+    #view-home .card-strat { grid-area: auto; grid-column: span 4; }
+    @media(max-width: 880px) {
+      #view-home .card-s1, #view-home .card-s2, #view-home .card-s3,
+      #view-portfolio .card-s1, #view-portfolio .card-s2, #view-portfolio .card-s3 { grid-column: span 12; }
+      #view-home .card-chart, #view-home .card-strat { grid-column: span 12; }
+    }
+
+    /* ── home hero ── */
+    .home-hero {
+      grid-column: span 12;
+      display: grid; grid-template-columns: 1fr 300px; gap: 1rem;
+      align-items: stretch;
+    }
+    @media(max-width: 880px) { .home-hero { grid-template-columns: 1fr; } }
+    .home-hero-text {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb),.07), rgba(var(--accent-rgb),.01) 60%);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.6rem 1.7rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .home-hero-title { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: .5rem; }
+    .home-hero-title .accent { color: var(--green); }
+    .home-hero-sub { font-size: .82rem; color: var(--sub); line-height: 1.55; max-width: 480px; margin-bottom: 1.1rem; }
+    .home-hero-sub strong { color: var(--text); }
+    .home-hero-cta { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .home-hero-adslot {
+      border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); padding: .7rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      min-height: 200px;
+    }
+
+    /* ── ad components ── */
+    .ad-tag {
+      font-family: 'IBM Plex Mono', monospace; font-size: .55rem;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--sub);
+      border: 1px solid var(--border2); border-radius: 4px;
+      padding: .15rem .4rem; width: fit-content;
+    }
+    .ad-google-slot { flex: 1; display: flex; }
+    .ad-placeholder {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .4rem; border: 1px dashed var(--border2); border-radius: 8px;
+      color: var(--sub); font-size: .7rem; text-align: center; padding: 1rem;
+    }
+    .ad-placeholder-size { font-family: 'IBM Plex Mono', monospace; font-size: .6rem; opacity: .7; }
+
+    .feed-ads {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: .7rem;
+    }
+    @media(max-width: 880px) { .feed-ads { grid-template-columns: 1fr; } }
+    .feed-ad-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+      background: var(--surface); display: flex; flex-direction: column; gap: .5rem;
+      transition: border-color .2s, transform .15s;
+    }
+    .feed-ad-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .feed-ad-top { display: flex; align-items: center; gap: .6rem; }
+    .feed-ad-logo {
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .75rem;
+      color: #060a0e;
+    }
+    .feed-ad-name { font-size: .82rem; font-weight: 600; color: var(--text); }
+    .feed-ad-tagline { font-size: .68rem; color: var(--sub); line-height: 1.4; flex: 1; }
+    .feed-ad-cta {
+      align-self: flex-start; font-family: 'IBM Plex Sans', sans-serif;
+      font-size: .68rem; font-weight: 600; color: var(--green);
+      background: rgba(var(--accent-rgb),.08); border: 1px solid rgba(var(--accent-rgb),.25);
+      border-radius: 6px; padding: .35rem .7rem; cursor: pointer;
+      transition: background .2s;
+    }
+    .feed-ad-cta:hover { background: rgba(var(--accent-rgb),.16); }
+
+    /* ── home movers (em alta) ── */
+    .market-skel {
+      height: 38px; border-radius: 6px; margin-bottom: .5rem;
+      background: linear-gradient(90deg, var(--surface) 25%, var(--border) 50%, var(--surface) 75%);
+      background-size: 200% 100%; animation: skelShine 1.4s infinite;
+    }
+    @keyframes skelShine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+    .mover-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .55rem 0; border-bottom: 1px solid var(--border);
+      font-size: .78rem; cursor: pointer;
+    }
+    .mover-row:last-child { border-bottom: none; }
+    .mover-row:hover .mover-name { color: var(--green); }
+    .mover-left { display: flex; align-items: center; gap: .55rem; }
+    .mover-symbol { font-weight: 700; color: var(--text); transition: color .15s; }
+    .mover-symbol.mover-name { } /* alias target for hover */
+    .mover-cat { font-size: .62rem; color: var(--sub); }
+    .mover-right { text-align: right; }
+    .mover-price { font-family: 'IBM Plex Mono', monospace; font-size: .75rem; color: var(--text); }
+    .mover-change { font-family: 'IBM Plex Mono', monospace; font-size: .68rem; }
+

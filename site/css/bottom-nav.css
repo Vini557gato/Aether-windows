@@ -1,0 +1,50 @@
+    /* ═══════════════════════════════
+       BOTTOM NAV — barra de abas inferior, SÓ NO CELULAR
+       O tipo de aparelho vem de js/device.js (html[data-device="phone|tablet|desktop"]),
+       não do tamanho da janela. Tablet e PC usam a navbar de topo.
+    ═══════════════════════════════ */
+    .bottom-nav {
+      display: none; /* ativada via JS quando o usuário está logado */
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+      background: rgba(14,18,25,.92); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border2);
+      padding: .4rem .25rem calc(.4rem + env(safe-area-inset-bottom, 0px));
+      justify-content: space-between; align-items: stretch;
+      gap: .1rem;
+    }
+
+    /* só no celular a barra existe */
+    html[data-device="phone"] .bottom-nav.show { display: flex; }
+
+    .bnav-item {
+      flex: 1 1 0; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .2rem; padding: .4rem .1rem; border-radius: 10px;
+      background: none; border: none; color: var(--sub); cursor: pointer;
+      transition: color .15s, background .15s;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+    .bnav-item span {
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: .6rem; font-weight: 600; letter-spacing: 0;
+    }
+    .bnav-item:hover { color: var(--text); background: rgba(255,255,255,.03); }
+    .bnav-item.active { color: var(--green); background: rgba(var(--accent-rgb),.08); }
+
+    /* no celular a navegação fica só na barra de baixo: some o menu de abas do topo */
+    html[data-device="phone"] .nav-links { display: none; }
+    html[data-device="phone"] .profile-wrap { margin-left: auto; }
+
+    /* dá espaço para o conteúdo não ficar escondido atrás da barra */
+    html[data-device="phone"] body.has-bottom-nav .dash-body,
+    html[data-device="phone"] body.has-bottom-nav #view-port,
+    html[data-device="phone"] body.has-bottom-nav .view-port {
+      padding-bottom: 5.2rem;
+    }
+
+    /* elementos flutuantes sobem para ficar acima da barra (só no celular) */
+    html[data-device="phone"] body.has-bottom-nav .eng-toasts { bottom: 5.6rem; }
+    html[data-device="phone"] .fb-launcher { padding: .55rem; }
+    html[data-device="phone"] .fb-launcher span { display: none; }
+    html[data-device="phone"] body.has-bottom-nav .fb-launcher { bottom: 5.4rem; }
+    html[data-device="phone"] body.has-bottom-nav .version-badge { bottom: 70px; }

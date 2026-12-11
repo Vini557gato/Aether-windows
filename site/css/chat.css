@@ -1,0 +1,86 @@
+    /* ═══════════════════════════════
+       CHAT WIDGET
+    ═══════════════════════════════ */
+    .chat-launcher {
+      position: fixed; bottom: 1.4rem; right: 1.4rem; z-index: 60;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--green); color: #060a0e;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 4px 18px rgba(var(--accent-rgb),.35);
+      transition: transform .15s, background .2s;
+    }
+    .chat-launcher:hover { transform: scale(1.06); background: var(--green2); }
+    .chat-launcher-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--red); color: #fff; font-size: .62rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--bg);
+    }
+
+    .chat-box {
+      position: fixed; bottom: 1.4rem; right: 1.4rem; z-index: 65;
+      width: 320px; height: 440px; max-height: 70vh;
+      background: var(--card); border: 1px solid var(--border2); border-radius: 14px;
+      display: none; flex-direction: column; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    }
+    .chat-box.open { display: flex; }
+    @media(max-width: 480px) {
+      .chat-box { right: .6rem; left: .6rem; bottom: .8rem; width: auto; }
+      .chat-launcher { right: 1rem; bottom: 1rem; }
+    }
+
+    .chat-box-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .9rem 1rem; border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .chat-box-company { display: flex; align-items: center; gap: .6rem; }
+    .chat-box-avatar {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .68rem; color: #060a0e;
+      background: var(--green);
+    }
+    .chat-box-name { font-size: .8rem; font-weight: 600; color: var(--text); }
+    .chat-box-status { font-size: .62rem; color: var(--sub); display: flex; align-items: center; gap: .3rem; }
+    .chat-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+    .chat-box-body {
+      flex: 1; overflow-y: auto; padding: .9rem 1rem; display: flex; flex-direction: column; gap: .55rem;
+    }
+    .chat-empty {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: .6rem; color: var(--sub); padding: 1rem;
+    }
+    .chat-empty p { font-size: .72rem; line-height: 1.5; }
+
+    .chat-msg {
+      max-width: 80%; font-size: .76rem; line-height: 1.45; padding: .55rem .75rem;
+      border-radius: 10px; word-wrap: break-word;
+    }
+    .chat-msg.user {
+      align-self: flex-end; background: var(--green); color: #060a0e; border-bottom-right-radius: 3px;
+    }
+    .chat-msg.company {
+      align-self: flex-start; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-bottom-left-radius: 3px;
+    }
+    .chat-msg-time { font-size: .55rem; opacity: .6; margin-top: .25rem; display: block; }
+
+    .chat-box-input-row {
+      display: flex; align-items: center; gap: .5rem; padding: .7rem; border-top: 1px solid var(--border);
+    }
+    .chat-box-input-row input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: .55rem .8rem; color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: .78rem; outline: none;
+    }
+    .chat-box-input-row input:focus { border-color: var(--green); }
+    .chat-box-input-row button {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; border: none;
+      background: var(--green); color: #060a0e; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background .2s;
+    }
+    .chat-box-input-row button:hover { background: var(--green2); }
+

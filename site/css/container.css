@@ -1,0 +1,63 @@
+/* ═══════════════════════════════════════════════════════════════
+   CONTAINER DO APP — uma única régua pra tudo.
+
+   Navbar, banners, alerta de risco e corpo das telas (incl. coluna de
+   anúncios) usam EXATAMENTE a mesma conta de padding lateral, então as
+   bordas sempre alinham em qualquer largura de tela:
+
+     padding-inline = max( gutter , (100% − --app-max-w) / 2 )
+
+   - Fundo/bordas das barras continuam de ponta a ponta.
+   - A rolagem fica no .view-port (a tela toda), então a barra de
+     rolagem fica na borda da janela e a coluna de anúncios acompanha
+     o scroll (sticky), em vez de ficar parada.
+   Para mudar a largura do container, mexa só em --app-max-w.
+   (Este arquivo é carregado por último de propósito, pra vencer as
+   regras antigas de views.css / dashboard.css.)
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --app-max-w: 1240px;   /* largura útil do conteúdo (sem os gutters) */
+  --app-gutter: 1.2rem;
+  --app-pad: max(var(--app-gutter), calc((100% - var(--app-max-w)) / 2));
+}
+@media (max-width: 580px) { :root { --app-gutter: .8rem; } }
+
+#dashboard .banner,
+#dashboard #risk-alert,
+#dashboard .navbar {
+  padding-left: var(--app-pad);
+  padding-right: var(--app-pad);
+}
+
+/* área de rolagem = a tela toda; o conteúdo é centralizado por padding */
+#dashboard .view-port {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 1rem;
+  padding-left: var(--app-pad);
+  padding-right: var(--app-pad);
+  overflow-x: hidden;
+  overflow-y: auto;
+  grid-template-rows: auto;
+  align-content: start;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+#dashboard .view-port::-webkit-scrollbar { width: 4px; }
+#dashboard .view-port::-webkit-scrollbar-track { background: transparent; }
+#dashboard .view-port::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* as telas deixam de rolar sozinhas e de ter padding lateral próprio */
+#dashboard .view-port > .dash-body.view {
+  overflow: visible;
+  padding: 0 0 1.2rem;
+}
+#dashboard .app-ad-rail {
+  top: 1rem;
+  padding: .5rem 0 1rem;
+}
+@media (max-width: 580px) {
+  #dashboard .view-port { padding-top: .8rem; }
+  #dashboard .view-port > .dash-body.view { padding-bottom: .8rem; }
+}

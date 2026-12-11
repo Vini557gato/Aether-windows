@@ -1,0 +1,143 @@
+    /* ═══════════════════════════════
+       LANDING
+    ═══════════════════════════════ */
+    #landing {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: clamp(1rem, 4vw, 2.5rem);
+      transition: opacity .5s ease, transform .5s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+    }
+    /* Depois de entrar no app a landing fica com visibility:hidden (some do desenho e da composição).
+       Antes ela ficava só com opacity:0 POR CIMA do app (z-index 10 > 5), repintando sem parar
+       por causa do terminal digitando — no celular isso fazia o app piscar. O atraso de .5s no
+       visibility deixa a animação de saída terminar; ao voltar pro início (sem .exit) volta na hora. */
+    #landing.exit {
+      opacity: 0; transform: translateY(-16px) scale(.98); pointer-events: none;
+      visibility: hidden;
+      transition: opacity .5s ease, transform .5s cubic-bezier(.4,0,.2,1), visibility 0s linear .5s;
+    }
+
+    .glow-landing {
+      position: fixed; bottom: -160px; left: 50%;
+      transform: translateX(-50%);
+      width: min(700px, 100vw); height: 340px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,229,122,.13) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+      transition: opacity .5s ease;
+    }
+
+    .mono-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(.6rem, 1.5vw, .7rem);
+      color: var(--green); letter-spacing: .12em; text-transform: uppercase;
+      opacity: .7; margin-bottom: clamp(1rem, 3vh, 2rem);
+      animation: up .5s ease both; position: relative; z-index: 1;
+    }
+
+    .hero {
+      text-align: center; max-width: min(640px, 90vw);
+      animation: up .55s ease .1s both; position: relative; z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 4.4rem);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -.02em; color: var(--text);
+      margin-bottom: clamp(.7rem, 2vh, 1.3rem);
+    }
+    .hero h1 .accent { color: var(--green); }
+
+    .hero p {
+      font-size: clamp(.85rem, 1.8vw, 1.05rem);
+      font-weight: 300; color: var(--sub); line-height: 1.75;
+      max-width: min(420px, 88vw); margin: 0 auto;
+    }
+
+    .term-wrap {
+      margin: clamp(1.2rem, 3vh, 2.4rem) 0 clamp(1.4rem, 3.5vh, 2.8rem);
+      animation: up .55s ease .2s both; position: relative; z-index: 1;
+      max-width: 90vw;
+    }
+
+    .term-line {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: rgba(0,229,122,.05);
+      border: 1px solid rgba(0,229,122,.15);
+      border-radius: 6px; padding: .5rem 1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(.72rem, 1.8vw, .85rem);
+      color: var(--text); min-width: min(260px, 80vw);
+      max-width: 90vw; overflow: hidden;
+    }
+    .term-prompt { color: var(--green); flex-shrink: 0; }
+
+    .cursor-b {
+      display: inline-block; width: 8px; height: .9em;
+      background: var(--green); vertical-align: middle;
+      border-radius: 1px; margin-left: 1px;
+      animation: blink .9s step-end infinite; flex-shrink: 0;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .cta {
+      display: flex; align-items: center; gap: .9rem;
+      flex-wrap: wrap; justify-content: center;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity .45s ease, transform .45s ease;
+      position: relative; z-index: 1;
+      max-width: 90vw;
+    }
+    .cta.show { opacity: 1; transform: none; }
+
+    .btn-main {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--green); color: #060a0e;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: clamp(.8rem, 1.8vw, .9rem); font-weight: 600;
+      padding: .75rem 1.8rem; border: none; border-radius: 7px;
+      cursor: pointer; letter-spacing: .01em;
+      transition: background .2s, box-shadow .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-main:hover { background: var(--green2); box-shadow: 0 0 28px rgba(0,229,122,.38); transform: translateY(-2px); }
+    .btn-main:active { transform: scale(.97); }
+
+    .btn-ghost {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: clamp(.78rem, 1.8vw, .88rem); font-weight: 400;
+      color: var(--sub); background: none;
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: .73rem 1.4rem; cursor: pointer;
+      transition: color .2s, border-color .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--sub); transform: translateY(-1px); }
+
+    .stats {
+      display: flex; align-items: center;
+      gap: clamp(1rem, 3vw, 2.2rem);
+      margin-top: clamp(1.6rem, 4vh, 3.2rem);
+      opacity: 0; transition: opacity .5s ease;
+      position: relative; z-index: 1;
+      flex-wrap: wrap; justify-content: center;
+    }
+    .stats.show { opacity: 1; }
+    .stat { text-align: center; }
+    .stat-n { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 700; color: var(--text); }
+    .stat-n span { color: var(--green); }
+    .stat-l { font-size: clamp(.6rem, 1.2vw, .7rem); color: var(--sub); margin-top: .15rem; letter-spacing: .05em; }
+    .vsep { width: 1px; height: 28px; background: var(--border); }
+
+    @keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+
+/* modo demonstração */
+.demo-login { padding: .3rem .8rem; font-size: .7rem; white-space: nowrap; }
+body.is-demo #eng-chip { display: none !important; }
+
+.landing-links { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 1.1rem; flex-wrap: wrap; padding: 0 1rem; z-index: 3; }
+.landing-links a { color: var(--sub); font-family: 'IBM Plex Mono', monospace; font-size: .68rem; text-decoration: none; letter-spacing: .02em; }
+.landing-links a:hover { color: var(--green); }
+
+.profile-links a.profile-item { text-decoration: none; display: flex; font-size: .78rem; color: var(--sub); }

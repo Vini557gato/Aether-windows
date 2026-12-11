@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<!--
+  🚨 MEXEU NO CÓDIGO? ANTES DE TERMINAR: atualize APP_VERSION e
+  APP_VERSION_DATE em js/config.js (topo do arquivo). Isso é obrigatório
+  pra TODA alteração relevante — não pule essa etapa. Ver o comentário
+  grande em js/config.js pra mais contexto.
+-->
+<html lang="pt-BR">
+<head>
+  <script src="js/connectivity.js"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- detecta celular/tablet/PC pelo aparelho e grava em <html data-device>; precisa rodar antes do CSS desenhar -->
+  <script src="js/device.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <title>AetherTrade</title>
+  <meta name="description" content="Simulador gratuito de investimentos: pratique com R$ 10.000 virtuais, cotações reais de ações e criptomoedas, gráficos, carteira e estratégias automatizadas. Sem risco e sem dinheiro real."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="AetherTrade — simulador de investimentos com saldo virtual"/>
+  <meta property="og:description" content="Pratique compras e vendas de ações e criptomoedas com R$ 10.000 virtuais e cotações reais."/>
+  <meta property="og:locale" content="pt_BR"/>
+  <meta name="google-adsense-account" content="ca-pub-6015830030051136">
+  <!-- Google AdSense (somente web — lógica em js/ads.js). onerror avisa o ads.js se o script foi bloqueado -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6015830030051136"
+     crossorigin="anonymous" onerror="window.__adsScriptFailed=true"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet"/>
+  
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/risk-profile.css">
+<link rel="stylesheet" href="css/modal-onboarding.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/view-loading.css">
+<link rel="stylesheet" href="css/views.css">
+<link rel="stylesheet" href="css/quotes.css">
+<link rel="stylesheet" href="css/trade-strategy.css">
+<link rel="stylesheet" href="css/feedback.css">
+<link rel="stylesheet" href="css/home-pay.css">
+<link rel="stylesheet" href="css/bottom-nav.css">
+<link rel="stylesheet" href="css/quotes-responsive.css">
+<link rel="stylesheet" href="css/about.css">
+<link rel="stylesheet" href="css/paper-mode.css">
+<link rel="stylesheet" href="css/download.css">
+<link rel="stylesheet" href="css/engagement.css">
+<link rel="stylesheet" href="css/container.css">
+<link rel="stylesheet" href="css/premium.css">
+<link rel="stylesheet" href="css/sandbox.css">
+<link rel="stylesheet" href="css/report.css">
+<link rel="stylesheet" href="css/ads.css">
+<link rel="stylesheet" href="css/touch-perf.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="paper-wobble">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/>
+  </filter>
+</svg>
+
+<!-- ═══ VERSÃO DO SITE (aparece só um instante, logo após o login — clique abre "Sobre") ═══ -->
+<button class="version-badge" onclick="openAbout()" title="Sobre o AetherTrade">
+  <span class="version-dot"></span>
+  <span id="version-badge-text">...</span>
+</button>
+
+<!-- ═══ LANDING ═══ -->
+<div id="landing">
+  <div class="mono-tag">// investimentos &amp; algoritmos</div>
+
+  <div class="hero">
+    <h1>Invista com a<br/>precisão de um <span class="accent">algoritmo</span></h1>
+    <p>Estratégias automatizadas, análise em tempo real e controle total — tudo numa plataforma feita por devs, para investidores.</p>
+  </div>
+
+  <div class="term-wrap">
+    <div class="term-line">
+      <span class="term-prompt">$</span>
+      <span id="typed"></span><span class="cursor-b"></span>
+    </div>
+  </div>
+
+  <div class="cta" id="cta">
+    <button class="btn-main" onclick="startOrLogin()">Começar agora →</button>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><div class="stat-n">R$&nbsp;10<span>mil</span></div><div class="stat-l">de saldo virtual para começar</div></div>
+    <div class="vsep"></div>
+    <div class="stat"><div class="stat-n">8<span> ativos</span></div><div class="stat-l">ações e criptomoedas reais</div></div>
+    <div class="vsep"></div>
+    <div class="stat"><div class="stat-n">0<span>%</span></div><div class="stat-l">de risco: dinheiro 100% simulado</div></div>
+  </div>
+
+  <nav class="landing-links" aria-label="Informações">
+    <a href="/sobre">Sobre</a><a href="/aprender/">Aprender</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="/contato">Contato</a>
+  </nav>
+</div>
+
+<div class="glow-landing"></div>
+
+<!-- ═══ DASHBOARD ═══ -->
+<div id="dashboard">
+
+  <div class="banner" id="banner">
+    <div class="banner-left">
+      <div class="banner-dot"></div>
+      <span>Você está no <strong>modo simulação</strong> &nbsp;—&nbsp;</span>
+      <span class="banner-label">saldo virtual de R$ 10.000,00 · nenhum valor real envolvido</span>
+    </div>
+    <div class="banner-right">
+      <button class="banner-dismiss" onclick="document.getElementById('banner').style.display='none'" title="Fechar">✕</button>
+    </div>
+  </div>
+
+  <div class="banner" id="demo-banner" style="display:none">
+    <div class="banner-left">
+      <div class="banner-dot"></div>
+      <span><strong>Modo demonstração</strong> &nbsp;—&nbsp;</span>
+      <span class="banner-label">explore à vontade. Para operar e salvar seu progresso, crie uma conta gratuita.</span>
+    </div>
+    <div class="banner-right">
+      <button class="btn-main demo-login" onclick="openAuth('login')">Entrar / Criar conta</button>
+    </div>
+  </div>
+
+  <div class="banner sandbox-banner" id="sbx-banner" style="display:none">
+    <div class="banner-left">
+      <div class="banner-dot"></div>
+      <span><strong>Modo Sandbox<span id="sbx-day"></span></strong> &nbsp;—&nbsp;</span>
+      <span class="banner-label">conta de testes isolada: nada aqui afeta seu saldo real, ranking ou pontos.</span>
+    </div>
+    <div class="banner-right">
+      <button class="sbx-banner-btn" onclick="Sandbox.openPanel()">Painel</button>
+      <button class="sbx-banner-btn ghost" onclick="Sandbox.exit()">Sair</button>
+    </div>
+  </div>
+
+  <!-- alerta de risco -->
+  <div id="risk-alert" style="display:none;background:rgba(255,77,106,.08);border-bottom:1px solid rgba(255,77,106,.25);padding:.45rem 1.2rem;align-items:center;justify-content:space-between;gap:.8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:.5rem;color:var(--red);">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <strong>Alerta de risco</strong> &nbsp;—&nbsp;
+      <span id="risk-alert-pct"></span>
+    </div>
+    <button onclick="document.getElementById('risk-alert').style.display='none'" style="background:none;border:none;color:var(--sub);cursor:pointer;font-size:.9rem;padding:.1rem;">✕</button>
+  </div>
+
+  <div class="navbar">
+    <div class="nav-logo" onclick="goHome()" title="Voltar ao início">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><span style="color:var(--green)">Aether</span><span style="color:var(--sub)">.Trade</span></span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link active" data-view="home" onclick="switchView('home')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-link" data-view="market" onclick="switchView('market')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="13"/><line x1="10" y1="20" x2="10" y2="9"/><line x1="16" y1="20" x2="16" y2="5"/><line x1="22" y1="20" x2="22" y2="14"/></svg>
+        <span>Mercado</span>
+      </button>
+      <button class="nav-link" data-view="dashboard" onclick="switchView('dashboard')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-link" data-view="portfolio" onclick="switchView('portfolio')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Carteira</span>
+      </button>
+      <button class="nav-link" data-view="history" onclick="switchView('history')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
+        <span>Histórico</span>
+      </button>
+      <button class="nav-link" data-view="ranking" onclick="switchView('ranking')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        <span>Classificação</span>
+      </button>
+    </div>
+    <button class="eng-chip" id="eng-chip" onclick="Engage.openHub()"></button>
+    <div class="profile-wrap" id="profile-wrap">
+      <div class="nav-avatar" id="nav-avatar" onclick="toggleProfileMenu()" title="Entrar">--</div>
+      <div class="profile-menu" id="profile-menu">
+        <div class="profile-header">
+          <div class="profile-avatar-lg" id="menu-avatar-lg">--</div>
+          <div class="profile-info">
+            <div class="profile-name" id="menu-name">Visitante</div>
+            <div class="profile-email" id="menu-email">—</div>
+          </div>
+        </div>
+        <div class="profile-section">
+          <button class="profile-item" onclick="closeProfileMenu(); openPanel('account')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Minha conta
+          </button>
+          <button class="profile-item" onclick="closeProfileMenu(); openPanel('settings')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Configurações
+          </button>
+          <button class="profile-item" onclick="closeProfileMenu(); openPanel('performance')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+            Meu desempenho
+          </button>
+          <button class="profile-item" onclick="closeProfileMenu(); Engage.openHub()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
+            Desempenho e conquistas
+          </button>
+          <button class="profile-item prem-item" onclick="closeProfileMenu(); Premium.openModal()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
+            <span id="prem-menu-label">Aether Premium</span><span class="prem-pill" id="prem-pill" style="display:none">PRO</span>
+          </button>
+          <button class="profile-item prem-item" onclick="closeProfileMenu(); Report.open()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            <span>Relatório avançado</span><span class="prem-pill">PRO</span>
+          </button>
+          <button class="profile-item prem-item" onclick="closeProfileMenu(); Sandbox.toggle()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/></svg>
+            <span id="sbx-menu-label">Sandbox</span><span class="prem-pill">PRO</span>
+          </button>
+          <button class="profile-item" id="ads-test-item" style="display:none" onclick="closeProfileMenu(); Ads.toggleTest()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 14l6 0"/></svg>
+            <span id="ads-test-label">Anúncios (teste): ligados</span>
+          </button>
+          <button class="profile-item" onclick="openAbout()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Sobre
+          </button>
+        </div>
+        <div class="profile-section profile-links">
+          <a class="profile-item" href="/aprender/" target="_blank" rel="noopener">Guias para aprender</a>
+          <a class="profile-item" href="/privacidade" target="_blank" rel="noopener">Privacidade</a>
+          <a class="profile-item" href="/termos" target="_blank" rel="noopener">Termos de uso</a>
+        </div>
+        <div class="profile-section">
+          <button class="profile-item danger" onclick="logOut()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sair da conta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view-port">
+
+  <!-- ── VIEW: INÍCIO ── -->
+  <div class="dash-body view" id="view-home">
+
+    <!-- ── carteira (estilo app financeiro) ── -->
+    <section class="card pay-hero" id="pay-hero">
+      <div class="pay-top">
+        <div class="pay-hello">Olá, <span id="home-greet-name">investidor</span></div>
+        <span class="pay-sim">Conta simulada</span>
+      </div>
+      <div class="pay-label">Patrimônio total<button class="help-tip" data-tip="Patrimônio = dinheiro livre (caixa) + valor atual de todos os ativos que você tem." aria-label="Ajuda">?</button></div>
+      <div class="pay-amount" id="home-saldo">R$ 10.000,00</div>
+      <div class="pay-delta">
+        <span class="card-badge up" id="home-saldo-badge">▲ +0,00%</span>
+        <span class="pay-lucro green" id="home-lucro">+R$ 0,00</span>
+        <small>desde que você entrou</small>
+      </div>
+      <div class="pay-split">
+        <div><small>Dinheiro livre</small><b id="home-saldo-inline">R$ 10.000,00</b></div>
+        <div><small>Investido em ativos</small><b id="home-invested">R$ 0,00</b></div>
+        <div><small>Ativos em carteira</small><b id="home-ativos">0</b></div>
+      </div>
+      <div class="pay-alloc" id="home-alloc"></div>
+      <div class="pay-actions">
+        <button type="button" onclick="switchView('market')"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Investir</button>
+        <button type="button" onclick="switchView('portfolio')"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>Carteira</button>
+        <button type="button" onclick="switchView('dashboard')"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Robô</button>
+        <button type="button" onclick="switchView('history')"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Extrato</button>
+      </div>
+    </section>
+
+    <!-- resumo compacto de metas/desempenho (expande sob demanda) -->
+    <section class="eng-today" id="eng-today"></section>
+
+    <div class="card card-chart pay-chart">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <div class="chart-title">Performance do portfólio<button class="fb-mini" type="button" title="Enviar feedback sobre o gráfico de patrimônio" aria-label="Enviar feedback sobre o gráfico de patrimônio" onclick="Feedback.open('grafico')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button></div>
+          <span class="market-status-pill" id="market-status-home" title="Ações (B3) fechadas. Criptomoedas operam 24h."><span class="dot"></span>Mercado de ações fechado</span>
+        </div>
+        <div class="chart-tabs" role="group" aria-label="Período do gráfico">
+          <button type="button" class="chart-tab active" data-range="1D" aria-pressed="true" title="Últimas 24 horas" onclick="setEquityRange('1D')">1D</button>
+          <button type="button" class="chart-tab" data-range="1S" aria-pressed="false" title="Últimos 7 dias" onclick="setEquityRange('1S')">1S</button>
+          <button type="button" class="chart-tab" data-range="1M" aria-pressed="false" title="Últimos 30 dias" onclick="setEquityRange('1M')">1M</button>
+        </div>
+      </div>
+      <canvas id="homeChart" height="130"></canvas>
+      <div class="chart-range-note" data-for="homeChart"></div>
+      <div class="chart-hint"><span class="up">▲</span><span class="down">▼</span> momentos de maior variação · passe o dedo ou o mouse no gráfico para ver</div>
+    </div>
+
+    <div class="card card-pos" id="home-positions">
+      <div class="card-label" style="display:flex;align-items:center;justify-content:space-between">
+        <span>Minhas posições</span>
+        <a href="#" class="pay-link" onclick="switchView('portfolio');return false">Ver tudo</a>
+      </div>
+      <div id="home-pos-list"></div>
+    </div>
+
+    <div class="card card-movers">
+      <div class="card-label">Em alta no mercado<button class="fb-mini" type="button" title="Enviar feedback sobre Em alta no mercado" aria-label="Enviar feedback" onclick="Feedback.open('home')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button></div>
+      <div class="strat-list" id="home-movers">
+        <div class="market-skel"></div><div class="market-skel"></div><div class="market-skel"></div><div class="market-skel"></div>
+      </div>
+    </div>
+
+    <div class="home-ad-row">
+      <div class="home-hero-adslot">
+        <div class="ad-tag">Publicidade</div>
+        <div class="ad-google-slot" id="ad-google-slot-1" data-adsense>
+          <!-- Anúncio AdSense: o <ins> é criado por Ads.init() (js/ads.js) quando ADSENSE_SLOT_HOME estiver preenchido e o app rodar na web.
+               Enquanto isso, o placeholder abaixo continua visível. -->
+          <div class="ad-placeholder">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+            <span>Espaço para anúncio Google AdSense</span>
+            <span class="ad-placeholder-size">300×250</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── VIEW: RANKING ── -->
+  <div class="dash-body view" id="view-ranking" style="display:none">
+    <div class="eng-ranking" id="eng-ranking"></div>
+    <div class="mobile-ad-inline" aria-label="Publicidade">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot mobile-ad-slot" id="ad-mobile-ranking" data-adsense></div>
+    </div>
+  </div>
+
+  <!-- ── VIEW: MERCADO ── -->
+  <div class="dash-body view" id="view-market" style="display:none">
+
+    <div class="market-toolbar" style="grid-column: span 12">
+      <div class="market-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="market-search-input" placeholder="Buscar ativo (ex: PETR4, BTC...)" oninput="renderMarketList()"/>
+      </div>
+      <div class="market-filters" id="market-filters">
+        <button class="market-filter active" data-cat="all" onclick="setMarketFilter('all')">Todos</button>
+        <button class="market-filter" data-cat="acao" onclick="setMarketFilter('acao')">Ações</button>
+        <button class="market-filter" data-cat="cripto" onclick="setMarketFilter('cripto')">Criptomoedas</button>
+      </div>
+      <span class="risk-profile-badge" onclick="openRiskProfile()" title="Seu perfil de investidor — clique pra ver ou refazer"></span>
+      <button class="fb-mini" type="button" title="Enviar feedback sobre o Mercado" aria-label="Enviar feedback sobre o Mercado" onclick="Feedback.open('mercado')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button>
+      <button class="market-refresh" id="market-refresh-btn" onclick="loadMarketData(true)" title="Atualizar cotações">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+      <span class="market-status-pill" id="market-status-market" title="Ações (B3) fechadas. Criptomoedas operam 24h."><span class="dot"></span>Ações: mercado fechado</span>
+    </div>
+
+    <div class="market-note" style="grid-column: span 12" id="market-note"></div>
+
+    <div class="market-table-wrap" style="grid-column: span 12">
+      <table class="orders-table market-table">
+        <thead>
+          <tr><th>Ativo</th><th>Preço</th><th>Variação (dia)</th><th>Categoria</th><th></th></tr>
+        </thead>
+        <tbody id="market-body">
+          <tr><td colspan="5" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1.4rem 0">Carregando cotações…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="market-cards" id="market-cards" style="grid-column: span 12">
+      <div class="market-card-skel"></div>
+      <div class="market-card-skel"></div>
+      <div class="market-card-skel"></div>
+    </div>
+    <div class="mobile-ad-inline" aria-label="Publicidade">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot mobile-ad-slot" id="ad-mobile-market" data-adsense></div>
+    </div>
+
+  </div>
+
+  <!-- ── VIEW: PORTFÓLIO ── -->
+  <div class="dash-body view" id="view-portfolio" style="display:none">
+    <div class="card card-s1">
+      <div class="card-label">Valor total em ativos</div>
+      <div class="card-value" id="port-total-value">R$ 0,00</div>
+      <div class="card-badge up" id="port-total-badge">▲ +0,00%</div>
+    </div>
+    <div class="card card-s2">
+      <div class="card-label">Caixa disponível</div>
+      <div class="card-value green" id="port-cash">R$ 10.000,00</div>
+      <div class="card-badge up">▲ pronto p/ investir</div>
+    </div>
+    <div class="card card-s3">
+      <div class="card-label">Posições abertas</div>
+      <div class="card-value" id="port-count">0</div>
+      <div class="card-badge up">▲ ativos distintos</div>
+    </div>
+
+    <!-- ── MINHA CARTEIRA (manual) ── -->
+    <div class="card card-orders" style="grid-column: span 12">
+      <div class="portfolio-section-head">
+        <div>
+          <div class="card-label">Minha carteira<button class="fb-mini" type="button" title="Enviar feedback sobre o Portfólio" aria-label="Enviar feedback sobre o Portfólio" onclick="Feedback.open('portfolio')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button></div>
+          <div class="portfolio-section-sub">Posições que você decidiu comprar manualmente no Mercado.</div>
+        </div>
+        <div class="portfolio-section-stat">
+          <span id="port-manual-value">R$ 0,00</span>
+          <small id="port-manual-count">0 posições</small>
+        </div>
+      </div>
+      <div class="market-table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr><th>Ativo</th><th>Qtd</th><th>Preço médio</th><th>Preço atual</th><th>Variação</th><th></th></tr>
+          </thead>
+          <tbody id="portfolio-body">
+            <tr><td colspan="6" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1rem 0">Você ainda não tem posições. Visite o <a href="#" onclick="switchView('market');return false" style="color:var(--green)">Mercado</a> para investir.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="market-cards" id="portfolio-cards"></div>
+    </div>
+
+    <!-- ── CARTEIRA AUTOMATIZADA ── -->
+    <div class="card card-orders card-auto-portfolio" style="grid-column: span 12">
+      <div class="portfolio-section-head">
+        <div>
+          <div class="card-label">
+            <span class="auto-portfolio-badge">Automatizado</span>
+            Carteira automatizada<button class="fb-mini" type="button" title="Enviar feedback sobre a carteira automatizada" aria-label="Enviar feedback sobre a carteira automatizada" onclick="Feedback.open('estrategias')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button>
+          </div>
+          <div class="portfolio-section-sub">Operada pela estratégia que você configurou — o robô compra e vende dentro do limite que você investiu manualmente. Ajuste em <a href="#" onclick="switchView('dashboard');return false" style="color:var(--green)">Dashboard</a>.</div>
+        </div>
+        <div class="portfolio-section-stat">
+          <span id="port-auto-value">R$ 0,00</span>
+          <small id="port-auto-count">0 posições</small>
+        </div>
+      </div>
+      <div class="market-table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr><th>Ativo</th><th>Qtd</th><th>Preço médio</th><th>Preço atual</th><th>Variação</th><th></th></tr>
+          </thead>
+          <tbody id="portfolio-auto-body">
+            <tr><td colspan="6" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1rem 0">Nenhum ativo em automação ainda. Ative estratégias em <a href="#" onclick="switchView('dashboard');return false" style="color:var(--green)">Dashboard</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="market-cards" id="portfolio-auto-cards"></div>
+    </div>
+    <div class="mobile-ad-inline" aria-label="Publicidade">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot mobile-ad-slot" id="ad-mobile-portfolio" data-adsense></div>
+    </div>
+  </div>
+
+  <!-- ── VIEW: HISTÓRICO ── -->
+  <div class="dash-body view" id="view-history" style="display:none">
+    <div class="card card-orders" style="grid-column: span 12">
+      <div class="card-label">Histórico completo de ordens<button class="fb-mini" type="button" title="Enviar feedback sobre o Histórico" aria-label="Enviar feedback sobre o Histórico" onclick="Feedback.open('historico')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button></div>
+      <div class="market-table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr><th>Ativo</th><th>Tipo</th><th>Qtd</th><th>Preço</th><th>Total</th><th>Resultado</th><th>Data/Hora</th></tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="7" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1rem 0">Nenhuma ordem registrada ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="market-cards" id="history-cards"></div>
+    </div>
+    <div class="mobile-ad-inline" aria-label="Publicidade">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot mobile-ad-slot" id="ad-mobile-history" data-adsense></div>
+    </div>
+  </div>
+
+  <!-- ── VIEW: DASHBOARD (estratégias automatizadas) ── -->
+  <div class="dash-body view" id="view-dashboard" style="display:none">
+    <div class="card card-s1">
+      <div class="card-label">Dinheiro livre (caixa)<button class="help-tip" data-tip="É o dinheiro parado, pronto para comprar ativos. O patrimônio total soma esse caixa com o valor dos ativos." aria-label="Ajuda">?</button></div>
+      <div class="card-value" id="saldo">R$ 10.000,00</div>
+      <div class="card-badge up" id="saldo-badge">▲ +0,00%</div>
+    </div>
+    <div class="card card-s2">
+      <div class="card-label">Ganho ou perda<button class="help-tip" data-tip="Quanto seu patrimônio subiu ou caiu desde que você abriu o app nesta sessão." aria-label="Ajuda">?</button></div>
+      <div class="card-value green" id="lucro">+R$ 0,00</div>
+      <div class="card-badge neutral">desde que você entrou</div>
+    </div>
+    <div class="card card-s3">
+      <div class="card-label">Ordens executadas</div>
+      <div class="card-value" id="ordens">0</div>
+      <div class="card-badge up">▲ sessão atual</div>
+    </div>
+
+    <div class="card card-chart">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <div class="chart-title">Performance do portfólio</div>
+          <span class="market-status-pill" id="market-status-dash" title="Ações (B3) fechadas. Criptomoedas operam 24h."><span class="dot"></span>Mercado de ações fechado</span>
+        </div>
+        <div class="chart-tabs" role="group" aria-label="Período do gráfico">
+          <button type="button" class="chart-tab active" data-range="1D" aria-pressed="true" title="Últimas 24 horas" onclick="setEquityRange('1D')">1D</button>
+          <button type="button" class="chart-tab" data-range="1S" aria-pressed="false" title="Últimos 7 dias" onclick="setEquityRange('1S')">1S</button>
+          <button type="button" class="chart-tab" data-range="1M" aria-pressed="false" title="Últimos 30 dias" onclick="setEquityRange('1M')">1M</button>
+        </div>
+      </div>
+      <canvas id="perfChart" height="130"></canvas>
+      <div class="chart-range-note" data-for="perfChart"></div>
+      <div class="chart-hint"><span class="up">▲</span><span class="down">▼</span> momentos de maior variação · passe o dedo ou o mouse no gráfico para ver</div>
+    </div>
+
+    <div class="card card-strat">
+      <div class="card-label" style="display:flex;align-items:center;justify-content:space-between">
+        <span style="display:flex;align-items:center">Estratégias<button class="help-tip" data-tip="Estratégia = o robô compra e vende sozinho um ativo seu, sempre dentro do limite que você investiu à mão." aria-label="Ajuda">?</button>
+          <span class="risk-profile-badge" style="margin-left:.5rem" onclick="openRiskProfile()" title="Seu perfil de investidor — clique pra ver ou refazer"></span>
+        </span>
+        <button class="strat-config-btn" onclick="openStrategyConfig()" title="Configurar ativos da simulação">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Configurar
+        </button>
+      </div>
+      <div class="strat-list" id="strat-list">
+        <!-- preenchido dinamicamente por renderStrategyList(), conforme os ativos configurados -->
+      </div>
+    </div>
+
+    <div class="card card-orders">
+      <div class="card-label">Últimas ordens<button class="fb-mini" type="button" title="Enviar feedback sobre o Dashboard" aria-label="Enviar feedback sobre o Dashboard" onclick="Feedback.open('dashboard')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg></button></div>
+      <table class="orders-table">
+        <thead>
+          <tr><th>Ativo</th><th>Tipo</th><th>Qtd</th><th>Preço</th><th>Resultado</th><th>Hora</th></tr>
+        </thead>
+        <tbody id="orders-body">
+          <tr><td colspan="6" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1rem 0">Aguardando primeiras ordens…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mobile-ad-inline" aria-label="Publicidade">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot mobile-ad-slot" id="ad-mobile-dashboard" data-adsense></div>
+    </div>
+  </div>
+
+  <aside class="app-ad-rail" aria-label="Publicidade">
+    <div class="ad-rail-slot">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot" id="ad-rail-primary" data-adsense></div>
+    </div>
+    <div class="ad-rail-slot">
+      <span class="ad-tag">Publicidade</span>
+      <div class="ad-google-slot" id="ad-rail-secondary" data-adsense></div>
+    </div>
+    <button type="button" class="prem-adlink" onclick="Premium.openModal('ads')">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg>
+      Remover anúncios
+    </button>
+  </aside>
+
+  </div><!-- /view-port -->
+</div><!-- /dashboard -->
+
+<!-- ═══ BOTTOM NAV (barra de abas — só no celular, ver js/device.js) ═══ -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bnav-item active" data-view="home" onclick="switchView('home')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+    <span>Início</span>
+  </button>
+  <button class="bnav-item" data-view="market" onclick="switchView('market')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="13"/><line x1="10" y1="20" x2="10" y2="9"/><line x1="16" y1="20" x2="16" y2="5"/><line x1="22" y1="20" x2="22" y2="14"/></svg>
+    <span>Mercado</span>
+  </button>
+  <button class="bnav-item" data-view="dashboard" onclick="switchView('dashboard')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Dashboard</span>
+  </button>
+  <button class="bnav-item" data-view="portfolio" onclick="switchView('portfolio')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+    <span>Carteira</span>
+  </button>
+  <button class="bnav-item" data-view="history" onclick="switchView('history')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 16 14"/></svg>
+    <span>Histórico</span>
+  </button>
+  <button class="bnav-item" data-view="ranking" onclick="switchView('ranking')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+    <span>Ranking</span>
+  </button>
+</nav>
+
+<!-- ═══ STRATEGY CONFIG MODAL (escolher ativos e quantidade da simulação) ═══ -->
+<div class="modal-overlay" id="asset-chart-overlay" onclick="assetChartBgClose(event)" style="z-index:74">
+  <div class="modal trade-modal-box" style="max-width:560px">
+    <div class="modal-slide trade-modal-slide" style="min-height:auto;align-items:stretch">
+      <button class="modal-close" onclick="closeAssetChart()">✕</button>
+      <div class="slide-title" style="font-size:.95rem;margin-bottom:.2rem" id="asset-chart-title">—</div>
+      <p style="font-size:.66rem;color:var(--sub);margin-bottom:.8rem">Gráfico construído ao vivo com as cotações desta sessão — não é histórico real, some ao recarregar a página.</p>
+      <div id="asset-chart-note" style="font-size:.72rem;color:var(--sub);text-align:center;padding:2rem 1rem"></div>
+      <div style="position:relative;height:260px">
+        <canvas id="asset-chart-canvas"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="risk-profile-overlay" onclick="riskProfileBgClose(event)" style="z-index:76">
+  <div class="modal trade-modal-box risk-quiz-box" style="max-width:320px">
+    <div class="modal-slide trade-modal-slide" style="min-height:auto;align-items:stretch;padding:1.3rem 1.4rem 1rem">
+      <button class="modal-close" onclick="closeRiskProfile()">✕</button>
+
+      <div id="risk-quiz-view">
+        <div class="slide-title" style="font-size:.92rem;margin-bottom:.7rem">Qual seu perfil de investidor?</div>
+        <div id="risk-quiz-list"><!-- preenchido dinamicamente, 1 pergunta por vez --></div>
+        <div class="risk-quiz-dots" id="risk-quiz-dots"></div>
+      </div>
+
+      <div id="risk-result-view" style="display:none;text-align:center;padding:.3rem 0 .6rem">
+        <div style="font-size:.68rem;color:var(--sub);margin-bottom:.4rem">Seu perfil é</div>
+        <div class="risk-result-label" id="risk-result-label">—</div>
+        <p style="font-size:.74rem;color:var(--sub);line-height:1.5;max-width:30ch;margin:.6rem auto 0" id="risk-result-desc"></p>
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:space-between;gap:.5rem;padding:.8rem 1.4rem 1.1rem">
+      <button class="btn-ghost" style="font-size:.74rem;padding:.5rem .9rem" id="risk-quiz-skip" onclick="closeRiskProfile()">Agora não</button>
+      <div class="risk-quiz-nav" id="risk-quiz-nav" style="display:flex;gap:.4rem">
+        <button class="btn-ghost" style="font-size:.74rem;padding:.5rem .8rem" id="risk-quiz-prev" onclick="prevRiskStep()">Voltar</button>
+        <button class="btn-main" style="font-size:.74rem;padding:.5rem 1rem" id="risk-quiz-next" onclick="nextRiskStep()" disabled>Avançar</button>
+      </div>
+      <button class="btn-main" style="padding:.5rem 1rem;font-size:.74rem;display:none" id="risk-result-close" onclick="closeRiskProfile()">Fechar</button>
+      <button class="btn-ghost" style="font-size:.74rem;padding:.5rem .9rem;display:none" id="risk-result-retake" onclick="retakeRiskQuiz()">Refazer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="strategy-overlay" onclick="strategyBgClose(event)" style="z-index:75">
+  <div class="modal trade-modal-box" style="max-width:480px">
+    <div class="modal-slide trade-modal-slide" style="min-height:auto;align-items:stretch">
+      <button class="modal-close" onclick="closeStrategyConfig()">✕</button>
+
+      <div class="slide-title" style="font-size:1.05rem;margin-bottom:.3rem">Configurar estratégias</div>
+      <p style="font-size:.74rem;color:var(--sub);line-height:1.5;margin-bottom:1.1rem">
+        Escolha quais ativos <strong>que você já possui</strong> entram na simulação automática do Dashboard e a quantidade de referência usada em cada ordem. Compre o ativo no Mercado primeiro pra liberar a automação nele.
+      </p>
+
+      <div class="strategy-config-list" id="strategy-config-list">
+        <!-- preenchido dinamicamente -->
+      </div>
+
+      <div class="strategy-config-empty-warn" id="strategy-config-warn" style="display:none">
+        Selecione ao menos um ativo para a simulação continuar operando.
+      </div>
+    </div>
+    <div class="modal-footer" style="justify-content:flex-end;gap:.6rem">
+      <button class="btn-ghost" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="closeStrategyConfig()">Cancelar</button>
+      <button class="btn-main" style="padding:.6rem 1.3rem;font-size:.82rem" onclick="saveStrategyConfig()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-progress"><div class="modal-progress-fill" id="modal-prog"></div></div>
+    <div class="modal-slide" id="modal-slide">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="slide-visual" id="slide-visual"></div>
+      <div class="slide-icon"   id="slide-icon"></div>
+      <div class="slide-tag"    id="slide-tag"></div>
+      <div class="slide-title"  id="slide-title"></div>
+      <div class="slide-desc"   id="slide-desc"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-dots" id="modal-dots"></div>
+      <div class="modal-nav">
+        <button class="modal-nav-btn" id="btn-prev" onclick="prevSlide()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="modal-nav-btn" id="btn-next" onclick="nextSlide()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODO PAPEL — modal de senha do easter egg ═══ -->
+<div class="modal-overlay" id="paper-password-overlay" onclick="paperPasswordBgClose(event)" style="z-index:90">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-slide" style="min-height:auto;padding:1.6rem 1.8rem">
+      <button class="modal-close" onclick="closePaperPasswordModal()">✕</button>
+      <div class="slide-title" id="paper-password-title" style="font-size:.95rem;margin-bottom:.3rem">Duvido você descobrir a senha 👀</div>
+      <p style="font-size:.72rem;color:var(--sub);line-height:1.5;margin-bottom:1rem">
+        Dica: é a senha mais fácil que existe.
+      </p>
+      <input type="password" id="paper-password-input" inputmode="numeric" maxlength="4" placeholder="****" autocomplete="off"
+             style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .8rem;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:.85rem;outline:none;margin-bottom:.6rem"
+             onkeydown="if(event.key==='Enter') confirmPaperPassword()"/>
+      <div id="paper-password-error" style="display:none;font-size:.7rem;color:var(--red);margin-bottom:.6rem"></div>
+      <button class="btn-main" style="width:100%;padding:.6rem;font-size:.82rem" onclick="confirmPaperPassword()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SOBRE ═══ -->
+<div class="modal-overlay" id="about-overlay" onclick="aboutBgClose(event)" style="z-index:85">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-slide" style="min-height:auto;padding:1.8rem 1.8rem 1.4rem">
+      <button class="modal-close" onclick="closeAbout()">✕</button>
+      <div class="slide-title" style="font-size:1rem;margin-bottom:1rem">Sobre o AetherTrade</div>
+
+      <div class="about-body">
+        <div class="about-creator">
+          <div class="about-creator-avatar" id="about-creator-avatar">--</div>
+          <div>
+            <div class="about-creator-name" id="about-creator-name">—</div>
+            <div class="about-creator-role">Criador &amp; desenvolvedor</div>
+          </div>
+        </div>
+
+        <div class="about-version-row">
+          <span class="v-num" id="about-version">v—</span>
+          <span class="v-label" id="about-version-label">—</span>
+        </div>
+        <div class="about-version-date" id="about-version-date" style="font-size:.66rem;color:var(--sub);margin-top:.2rem">—</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DOWNLOAD DO APP ═══
+     Windows: já disponível, baixa direto o arquivo em /downloads/AetherTrade-Setup.exe
+     (troque esse caminho/nome aí embaixo se o instalador final tiver outro nome).
+     Android: "em breve", ainda sem link.
+     Este popup abre tanto pelo botão da landing (antes do login) quanto
+     sozinho, uma única vez, logo depois do login — pra quem já tinha
+     conta antes dessa feature existir (ver js/download.js). -->
+<!-- ═══ RELATÓRIO AVANÇADO — Premium (js/report.js) ═══ -->
+<div class="modal-overlay" id="rep-overlay" onclick="Report.bgClose(event)">
+  <div class="modal rep-modal">
+    <div class="modal-slide">
+      <button class="modal-close" onclick="Report.close()">✕</button>
+      <div class="rep-head">
+        <div class="rep-gem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div><div class="rep-title">Relatório avançado</div><div class="rep-sub">Seu desempenho em detalhe, com exportação para planilha.</div></div>
+      </div>
+      <div id="rep-body"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AETHER SANDBOX — painel de controle (js/sandbox.js) ═══ -->
+<div class="modal-overlay" id="sbx-overlay" onclick="Sandbox.bgClose(event)">
+  <div class="modal sbx-modal">
+    <div class="modal-slide">
+      <button class="modal-close" onclick="Sandbox.closePanel()">✕</button>
+      <div class="sbx-head">
+        <div class="sbx-gem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2a1.6 1.6 0 0 0 1.4-2.4L14 9V3"/><path d="M7.5 15h9"/></svg></div>
+        <div><div class="sbx-title">Sandbox</div><div class="sbx-sub">Mercado de testes. Nada aqui é salvo nem conta pro ranking.</div></div>
+      </div>
+
+      <div class="sbx-block">
+        <div class="sbx-label">Saldo de testes <span class="sbx-hint">patrimônio: <b id="sbx-equity">—</b></span></div>
+        <div class="sbx-inline">
+          <input class="sbx-input wide" id="sbx-cash" inputmode="decimal" onkeydown="if(event.key==='Enter')Sandbox.setCash(this.value)">
+          <button class="sbx-btn" onclick="Sandbox.setCash(document.getElementById('sbx-cash').value)">Definir saldo</button>
+        </div>
+        <div class="sbx-chips">
+          <button type="button" class="sbx-chip" onclick="Sandbox.setCash(1000)">R$ 1 mil</button>
+          <button type="button" class="sbx-chip" onclick="Sandbox.setCash(10000)">R$ 10 mil</button>
+          <button type="button" class="sbx-chip" onclick="Sandbox.setCash(100000)">R$ 100 mil</button>
+          <button type="button" class="sbx-chip" onclick="Sandbox.setCash(1000000)">R$ 1 mi</button>
+        </div>
+      </div>
+
+      <div class="sbx-block">
+        <div class="sbx-label">Cenários <span class="sbx-hint">aplicar em:</span>
+          <select class="sbx-select" id="sbx-scope"><option value="all">Todos os ativos</option><option value="acao">Só ações</option><option value="cripto">Só cripto</option></select>
+        </div>
+        <div class="sbx-chips" id="sbx-scenarios"></div>
+      </div>
+
+      <div class="sbx-block">
+        <div class="sbx-label">Avançar o tempo</div>
+        <div class="sbx-inline wrap">
+          <select class="sbx-select" id="sbx-days"><option value="1">1 dia</option><option value="7" selected>1 semana</option><option value="30">1 mês</option><option value="90">3 meses</option></select>
+          <select class="sbx-select" id="sbx-trend"><option value="alta">tendência de alta</option><option value="neutra" selected>lateral</option><option value="queda">tendência de queda</option></select>
+          <select class="sbx-select" id="sbx-vol"><option value="baixa">volatilidade baixa</option><option value="media" selected>volatilidade média</option><option value="alta">volatilidade alta</option></select>
+          <button class="sbx-btn" onclick="Sandbox.runAdvance()">Avançar</button>
+        </div>
+      </div>
+
+      <div class="sbx-block">
+        <div class="sbx-label">Preços <span class="sbx-hint">edite direto ou use −10% / +10%</span></div>
+        <div class="sbx-prices" id="sbx-prices"></div>
+      </div>
+
+      <div class="sbx-actions">
+        <button class="sbx-btn ghost" onclick="Sandbox.resetPortfolio()">Resetar sandbox</button>
+        <button class="sbx-btn danger" onclick="Sandbox.exit()">Sair do sandbox</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AETHER PREMIUM — popup de planos (js/premium.js) ═══ -->
+<div class="modal-overlay" id="prem-overlay" onclick="Premium.bgClose(event)">
+  <div class="modal prem-modal">
+    <div class="modal-slide">
+      <button class="modal-close" onclick="Premium.closeModal()">✕</button>
+      <div class="prem-head">
+        <div class="prem-gem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></svg></div>
+        <div class="prem-title">Aether Premium</div>
+      </div>
+      <p class="prem-sub">Apoie o projeto e use o Aether do seu jeito: sem anúncios, com cores exclusivas e ferramentas extras.</p>
+      <div id="prem-body"></div>
+      <div class="prem-note" id="prem-note" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="download-overlay" onclick="downloadBgClose(event)" style="z-index:86">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-slide" style="min-height:auto;padding:1.8rem 1.8rem 1.6rem">
+      <button class="modal-close" onclick="closeDownloadModal()">✕</button>
+      <div class="slide-title" style="font-size:1rem;margin-bottom:.3rem">Baixar o AetherTrade</div>
+      <p class="download-sub">Escolha sua plataforma para baixar o app.</p>
+
+      <div class="download-platforms">
+        <a href="/downloads/latest.json" class="download-platform available" onclick="downloadWindowsInstaller(event)">
+          <div class="dl-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 5.5L10 4.5V11.3H3V5.5Z" fill="currentColor"/><path d="M11 4.35L21 3V11.2H11V4.35Z" fill="currentColor"/><path d="M3 12.3H10V19.1L3 18.1V12.3Z" fill="currentColor"/><path d="M11 12.3H21V20.6L11 19.25V12.3Z" fill="currentColor"/></svg>
+          </div>
+          <div class="dl-info">
+            <div class="dl-name">Windows</div>
+            <div class="dl-desc">Instalador .exe · Windows 10/11</div>
+          </div>
+          <div class="dl-action">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3V16M12 16L7 11M12 16L17 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </a>
+
+        <div class="download-platform soon">
+          <div class="dl-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M17.6 9.5L19.5 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.4 9.5L4.5 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5" y="9.5" width="14" height="10" rx="2" fill="currentColor"/><rect x="7" y="4" width="10" height="6" rx="3" fill="currentColor"/><line x1="4" y1="12.5" x2="4" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="12.5" x2="20" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="dl-info">
+            <div class="dl-name">Android</div>
+            <div class="dl-desc">APK do app nativo</div>
+          </div>
+          <div class="dl-badge">Em breve</div>
+        </div>
+
+        <div class="download-platform soon">
+          <div class="dl-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.7 12.8c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.9 1.1 9.2.7 1.1 1.5 2.3 2.6 2.3 1 0 1.4-.7 2.7-.7s1.7.7 2.8.7c1.1 0 1.8-1 2.5-2.2.8-1.2 1.1-2.4 1.1-2.5-.1 0-2.7-1.1-2.7-4.1ZM14.6 6.5c.6-.8 1-1.8.9-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.7 1 .1 2-.5 2.7-1.3Z"/></svg>
+          </div>
+          <div class="dl-info">
+            <div class="dl-name">iOS</div>
+            <div class="dl-desc">App para iPhone e iPad</div>
+          </div>
+          <div class="dl-badge">Em breve</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="eng-overlay" id="eng-overlay" onclick="Engage.bgClose(event)"><div class="eng-modal" id="eng-modal"></div></div>
+<div class="eng-toasts" id="eng-toasts"></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+
+<!-- ═══ AUTH MODAL ═══ -->
+<!-- aceite obrigatório (contas existentes ou entrada por Google/GitHub sem aceite registrado) -->
+<div class="auth-overlay" id="terms-gate" style="z-index:100000">
+  <div class="auth-box">
+    <div class="auth-head">
+      <div class="auth-title">Termos e privacidade</div>
+      <div class="auth-sub">Para continuar, é preciso aceitar os termos atuais.</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-terms">
+        <label class="auth-terms-label">
+          <input type="checkbox" id="gate-terms" onchange="setFieldError('gate-error','')"/>
+          <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span>
+        </label>
+        <div class="auth-field-error" id="gate-error"></div>
+      </div>
+      <button class="auth-btn" onclick="termsGateAnswer(true)">Aceitar e continuar</button>
+      <button class="oauth-btn" style="width:100%;margin-top:.6rem" onclick="termsGateAnswer(false)">Não aceito (sair)</button>
+    </div>
+  </div>
+</div>
+
+<div class="auth-overlay" id="auth-overlay" onclick="authBgClose(event)">
+  <div class="auth-box">
+
+    <div class="auth-head">
+      <button class="auth-close" onclick="closeAuth()">✕</button>
+      <div class="auth-logo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <path d="M7 18H17C19.7614 18 22 15.7614 22 13C22 10.467 20.119 8.376 17.667 8.05C16.964 5.162 14.36 3 11.25 3C7.589 3 4.603 5.94 4.505 9.578C2.469 10.275 1 12.208 1 14.5C1 16.985 3.015 18 5.5 18H7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><span style="color:var(--green)">Aether</span><span style="color:var(--sub)">.Trade</span></span>
+      </div>
+      <div class="auth-title" id="auth-title">Entrar na conta</div>
+      <div class="auth-sub"  id="auth-sub">Acesse seu simulador de investimentos</div>
+    </div>
+
+    <div class="auth-body">
+
+      <!-- name (register only) -->
+      <div class="auth-field register-only">
+        <label>Nome</label>
+        <input type="text" id="auth-name" placeholder="Seu nome completo" autocomplete="name"/>
+      </div>
+
+      <!-- email -->
+      <div class="auth-field">
+        <label>E-mail</label>
+        <input type="email" id="auth-email" placeholder="seu@email.com" autocomplete="email"/>
+        <div class="auth-field-error" id="email-error"></div>
+      </div>
+
+      <!-- password -->
+      <div class="auth-field">
+        <label>Senha</label>
+        <input type="password" id="auth-pass" placeholder="••••••••" autocomplete="current-password" oninput="checkStrength(this.value)"/>
+        <button class="auth-forgot" id="auth-forgot" onclick="forgotPassword()">Esqueci minha senha</button>
+        <div class="pass-strength" id="pass-strength" style="display:none">
+          <div class="pass-strength-bar">
+            <div class="pass-strength-fill" id="pass-strength-fill"></div>
+          </div>
+          <span class="pass-strength-label" id="pass-strength-label"></span>
+        </div>
+        <div class="auth-field-error" id="pass-error"></div>
+      </div>
+
+      <!-- confirm password (register only) -->
+      <div class="auth-field register-only">
+        <label>Confirmar senha</label>
+        <input type="password" id="auth-pass2" placeholder="••••••••" autocomplete="new-password"/>
+        <div class="auth-field-error" id="pass2-error"></div>
+      </div>
+
+      <!-- aceite dos termos -->
+      <div class="auth-terms" id="auth-terms-wrap">
+        <label class="auth-terms-label">
+          <input type="checkbox" id="auth-terms" onchange="setFieldError('terms-error','')"/>
+          <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span>
+        </label>
+        <div class="auth-field-error" id="terms-error"></div>
+      </div>
+
+      <!-- main cta -->
+      <button class="auth-btn" id="auth-btn" onclick="submitAuth()">Entrar</button>
+
+      <!-- divider -->
+      <div class="auth-divider">ou continue com</div>
+
+      <!-- oauth -->
+      <div class="auth-oauth">
+        <!-- Google -->
+        <button class="oauth-btn" id="oauth-google-btn" onclick="signInWithProvider('google')">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <!-- GitHub -->
+        <button class="oauth-btn" id="oauth-github-btn" onclick="signInWithProvider('github')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          GitHub
+        </button>
+      </div>
+
+      <!-- switch mode -->
+      <div class="auth-switch" id="auth-switch">
+        Não possui uma conta? <button onclick="setAuthMode('register')">Criar conta</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PANEL OVERLAY ═══ -->
+<div class="panel-overlay" id="panel-overlay" onclick="panelBgClose(event)">
+  <div class="panel-box" id="panel-box">
+
+    <!-- ── ACCOUNT ── -->
+    <div id="panel-account">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <div class="panel-tag">// perfil</div>
+          <div class="panel-title">Minha conta</div>
+        </div>
+        <button class="panel-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="panel-body">
+
+        <!-- avatar -->
+        <div class="avatar-upload">
+          <div class="avatar-preview" id="acc-avatar-preview" onclick="document.getElementById('avatar-input').click()">
+            <span id="acc-avatar-initials">--</span>
+            <div class="avatar-hover">Trocar</div>
+          </div>
+          <div class="avatar-upload-info">
+            <div class="avatar-upload-title">Foto de perfil</div>
+            <div class="avatar-upload-sub">JPG ou PNG · máx. 2MB<br/>Clique na imagem para trocar</div>
+            <button class="avatar-upload-btn" onclick="document.getElementById('avatar-input').click()">Escolher arquivo</button>
+          </div>
+          <input type="file" id="avatar-input" accept="image/*" style="display:none" onchange="handleAvatar(event)"/>
+        </div>
+
+        <!-- info -->
+        <div class="panel-group">
+          <div class="panel-group-title">Informações pessoais</div>
+          <div class="panel-field">
+            <label>Nome de exibição</label>
+            <input type="text" id="acc-name" placeholder="Seu nome"/>
+          </div>
+          <div class="panel-field">
+            <label>E-mail</label>
+            <input type="email" id="acc-email" placeholder="seu@email.com"/>
+          </div>
+        </div>
+
+        <!-- password -->
+        <div class="panel-group">
+          <div class="panel-group-title">Alterar senha</div>
+          <div class="panel-field">
+            <label>Senha atual</label>
+            <input type="password" id="acc-pass-current" placeholder="••••••••" autocomplete="current-password"/>
+            <div class="auth-field-error" id="acc-pass-current-error"></div>
+          </div>
+          <div class="panel-field">
+            <label>Nova senha</label>
+            <input type="password" id="acc-pass-new" placeholder="••••••••" autocomplete="new-password"
+              oninput="checkStrengthFor(this.value,'acc-pass-strength','acc-pass-strength-fill','acc-pass-strength-label'); validateAccPassMatch();"/>
+            <div class="pass-strength" id="acc-pass-strength" style="display:none">
+              <div class="pass-strength-bar">
+                <div class="pass-strength-fill" id="acc-pass-strength-fill"></div>
+              </div>
+              <span class="pass-strength-label" id="acc-pass-strength-label"></span>
+            </div>
+            <div class="auth-field-error" id="acc-pass-new-error"></div>
+          </div>
+          <div class="panel-field">
+            <label>Confirmar nova senha</label>
+            <input type="password" id="acc-pass-confirm" placeholder="••••••••" autocomplete="new-password"
+              oninput="validateAccPassMatch()"/>
+            <div class="auth-field-error" id="acc-pass-confirm-error"></div>
+          </div>
+        </div>
+
+        <button class="panel-save" onclick="saveAccount()">Salvar alterações</button>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div id="panel-settings" style="display:none">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <div class="panel-tag">// preferências</div>
+          <div class="panel-title">Configurações</div>
+        </div>
+        <button class="panel-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="panel-body">
+
+        <!-- notificações -->
+        <div class="panel-group">
+          <div class="panel-group-title">Notificações</div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Alertas de estratégia</div>
+              <div class="toggle-sub">Notificar quando uma estratégia mudar de status</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-notif-strat" checked/><div class="toggle-track"></div></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Resumo semanal</div>
+              <div class="toggle-sub">Receber relatório de performance toda semana</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-notif-weekly"/><div class="toggle-track"></div></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Alertas de risco</div>
+              <div class="toggle-sub">Notificar quando saldo cair abaixo de 20%</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-notif-risk" checked/><div class="toggle-track"></div></label>
+          </div>
+        </div>
+
+        <!-- simulação -->
+        <div class="panel-group">
+          <div class="panel-group-title">Simulação</div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Ordens automáticas</div>
+              <div class="toggle-sub">Permitir que os algoritmos operem automaticamente</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-auto-orders" checked/><div class="toggle-track"></div></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Modo conservador</div>
+              <div class="toggle-sub">Limitar risco máximo por operação a 2%</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-conservative"/><div class="toggle-track"></div></label>
+          </div>
+          <div class="panel-field">
+            <label>Velocidade da simulação</label>
+            <select id="cfg-speed">
+              <option value="2500">Normal (tempo real)</option>
+              <option value="1250">Rápida (2×)</option>
+              <option value="500">Muito rápida (5×)</option>
+            </select>
+          </div>
+
+          <div class="panel-field">
+            <label>Idioma</label>
+            <select id="cfg-lang">
+              <option value="pt">Português (BR)</option>
+              <option value="en" disabled>English (em breve)</option>
+              <option value="es" disabled>Español (em breve)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- aparência -->
+        <div class="panel-group">
+          <div class="panel-group-title">Aparência</div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Animações do dashboard</div>
+              <div class="toggle-sub">Exibir transições e efeitos visuais</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-animations" checked/><div class="toggle-track"></div></label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Grade de fundo</div>
+              <div class="toggle-sub">Exibir a grade sutil no fundo da tela</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="cfg-grid" checked/><div class="toggle-track"></div></label>
+          </div>
+          <div class="panel-field" style="margin-top:.4rem">
+            <label>Tema</label>
+            <div class="theme-selector" id="theme-selector">
+              <button class="theme-btn active" data-theme="dark" onclick="selectTheme('dark')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Escuro
+              </button>
+              <button class="theme-btn" data-theme="light" onclick="selectTheme('light')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                Claro
+              </button>
+              <button class="theme-btn" data-theme="system" onclick="selectTheme('system')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                Sistema
+              </button>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Cor personalizada</div>
+              <div class="toggle-sub">Trocar o verde padrão por outra cor, funciona junto com Escuro/Claro/Sistema</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="custom-color-toggle" onchange="toggleCustomColor(this.checked)"/><div class="toggle-track"></div></label>
+          </div>
+
+          <div class="custom-palette" id="custom-palette" style="display:none">
+            <div class="custom-swatches" id="custom-swatches"></div>
+            <label class="custom-swatch custom-swatch-picker" for="custom-color-picker">
+              <input type="color" id="custom-color-picker" oninput="selectCustomColor(this.value)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </label>
+            <input type="text" id="custom-color-hex" class="custom-hex-input" maxlength="7" placeholder="#00e57a"
+                   oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value)) selectCustomColor(this.value)">
+          </div>
+
+          <div id="premium-palette-wrap">
+            <div class="prem-palette-title">Cores exclusivas <span class="prem-pill">PRO</span></div>
+            <div class="custom-palette" style="display:flex"><div class="custom-swatches" id="premium-swatches"></div></div>
+          </div>
+
+          <div class="toggle-row" id="full-colorize-row" style="display:none">
+            <div class="toggle-info">
+              <div class="toggle-label">Colorir tudo</div>
+              <div class="toggle-sub">Aplicar a cor também nos fundos e bordas, não só nos destaques</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="full-colorize-toggle" onchange="toggleFullColorize(this.checked)"/><div class="toggle-track"></div></label>
+          </div>
+
+          <div class="toggle-row" id="paper-mode-row">
+            <div class="toggle-info">
+              <div class="toggle-label">Segredo</div>
+              <div class="toggle-sub" id="paper-mode-sub">Alguns dizem que tem algo escondido por aqui...</div>
+            </div>
+            <button id="paper-mode-btn" class="btn-ghost" style="font-size:.78rem;padding:.5rem .9rem" onclick="onPaperModeBtnClick()">Duvido descobrir a senha! 😏</button>
+          </div>
+        </div>
+
+        <!-- zona de perigo -->
+        <div class="panel-group">
+          <div class="panel-group-title">Zona de risco</div>
+          <div class="danger-zone">
+            <div class="danger-info">
+              <div class="danger-title">Resetar saldo virtual</div>
+              <div class="danger-sub">Volta para R$ 10.000,00 e apaga o histórico de ordens</div>
+            </div>
+            <button class="danger-btn" onclick="resetSaldo()">Resetar</button>
+          </div>
+        </div>
+
+        <button class="panel-save" onclick="saveSettings()">Salvar configurações</button>
+      </div>
+    </div>
+
+    <!-- ── PERFORMANCE ── -->
+    <div id="panel-performance" style="display:none">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <div class="panel-tag">// análise</div>
+          <div class="panel-title">Meu desempenho</div>
+        </div>
+        <button class="panel-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="panel-body">
+
+        <div class="perf-grid">
+          <div class="perf-card">
+            <div class="perf-card-label">Saldo atual</div>
+            <div class="perf-card-value" id="perf-saldo">R$ 10.000,00</div>
+            <div class="perf-card-sub">início: R$ 10.000,00</div>
+          </div>
+          <div class="perf-card">
+            <div class="perf-card-label">Lucro / Perda</div>
+            <div class="perf-card-value" id="perf-lucro">+R$ 0,00</div>
+            <div class="perf-card-sub" id="perf-pct">+0,00% na sessão</div>
+          </div>
+          <div class="perf-card">
+            <div class="perf-card-label">Ordens totais</div>
+            <div class="perf-card-value" id="perf-ordens">0</div>
+            <div class="perf-card-sub">nesta sessão</div>
+          </div>
+          <div class="perf-card">
+            <div class="perf-card-label">Estratégias ativas</div>
+            <div class="perf-card-value green">3</div>
+            <div class="perf-card-sub">de 4 configuradas</div>
+          </div>
+        </div>
+
+        <div class="perf-best">
+          <div class="perf-best-label">Melhor estratégia</div>
+          <div class="perf-best-name">MeanRevert v2</div>
+          <div class="perf-best-ret" id="perf-best-ret">+2.14% hoje</div>
+        </div>
+
+        <div class="panel-group">
+          <div class="panel-group-title">Desempenho por estratégia</div>
+          <div class="perf-bar-wrap">
+            <div class="perf-bar-row">
+              <div class="perf-bar-name">MeanRevert v2</div>
+              <div class="perf-bar-track"><div class="perf-bar-fill" id="pb1" style="width:72%"></div></div>
+              <div class="perf-bar-val" id="pv1">+2.14%</div>
+            </div>
+            <div class="perf-bar-row">
+              <div class="perf-bar-name">MomBreak BTC</div>
+              <div class="perf-bar-track"><div class="perf-bar-fill" id="pb2" style="width:48%"></div></div>
+              <div class="perf-bar-val" id="pv2">+1.38%</div>
+            </div>
+            <div class="perf-bar-row">
+              <div class="perf-bar-name">Scalper IBOV</div>
+              <div class="perf-bar-track"><div class="perf-bar-fill" id="pb3" style="width:33%"></div></div>
+              <div class="perf-bar-val" id="pv3">+0.95%</div>
+            </div>
+            <div class="perf-bar-row">
+              <div class="perf-bar-name">GridBot ETH</div>
+              <div class="perf-bar-track"><div class="perf-bar-fill red" id="pb4" style="width:24%"></div></div>
+              <div class="perf-bar-val" id="pv4">-0.72%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+<!-- ═══ CONFIRM MODAL ═══ -->
+<div class="modal-overlay" id="confirm-overlay" onclick="confirmBgClose(event)" style="z-index:70">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-slide" style="min-height:auto;padding:1.6rem 1.8rem 1.2rem">
+      <button class="modal-close" onclick="closeConfirm(false)">✕</button>
+      <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div class="slide-tag" style="margin:0" id="confirm-tag">// zona de risco</div>
+      </div>
+      <div class="slide-title" style="font-size:1.1rem;margin-bottom:.5rem" id="confirm-title">Resetar saldo virtual?</div>
+      <div class="slide-desc" id="confirm-desc">Isso vai restaurar seu saldo para R$ 10.000,00 e apagar todo o histórico de ordens desta sessão.</div>
+    </div>
+    <div class="modal-footer" style="justify-content:flex-end;gap:.6rem">
+      <button class="btn-ghost" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="closeConfirm(false)">Cancelar</button>
+      <button id="confirm-ok-btn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--red);color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:.82rem;font-weight:600;padding:.6rem 1.2rem;border:none;border-radius:7px;cursor:pointer;transition:opacity .2s" onmouseenter="this.style.opacity='.85'" onmouseleave="this.style.opacity='1'" onclick="closeConfirm(true)">
+        Sim, resetar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TRADE MODAL (comprar/vender ativo) ═══ -->
+<div class="modal-overlay" id="trade-overlay" onclick="tradeBgClose(event)" style="z-index:75">
+  <div class="modal trade-modal-box" style="max-width:420px">
+    <div class="modal-slide trade-modal-slide" style="min-height:auto">
+      <button class="modal-close" onclick="closeTrade()">✕</button>
+
+      <div class="trade-head">
+        <div class="trade-asset-icon" id="trade-asset-icon">--</div>
+        <div>
+          <div class="slide-title" style="font-size:1.05rem;margin-bottom:.15rem" id="trade-asset-name">Ativo</div>
+          <div class="trade-asset-sub" id="trade-asset-sub">— · R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="trade-tabs">
+        <button class="trade-tab active" id="trade-tab-buy" onclick="setTradeSide('buy')">Comprar</button>
+        <button class="trade-tab" id="trade-tab-sell" onclick="setTradeSide('sell')">Vender</button>
+      </div>
+
+      <div class="trade-field">
+        <label>Quantidade</label>
+        <div class="trade-qty-row">
+          <button class="trade-qty-btn" onclick="stepTradeQty(-1)">−</button>
+          <input type="number" id="trade-qty" min="1" value="1" oninput="updateTradeSummary()"/>
+          <button class="trade-qty-btn" onclick="stepTradeQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="trade-summary">
+        <div class="trade-summary-row"><span>Preço unitário</span><span id="trade-unit-price">R$ 0,00</span></div>
+        <div class="trade-summary-row"><span>Quantidade</span><span id="trade-summary-qty">1</span></div>
+        <div class="trade-summary-row total"><span id="trade-total-label">Total a pagar</span><span id="trade-total">R$ 0,00</span></div>
+      </div>
+
+      <div class="trade-error" id="trade-error"></div>
+
+      <div class="trade-note" id="trade-note">Disponível em caixa: <strong id="trade-cash-available">R$ 10.000,00</strong></div>
+    </div>
+    <div class="modal-footer" style="justify-content:flex-end;gap:.6rem">
+      <button class="btn-ghost" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="closeTrade()">Cancelar</button>
+      <button id="trade-confirm-btn" class="btn-main" style="padding:.6rem 1.3rem;font-size:.82rem" onclick="confirmTrade()">Confirmar compra</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="js/config.js"></script>
+<script defer src="js/ads.js"></script>
+<script defer src="js/premium.js"></script>
+<script defer src="js/sandbox.js"></script>
+<script defer src="js/report.js"></script>
+<script defer src="js/risk-profile.js"></script>
+<script defer src="js/cursor.js"></script>
+<script defer src="js/quotes.js"></script>
+<script defer src="js/price-history.js"></script>
+<script defer src="js/landing.js"></script>
+<script defer src="js/dashboard.js"></script>
+<script defer src="js/wallet.js"></script>
+<script defer src="js/simulation.js"></script>
+<script defer src="js/theme-settings.js"></script>
+<script defer src="js/paper-mode.js"></script>
+<script defer src="js/onboarding.js"></script>
+<script defer src="js/download.js"></script>
+<script defer src="js/feedback.js"></script>
+<script defer src="js/home.js"></script>
+<script defer src="js/auth.js"></script>
+<script defer src="js/profile.js"></script>
+<script defer src="js/about.js"></script>
+<script defer src="js/view-loading.js"></script>
+<script defer src="js/engagement.js"></script>
+<script defer src="js/main.js"></script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="js/native-resize.js"></script>
+  <script src="js/desktop-mode.js"></script>
+</body>
+</html>

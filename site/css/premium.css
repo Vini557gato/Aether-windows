@@ -1,0 +1,114 @@
+/* ═══════════════════════════════════════════════════════════════
+   AETHER PREMIUM — popup de planos, selo, cores exclusivas e a regra
+   que some com TODOS os anúncios quando body.is-premium.
+   ═══════════════════════════════════════════════════════════════ */
+:root { --prem: #f5c542; --prem-rgb: 245,197,66; }
+
+/* ── sem anúncios ── */
+body.is-premium .app-ad-rail,
+body.is-premium .mobile-ad-inline,
+body.is-premium .home-ad-row,
+body.is-premium #feed-ads,
+body.is-premium .prem-adlink { display: none !important; }
+/* sem a coluna de anúncios o conteúdo usa a largura toda do container */
+body.is-premium .view-port { grid-template-columns: minmax(0, 1fr); }
+
+/* ── link "Remover anúncios" no fim da coluna lateral ── */
+.prem-adlink {
+  display: flex; align-items: center; gap: .45rem; width: fit-content;
+  font: 600 .68rem 'IBM Plex Sans', sans-serif; color: var(--sub);
+  background: none; border: 1px dashed var(--border2); border-radius: 8px;
+  padding: .4rem .65rem; transition: color .15s, border-color .15s;
+}
+.prem-adlink:hover { color: var(--prem); border-color: rgba(var(--prem-rgb), .5); }
+.prem-adlink svg { color: var(--prem); }
+
+/* ── selo no menu de perfil ── */
+.prem-pill {
+  display: inline-block; vertical-align: middle; margin-left: .35rem;
+  font: 700 .52rem 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
+  color: #1a1400; background: var(--prem); border-radius: 4px; padding: .1rem .3rem;
+}
+.profile-item.prem-item svg { color: var(--prem); opacity: 1; }
+
+/* ── cores exclusivas (configurações) ── */
+.prem-palette-title {
+  display: flex; align-items: center; gap: .4rem; margin: .7rem 0 .4rem;
+  font: 600 .66rem 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--sub);
+}
+.prem-palette-title .prem-pill { margin-left: 0; }
+.prem-swatch { position: relative; }
+.prem-swatch-lock {
+  position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  color: #fff; background: rgba(0,0,0,.45); border-radius: inherit;
+}
+.prem-swatch.locked .prem-swatch-lock { display: flex; }
+
+/* ── popup ── */
+#prem-overlay { z-index: 88; }
+.prem-modal { max-width: 520px; }
+.prem-modal .modal-slide { display: block; min-height: auto; padding: 1.7rem 1.6rem 1.5rem; max-height: 90vh; overflow-y: auto; }
+.prem-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .35rem; }
+.prem-gem {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--prem); background: rgba(var(--prem-rgb), .12); border: 1px solid rgba(var(--prem-rgb), .35);
+}
+.prem-title { font: 700 1.05rem 'IBM Plex Sans', sans-serif; color: var(--text); }
+.prem-sub { font-size: .76rem; color: var(--sub); line-height: 1.5; margin-bottom: 1.1rem; }
+
+.prem-reason {
+  font-size: .76rem; color: var(--prem); background: rgba(var(--prem-rgb), .08);
+  border: 1px solid rgba(var(--prem-rgb), .25); border-radius: 8px; padding: .5rem .7rem; margin-bottom: .8rem;
+}
+.prem-plans { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-bottom: .7rem; }
+.prem-plan {
+  text-align: left; display: flex; flex-direction: column; gap: .35rem;
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 10px;
+  padding: .75rem .85rem; color: var(--text); transition: border-color .15s, background .15s;
+}
+.prem-plan:hover { border-color: rgba(var(--prem-rgb), .5); }
+.prem-plan.on { border-color: var(--prem); background: rgba(var(--prem-rgb), .07); }
+.prem-plan-label { font: 600 .74rem 'IBM Plex Sans', sans-serif; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.prem-plan-label i { font: normal 600 .56rem 'IBM Plex Mono', monospace; color: var(--prem); }
+.prem-plan-price { font: 700 1.15rem 'IBM Plex Mono', monospace; }
+.prem-plan-price small { font-size: .62rem; color: var(--sub); font-weight: 400; margin-left: .15rem; }
+
+.prem-cta {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  font: 700 .84rem 'IBM Plex Sans', sans-serif; text-decoration: none;
+  color: #1a1400; background: var(--prem); border: none; border-radius: 9px; padding: .75rem 1rem;
+  transition: filter .15s, transform .1s;
+}
+.prem-cta:hover { filter: brightness(1.08); }
+.prem-cta:active { transform: scale(.985); }
+.prem-cta.ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border2); }
+.prem-actions { display: flex; gap: .6rem; margin-top: 1rem; }
+.prem-note { font-size: .72rem; color: var(--prem); text-align: center; margin-top: .6rem; }
+
+.prem-table { margin-top: 1.1rem; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.prem-row { display: grid; grid-template-columns: 1.6fr .8fr .9fr; gap: .5rem; align-items: center; padding: .55rem .8rem; font-size: .74rem; border-top: 1px solid var(--border); }
+.prem-row:first-child { border-top: 0; }
+.prem-row-head { font: 600 .6rem 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); background: var(--surface); }
+.prem-head-pro { color: var(--prem); }
+.prem-row-name { color: var(--text); display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.prem-row-free { color: var(--sub); }
+.prem-row-pro { display: flex; align-items: center; gap: .3rem; color: var(--prem); font-weight: 600; }
+.prem-soon { font: 600 .52rem 'IBM Plex Mono', monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--sub); border: 1px solid var(--border2); border-radius: 4px; padding: .05rem .3rem; }
+.prem-fair { font-size: .7rem; color: var(--sub); line-height: 1.55; margin-top: .8rem; }
+.prem-fair b { color: var(--text); font-weight: 600; }
+
+.prem-active {
+  display: flex; gap: .7rem; align-items: flex-start; color: var(--prem);
+  background: rgba(var(--prem-rgb), .08); border: 1px solid rgba(var(--prem-rgb), .3); border-radius: 10px; padding: .8rem .9rem;
+}
+.prem-active svg { flex-shrink: 0; margin-top: .15rem; }
+.prem-active b { display: block; color: var(--text); font-size: .82rem; }
+.prem-active span { font-size: .74rem; color: var(--sub); }
+.prem-active span b { display: inline; font-size: inherit; color: var(--text); }
+.prem-dev { margin-top: .9rem; width: 100%; font: .66rem 'IBM Plex Mono', monospace; color: var(--sub); background: none; border: 1px dashed var(--border2); border-radius: 8px; padding: .4rem; }
+
+@media (max-width: 480px) {
+  .prem-plans { grid-template-columns: 1fr; }
+  .prem-row { grid-template-columns: 1.4fr .8fr .9fr; padding: .5rem .6rem; font-size: .7rem; }
+}

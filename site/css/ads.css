@@ -1,0 +1,34 @@
+/* ═══ ANÚNCIOS — lógica em js/ads.js ═══
+   Sem caixas vazias nem saltos de layout (sem depender de :has, p/ celulares antigos) */
+.ad-google-slot, .app-ad-rail .ad-google-slot, .mobile-ad-inline .ad-google-slot{ min-height:0 !important; }
+.ad-rail-slot{ min-height:0 !important; }
+.home-ad-row .home-hero-adslot{ min-height:0; }
+ins.adsbygoogle{ display:block; width:100%; max-width:100%; overflow:hidden; }
+body.ads-on .ad-placeholder{ display:none; }
+
+/* aguardando o Google: o espaço continua no layout (com largura e altura reais — o Google só
+   carrega o anúncio de um espaço que ele "enxerga"), só fica transparente. O ads.js tira
+   .ad-pending quando o anúncio chega. */
+.ad-pending{ opacity:0; pointer-events:none; }
+.ad-google-slot, .ad-rail-slot, .home-hero-adslot, .mobile-ad-inline{ transition:opacity .3s; }
+
+/* sem anúncio (Google não tinha, ou o script foi bloqueado): a caixa some de vez */
+.ad-empty, .ad-pending.ad-empty{ display:none !important; }
+
+/* anúncios DESLIGADOS: chave de teste do criador (body.ads-off) e app nativo (body.native-shell) —
+   some tudo e o conteúdo ocupa a largura toda */
+body.ads-off .app-ad-rail,
+body.ads-off .mobile-ad-inline,
+body.ads-off .home-ad-row,
+body.ads-off #feed-ads,
+body.ads-off .prem-adlink,
+body.native-shell .app-ad-rail,
+body.native-shell .mobile-ad-inline,
+body.native-shell .home-ad-row,
+body.native-shell #feed-ads,
+body.native-shell .prem-adlink{ display:none !important; }
+body.ads-off .view-port,
+body.native-shell .view-port{ grid-template-columns:minmax(0,1fr); }
+
+/* menu de perfil rolável em telas baixas (celular) */
+.profile-menu{ max-height:calc(100vh - 5rem); max-height:calc(100dvh - 5rem); overflow-y:auto !important; overscroll-behavior:contain; }

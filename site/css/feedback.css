@@ -1,0 +1,40 @@
+/* ═══ FEEDBACK ═══ */
+.fb-launcher{
+  position:fixed; right:1rem; bottom:1rem; z-index:45; display:flex; align-items:center; gap:.45rem;
+  padding:.5rem .8rem; border-radius:999px; background:var(--surface); border:1px solid var(--border2);
+  color:var(--sub); font:600 .72rem 'IBM Plex Sans',sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.35);
+  transition:color .15s, border-color .15s;
+}
+.fb-launcher:hover{ color:var(--green); border-color:rgba(var(--accent-rgb),.5); }
+/* posição do botão com a barra de abas inferior (só celular): ver css/bottom-nav.css */
+.fb-mini{
+  display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-left:.45rem; padding:0;
+  border-radius:6px; border:1px solid transparent; background:none; color:var(--sub); vertical-align:middle; opacity:.6;
+  transition:opacity .15s, color .15s, border-color .15s;
+}
+.fb-mini:hover,.fb-mini:focus-visible{ opacity:1; color:var(--green); border-color:rgba(var(--accent-rgb),.4); }
+
+.fb-overlay{ position:fixed; inset:0; z-index:92; background:rgba(4,6,12,.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .25s; }
+.fb-overlay.open{ opacity:1; pointer-events:auto; }
+.fb-modal{ position:relative; width:100%; max-width:440px; max-height:92vh; overflow-y:auto; background:var(--card); border:1px solid var(--border2); border-radius:14px; padding:1.5rem 1.4rem 1.3rem; box-shadow:0 32px 80px rgba(0,0,0,.6); transform:translateY(12px); transition:transform .3s cubic-bezier(.22,1,.36,1); }
+.fb-overlay.open .fb-modal{ transform:none; }
+.fb-x{ position:absolute; top:.7rem; right:.8rem; background:none; border:none; color:var(--sub); display:flex; padding:.3rem; }
+.fb-x:hover{ color:var(--text); }
+.fb-modal h3{ font-size:1.1rem; margin-bottom:.25rem; }
+.fb-sub{ font-size:.74rem; color:var(--sub); line-height:1.5; margin-bottom:1rem; }
+.fb-types{ display:grid; grid-template-columns:repeat(3,1fr); gap:.35rem; margin-bottom:.9rem; }
+.fb-types button{ display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:.6rem .3rem; border-radius:9px; border:1px solid var(--border2); background:var(--surface); color:var(--sub); font:600 .68rem 'IBM Plex Sans',sans-serif; transition:all .15s; }
+.fb-types button.on{ color:var(--green); border-color:rgba(var(--accent-rgb),.55); background:rgba(var(--accent-rgb),.09); }
+.fb-l{ display:block; font:500 .62rem 'IBM Plex Mono',monospace; letter-spacing:.07em; text-transform:uppercase; color:var(--sub); margin:.8rem 0 .35rem; }
+#fb-area,#fb-text{ width:100%; background:var(--surface); border:1px solid var(--border2); border-radius:8px; color:var(--text); font:400 .82rem 'IBM Plex Sans',sans-serif; padding:.6rem .7rem; outline:none; }
+#fb-area:focus,#fb-text:focus{ border-color:var(--green); }
+#fb-text{ resize:vertical; min-height:110px; line-height:1.5; }
+.fb-count{ text-align:right; font:400 .58rem 'IBM Plex Mono',monospace; color:var(--sub); margin-top:.25rem; }
+.fb-check{ display:flex; align-items:flex-start; gap:.5rem; margin-top:.7rem; font-size:.72rem; color:var(--sub); line-height:1.4; }
+.fb-check input{ margin-top:.15rem; accent-color:var(--green); }
+.fb-check b{ color:var(--text); font-weight:500; word-break:break-all; }
+.fb-err{ min-height:1rem; margin-top:.6rem; font-size:.72rem; color:var(--red); }
+.fb-send{ width:100%; margin-top:.5rem; }
+#fb-done{ text-align:center; padding:.6rem 0 0; }
+.fb-done-ic{ width:52px; height:52px; margin:0 auto .8rem; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--green); background:rgba(var(--accent-rgb),.12); border:1px solid rgba(var(--accent-rgb),.4); }
+html[data-device="phone"] body.has-bottom-nav .eng-toasts{ bottom:8rem; }

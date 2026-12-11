@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════
+   MODO PAPEL — easter egg de configurações
+   Como quase todo componente do AetherTrade já usa as CSS vars de
+   --bg/--surface/--card/--green/--text/--sub/--border etc (ver base.css),
+   basta sobrescrever essas vars em body.paper-mode pra retemar o app
+   inteiro sem duplicar CSS por componente. O resto abaixo é só o
+   acabamento: textura, tipografia e o "wobble" tipo desenho à mão.
+   ═══════════════════════════════════════════ */
+
+body.paper-mode {
+  --bg:         #f2e9d8;
+  --surface:    #ece0c8;
+  --card:       #fbf4e4;
+  --green:      #b3563f;
+  --green2:     #c46a4f;
+  --red:        #a83232;
+  --amber:      #b5850f;
+  --text:       #3a2f1c;
+  --sub:        #7a6a4f;
+  --border:     #d8c9a3;
+  --border2:    #c9b689;
+  --accent-rgb: 179,86,63;
+
+  background-image:
+    repeating-linear-gradient(0deg, rgba(58,47,28,.02) 0px, rgba(58,47,28,.02) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse at top left, #f7efdd 0%, #e9dcbc 100%);
+}
+
+/* opcional: textura real de papel, ativada com a classe extra
+   body.paper-mode.paper-mode-texture — adicione seu PNG em
+   /assets/paper-texture.png e ligue a classe se quiser mais realismo */
+body.paper-mode.paper-mode-texture {
+  background-image: url('../paper-texture.png');
+  background-repeat: repeat;
+  background-blend-mode: multiply;
+}
+
+/* fonte "desenhada à mão" em TUDO — como muitos textos do app (labels,
+   inputs, botões) declaram sua própria font-family explícita, sobrescrevemos
+   com o seletor universal; carregado por último no <head>, então vence o
+   empate de especificidade contra as regras originais */
+body.paper-mode * {
+  font-family: 'Patrick Hand', 'IBM Plex Sans', cursive, sans-serif !important;
+}
+
+body.paper-mode h1,
+body.paper-mode h2,
+body.paper-mode h3,
+body.paper-mode .panel-title,
+body.paper-mode .card-value,
+body.paper-mode .profile-name,
+body.paper-mode .perf-card-value,
+body.paper-mode .perf-best-name,
+body.paper-mode .about-creator-name,
+body.paper-mode .home-hero-title,
+body.paper-mode .auth-title {
+  font-family: 'Caveat', 'Patrick Hand', cursive !important;
+}
+
+/* "shader" — borda levemente tremida tipo traço à mão, nas superfícies
+   maiores (cards, modais, caixas), sem pesar controles pequenos */
+body.paper-mode .card,
+body.paper-mode .perf-card,
+body.paper-mode .perf-best,
+body.paper-mode .modal,
+body.paper-mode .panel-box,
+body.paper-mode .banner,
+body.paper-mode .auth-box,
+body.paper-mode .about-creator,
+body.paper-mode .danger-zone,
+body.paper-mode .trade-modal-slide,
+body.paper-mode .avatar-preview {
+  filter: url(#paper-wobble);
+  box-shadow: 2px 3px 0 rgba(58,47,28,.10), 3px 5px 10px rgba(58,47,28,.10);
+}
+
+/* superfícies menores: sem wobble (fica ilegível/tremido demais em elementos
+   pequenos), só herdam a paleta de papel via variáveis + sombra suave */
+body.paper-mode .toggle-row,
+body.paper-mode .pill,
+body.paper-mode .market-status-pill,
+body.paper-mode .market-cat-pill,
+body.paper-mode .bnav-item,
+body.paper-mode .navbar,
+body.paper-mode .bottom-nav,
+body.paper-mode .btn-main,
+body.paper-mode .btn-ghost,
+body.paper-mode .strategy-config-row {
+  box-shadow: 1px 2px 0 rgba(58,47,28,.08);
+}
+
+/* fundo dos overlays (por trás de modais/painéis) com tom quente em vez do
+   preto padrão, pra não quebrar a vibe assim que um modal abre */
+body.paper-mode .modal-overlay,
+body.paper-mode .panel-overlay,
+body.paper-mode .auth-overlay {
+  background: rgba(58,47,28,.5);
+}
+
+/* desliga a grade tecnológica de fundo (body::before de base.css) —
+   não combina com a vibe de papel */
+body.paper-mode::before { opacity: 0; }
+
+/* botão de configurações antes do desbloqueio: leve destaque pra convidar o clique */
+#paper-mode-btn {
+  transition: transform .15s ease;
+}
+#paper-mode-btn:hover { transform: scale(1.03); }
+
+/* depois de desbloqueado: texto em gradiente animado, tipo "conquista" */
+.paper-btn-unlocked {
+  background: linear-gradient(90deg, #d4756b, #d9a441, #6b9080, #6b8fd4, #d4756b);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 700;
+  animation: paperGradientShift 5s linear infinite;
+  border-color: var(--border) !important;
+}
+
+@keyframes paperGradientShift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}

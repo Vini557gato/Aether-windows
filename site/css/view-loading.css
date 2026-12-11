@@ -1,0 +1,41 @@
+/* ═══ MINI LOADING AO TROCAR DE ABA (js/view-loading.js) ═══
+   z-index 58: fica acima do conteúdo das views (dashboard.css, z-index
+   5/40) e dos painéis/bottom-nav (55), mas abaixo do modal de auth e do
+   chat (60+) — se algum desses abrir por cima, não fica escondido atrás
+   de um loading de troca de aba. */
+.view-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 58;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 11, 16, .78);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+}
+.view-loading-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.view-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+}
+.view-loading-gif {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .view-loading-gif {
+    width: 88px;
+    height: 88px;
+  }
+}

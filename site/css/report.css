@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════════
+   RELATÓRIO AVANÇADO (Premium) — modal com cards, alocação e tabela.
+   ═══════════════════════════════════════════════════════════════ */
+#rep-overlay { z-index: 87; }
+.rep-modal { max-width: 760px; }
+.rep-modal .modal-slide { display: block; min-height: auto; padding: 1.6rem 1.5rem 1.4rem; max-height: 92vh; overflow-y: auto; }
+.rep-head { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+.rep-gem { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--prem, #f5c542); background: rgba(var(--prem-rgb, 245,197,66), .12); border: 1px solid rgba(var(--prem-rgb, 245,197,66), .35); }
+.rep-title { font: 700 1.05rem 'IBM Plex Sans', sans-serif; color: var(--text); }
+.rep-sub { font-size: .72rem; color: var(--sub); }
+.rep-loading, .rep-empty { padding: 1.6rem 0; text-align: center; font-size: .78rem; color: var(--sub); }
+.rep-sbx { font-size: .72rem; color: #c9a8ff; background: rgba(155,92,255,.1); border: 1px solid rgba(155,92,255,.35); border-radius: 8px; padding: .45rem .7rem; margin-bottom: .8rem; }
+
+.rep-periods { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .85rem; }
+.rep-chip { font: 600 .7rem 'IBM Plex Sans', sans-serif; color: var(--sub); background: var(--surface); border: 1px solid var(--border2); border-radius: 999px; padding: .3rem .75rem; }
+.rep-chip.on { color: #1a1400; background: var(--prem, #f5c542); border-color: var(--prem, #f5c542); }
+.rep-note { margin-left: auto; font: .64rem 'IBM Plex Mono', monospace; color: var(--sub); }
+
+.rep-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; }
+.rep-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .65rem .75rem; min-width: 0; }
+.rep-card-label { font: .56rem 'IBM Plex Mono', monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin-bottom: .3rem; }
+.rep-card-value { font: 700 .95rem 'IBM Plex Mono', monospace; color: var(--text); overflow-wrap: anywhere; }
+.rep-card-sub { font-size: .62rem; color: var(--sub); margin-top: .2rem; }
+.rep-card-value.up, .rep-table td.up { color: var(--green); }
+.rep-card-value.down, .rep-table td.down { color: var(--red); }
+
+.rep-h { font: 600 .64rem 'IBM Plex Mono', monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin: 1.1rem 0 .5rem; }
+.rep-alloc-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+.rep-alloc-bar span { display: block; min-width: 2px; }
+.rep-alloc-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .5rem; font-size: .7rem; color: var(--sub); }
+.rep-alloc-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; }
+.rep-alloc-legend b { color: var(--text); font-weight: 600; }
+
+.rep-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: .72rem; white-space: nowrap; }
+.rep-table th { font: 600 .58rem 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--sub); text-align: left; padding: .5rem .65rem; background: var(--surface); }
+.rep-table td { padding: .5rem .65rem; border-top: 1px solid var(--border); color: var(--text); font-family: 'IBM Plex Mono', monospace; }
+.rep-table td small { color: var(--sub); }
+.rep-foot { font-size: .66rem; color: var(--sub); line-height: 1.55; margin-top: .8rem; }
+.rep-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+.rep-btn { font: 600 .74rem 'IBM Plex Sans', sans-serif; color: #1a1400; background: var(--prem, #f5c542); border: none; border-radius: 8px; padding: .55rem .95rem; }
+.rep-btn:hover { filter: brightness(1.08); }
+
+@media (max-width: 640px) { .rep-cards { grid-template-columns: repeat(2, 1fr); } }

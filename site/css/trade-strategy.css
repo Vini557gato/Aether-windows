@@ -1,0 +1,142 @@
+    /* ═══════════════════════════════
+       TRADE MODAL
+    ═══════════════════════════════ */
+    .trade-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; }
+    .trade-modal-slide { padding: 1.6rem 1.8rem; }
+    @media(max-width: 400px) {
+      .trade-modal-slide { padding: 1.3rem 1rem; }
+    }
+
+    /* ═══════════════════════════════
+       STRATEGY CONFIG — botão e painel
+    ═══════════════════════════════ */
+    .strat-config-btn {
+      display: flex; align-items: center; gap: .35rem;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: .68rem; font-weight: 600;
+      color: var(--sub); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: .35rem .6rem; cursor: pointer; transition: all .15s;
+    }
+    .strat-config-btn:hover { color: var(--green); border-color: rgba(var(--accent-rgb),.35); }
+
+    .strategy-config-list {
+      display: flex; flex-direction: column; gap: .55rem;
+      max-height: 50vh; overflow-y: auto; margin-bottom: .9rem;
+      width: 100%;
+    }
+    .strategy-config-row {
+      display: flex; flex-direction: column; gap: .6rem;
+      border: 1px solid var(--border); border-radius: 10px; padding: .65rem .8rem;
+      background: var(--surface); transition: border-color .15s;
+    }
+    .strategy-config-row.active { border-color: rgba(var(--accent-rgb),.3); }
+    .strategy-config-row.locked { opacity: .55; }
+    .strategy-config-row.locked .strategy-config-check { cursor: not-allowed; }
+    .strategy-config-lock { font-size: .8rem; margin-left: auto; opacity: .8; }
+    .strategy-config-locked-note {
+      font-size: .62rem; color: var(--sub); font-style: italic;
+    }
+    .strategy-config-cap {
+      font-size: .62rem; color: var(--sub); margin-left: auto; white-space: nowrap;
+    }
+    .strategy-config-risk-warn{
+      font-size: .62rem; color: #ffd60a; padding-left: calc(20px + .7rem); margin-top: -.3rem;
+    }
+    .strategy-config-row-top { display: flex; align-items: center; gap: .7rem; }
+    .strategy-config-row-bottom { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding-left: calc(20px + .7rem); }
+    .strategy-config-check {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      border: 1px solid var(--border2); background: var(--card);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .strategy-config-check.checked { background: var(--green); border-color: var(--green); }
+    .strategy-config-check svg { display: none; color: #060a0e; }
+    .strategy-config-check.checked svg { display: block; }
+    .strategy-config-asset { display: flex; align-items: center; gap: .55rem; flex: 1; min-width: 0; cursor: pointer; }
+    .strategy-config-asset .market-asset-icon { width: 28px; height: 28px; font-size: .6rem; flex-shrink: 0; }
+    .strategy-config-symbol { font-size: .8rem; font-weight: 600; color: var(--text); }
+    .strategy-config-name { font-size: .62rem; color: var(--sub); }
+    .strategy-config-qty {
+      display: flex; align-items: center; gap: .3rem; flex-shrink: 0;
+    }
+    .strategy-config-qty label { font-size: .58rem; color: var(--sub); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+    .strategy-config-qty input {
+      width: 56px; text-align: center; background: var(--card); border: 1px solid var(--border);
+      border-radius: 6px; padding: .3rem .2rem; color: var(--text); font-family: 'IBM Plex Mono', monospace;
+      font-size: .76rem; outline: none;
+    }
+    .strategy-config-qty input:disabled { opacity: .35; }
+    .strategy-config-qty input:focus { border-color: var(--green); }
+    .strategy-config-qty input::-webkit-outer-spin-button,
+    .strategy-config-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .strategy-config-progress {
+      font-size: .62rem; color: var(--green); font-family: 'IBM Plex Mono', monospace;
+      margin-left: auto; white-space: nowrap;
+    }
+
+    .strategy-config-empty-warn {
+      font-size: .72rem; color: var(--red);
+      background: rgba(255,77,106,.08); border: 1px solid rgba(255,77,106,.25);
+      border-radius: 7px; padding: .55rem .7rem;
+    }
+
+    .trade-asset-icon {
+      width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: .8rem; color: #060a0e;
+      background: var(--green);
+    }
+    .trade-asset-sub { font-family: 'IBM Plex Mono', monospace; font-size: .72rem; color: var(--sub); }
+    .trade-tabs { display: flex; gap: .4rem; margin-bottom: 1.1rem; }
+    .trade-tab {
+      flex: 1; font-family: 'IBM Plex Sans', sans-serif; font-size: .8rem; font-weight: 600;
+      color: var(--sub); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: .6rem; cursor: pointer; transition: all .15s;
+    }
+    .trade-tab:hover { color: var(--text); }
+    .trade-tab.active { color: #060a0e; background: var(--green); border-color: var(--green); }
+    #trade-tab-sell.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .trade-field { margin-bottom: 1rem; }
+    .trade-field label {
+      display: block; font-family: 'IBM Plex Mono', monospace; font-size: .6rem; color: var(--sub);
+      text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem;
+    }
+    .trade-qty-row { display: flex; align-items: center; gap: .5rem; }
+    .trade-qty-btn {
+      width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-size: 1.1rem; cursor: pointer; transition: border-color .15s;
+    }
+    .trade-qty-btn:hover { border-color: var(--green); }
+    #trade-qty {
+      flex: 1 1 auto; min-width: 60px; width: 0;
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: .55rem .3rem; color: var(--text); font-family: 'IBM Plex Mono', monospace;
+      font-size: .95rem; outline: none;
+    }
+    #trade-qty:focus { border-color: var(--green); }
+    /* remove spinners nativos do input number, que sobrepunham o botão + em telas estreitas */
+    #trade-qty::-webkit-outer-spin-button,
+    #trade-qty::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    #trade-qty[type=number] { -moz-appearance: textfield; appearance: textfield; }
+
+    .trade-summary {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: .85rem 1rem; margin-bottom: .9rem; display: flex; flex-direction: column; gap: .45rem;
+    }
+    .trade-summary-row { display: flex; justify-content: space-between; font-size: .76rem; color: var(--sub); }
+    .trade-summary-row span:last-child { font-family: 'IBM Plex Mono', monospace; color: var(--text); }
+    .trade-summary-row.total { border-top: 1px solid var(--border2); padding-top: .5rem; font-weight: 600; }
+    .trade-summary-row.total span { color: var(--text); }
+    .trade-summary-row.total span:last-child { color: var(--green); font-size: .9rem; }
+
+    .trade-error {
+      display: none; font-size: .72rem; color: var(--red);
+      background: rgba(255,77,106,.08); border: 1px solid rgba(255,77,106,.25);
+      border-radius: 7px; padding: .55rem .7rem; margin-bottom: .8rem;
+    }
+    .trade-error.show { display: block; }
+    .trade-note { font-size: .7rem; color: var(--sub); }
+    .trade-note strong { color: var(--text); }
+

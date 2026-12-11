@@ -1,0 +1,21 @@
+/* ═══ DESEMPENHO EM CELULAR/TABLET (html[data-device] vem de js/device.js) ═══
+   backdrop-filter em camada de tela cheia é pesado no Android: o navegador precisa amostrar e
+   desfocar tudo que está atrás a cada quadro, mesmo com a camada em opacity:0. Aqui há várias
+   sempre no DOM (loading de troca de aba, login, painéis, onboarding, feedback, conquistas) mais
+   a barra inferior — e juntas faziam elementos piscarem e sumirem durante a rolagem.
+   No PC nada muda. Nos aparelhos de toque o fundo escuro semi-transparente que já existe
+   continua lá; só o desfoque sai. */
+html:not([data-device="desktop"]) .bottom-nav,
+html:not([data-device="desktop"]) .view-loading-overlay,
+html:not([data-device="desktop"]) .auth-overlay,
+html:not([data-device="desktop"]) .panel-overlay,
+html:not([data-device="desktop"]) .modal-overlay,
+html:not([data-device="desktop"]) .eng-overlay,
+html:not([data-device="desktop"]) .fb-overlay {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* sem o desfoque, a barra inferior precisa de fundo sólido pra não ficar "vazando" o conteúdo */
+html:not([data-device="desktop"]) .bottom-nav { background: #0e1219; }
+html:not([data-device="desktop"]) .auth-overlay,
+html:not([data-device="desktop"]) .panel-overlay { background: rgba(4,6,12,.94); }

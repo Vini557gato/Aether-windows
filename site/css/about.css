@@ -1,0 +1,86 @@
+/* ── badge de versão (decorativo — fica invisível por padrão; só é revelada
+   por alguns segundos logo que o usuário entra no dashboard após o login,
+   via classe .show adicionada/removida pelo JS em landing.js) ── */
+.version-badge{
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .65rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--sub);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .68rem;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease, transform .15s;
+}
+.version-badge.show{
+  opacity: .85;
+  pointer-events: auto;
+}
+.version-badge:hover{ opacity: 1; transform: translateY(-1px); }
+.version-badge .version-dot{
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green, #00e57a);
+  flex-shrink: 0;
+}
+
+/* acima da barra de abas do celular: ver css/bottom-nav.css */
+
+/* enquanto qualquer overlay estiver aberto (login, painéis, sobre...),
+   o badge não deve aparecer mesmo que .show esteja presente */
+body:has(.auth-overlay.open) .version-badge,
+body:has(.panel-overlay.open) .version-badge,
+body:has(.modal-overlay.open) .version-badge {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ── modal "Sobre" ── */
+.about-body{ text-align: center; padding: .4rem 0 .2rem; }
+.about-creator{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  margin: 1rem 0 1.4rem;
+}
+.about-creator-avatar{
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--accent, #00e57a);
+  color: #0a0a0a;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  overflow: hidden;
+}
+.about-creator-avatar img{ width: 100%; height: 100%; object-fit: cover; }
+.about-creator-name{ font-size: .95rem; font-weight: 600; color: var(--text); }
+.about-creator-role{ font-size: .72rem; color: var(--sub); }
+
+.about-version-row{
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  align-items: baseline;
+  padding: .8rem 0;
+  border-top: 1px solid var(--border);
+}
+.about-version-row .v-num{
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .9rem;
+  color: var(--text);
+}
+.about-version-row .v-label{
+  font-size: .72rem;
+  color: var(--sub);
+}

@@ -1,0 +1,6 @@
+89:    <button class="btn-ghost" id="download-app-cta" onclick="openDownloadModal()">Baixar Aplicativo</button>
+741:     Windows: já disponível, baixa direto o arquivo em /downloads/AetherTrade-Setup.exe
+839:        <a href="/downloads/AetherTrade-Setup.exe" download class="download-platform available" onclick="closeDownloadModal()">
+844:            <div class="dl-name">Windows</div>
+857:            <div class="dl-name">Android</div>
+868:            <div class="dl-name">iOS</div>
