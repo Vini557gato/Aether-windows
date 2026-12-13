@@ -39,7 +39,7 @@
     html[data-device="phone"] body.has-bottom-nav .dash-body,
     html[data-device="phone"] body.has-bottom-nav #view-port,
     html[data-device="phone"] body.has-bottom-nav .view-port {
-      padding-bottom: 5.2rem;
+      padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));   /* folga p/ a dock flutuante não cobrir o último card */
     }
 
     /* elementos flutuantes sobem para ficar acima da barra (só no celular) */

@@ -59,3 +59,72 @@
   .eng-c-kpis{ width:100%; justify-content:space-between; order:3; } .eng-toggle{ order:2; margin-left:auto; }
   .pay-split{ gap:.35rem; } .pay-split div{ padding:.55rem .55rem; }
 }
+
+/* ═══ REORGANIZAÇÃO DA HOME (3.1.0): só posição/agrupamento, estilo intacto ═══ */
+#view-home .pay-actions{ display:none; }                 /* atalhos duplicavam o menu de navegação */
+#view-home .chart-hint{ display:none; }                  /* dica do gráfico: menos ruído */
+#view-home .fb-mini{ display:none; }                     /* feedback fica no botão flutuante */
+#view-home .pay-alloc{ margin-top:auto; padding-top:1rem; }
+#view-home .eng-today{ grid-column: span 12; }
+
+/* ═══ CONFORTO (3.1.1): cards maiores e mais espaçados — mesmo estilo, só escala ═══ */
+.dash-body{ padding:1.4rem 1.6rem; gap:1.2rem; }
+.dash-body .card{ padding:1.4rem 1.5rem; }
+.dash-body .card-label{ font-size:.74rem; margin-bottom:.9rem; }
+.dash-body .card-value{ font-size:clamp(1.4rem,3vw,1.85rem); }
+.dash-body .card-badge{ font-size:.74rem; padding:.2rem .55rem; }
+#view-home .pay-hero{ padding:1.7rem 1.8rem 1.6rem; gap:.8rem; }
+.pay-hello{ font-size:1rem; }
+.pay-sim{ font-size:.68rem; padding:.3rem .7rem; }
+.pay-label{ font-size:.74rem; }
+.pay-amount{ font-size:clamp(2.3rem,7vw,3.3rem); }
+.pay-lucro{ font-size:1rem; } .pay-delta small{ font-size:.8rem; }
+.pay-split{ margin-top:.9rem; padding-top:1.2rem; gap:1.2rem; }
+.pay-split small{ font-size:.68rem; }
+.pay-split b{ font-size:clamp(.98rem,3vw,1.15rem); }
+.pay-alloc-leg{ font-size:.76rem; gap:.5rem 1.1rem; margin-top:.8rem; }
+.pay-alloc-bar{ height:10px; }
+.pay-pos{ gap:.9rem; padding:.9rem .1rem; }
+.pay-pos .market-asset-icon{ width:40px; height:40px; }
+.pay-pos-id b{ font-size:.98rem; } .pay-pos-id small{ font-size:.74rem; }
+.pay-pos-val b{ font-size:.95rem; } .pay-pos-val small{ font-size:.74rem; }
+.pay-link{ font-size:.78rem; }
+.chart-title{ font-size:1.02rem; }
+.chart-tab{ font-size:.78rem; padding:.4rem .8rem; }
+.chart-range-note{ font-size:.78rem; line-height:1.55; margin-top:.8rem; }
+#home-movers{ gap:.4rem 2.4rem; }
+.strat-list{ gap:.9rem; }
+.eng-compact{ padding:1rem 1.2rem !important; gap:1.4rem !important; }
+.eng-c-tx b{ font-size:.92rem; } .eng-c-tx small,.eng-c-kpis small{ font-size:.64rem; } .eng-c-kpis b{ font-size:.92rem; }
+@media(max-width:880px){
+  .dash-body{ padding:1.1rem 1rem 1.4rem; gap:1rem; }
+  .dash-body .card{ padding:1.25rem 1.2rem; }
+  #view-home .pay-hero{ padding:1.45rem 1.3rem 1.35rem; }
+  .pay-split div{ padding:.8rem .1rem; }
+}
+@media(max-width:520px){
+  .pay-split{ grid-template-columns:1fr 1fr; row-gap:1rem; }
+  .pay-split div:first-child{ grid-column:1 / -1; }
+  .pay-split b{ overflow:visible; text-overflow:clip; }
+}
+
+/* ═══ INÍCIO MINIMALISTA (3.2.0): o essencial à primeira vista ═══ */
+#view-home .pay-sim,                                  /* "Conta simulada" já aparece no aviso do topo */
+#view-home .pay-label .help-tip,
+#view-home .pay-delta small,
+#view-home .pay-split div:nth-child(3),               /* nº de ativos: já se vê na lista de posições */
+#view-home .pay-alloc-leg,                            /* legenda: a barra basta */
+#view-home .market-status-pill,                       /* status do mercado fica em Mercado */
+#view-home .chart-range-note,
+#view-home .card-movers,                              /* "Em alta" vive na aba Mercado */
+#view-home .eng-c-kpis,                               /* metas/nível já aparecem no topo */
+#view-home .home-ad-row{ display:none; }
+#view-home .pay-split{ grid-template-columns:repeat(2,1fr); border-top:0; padding-top:.2rem; margin-top:.3rem; }
+#view-home .pay-hero{ gap:.6rem; }
+#view-home .pay-chart{ grid-column: span 7; }
+#view-home .card-pos{ grid-column: span 5; }
+@media(max-width:880px){ #view-home .pay-chart,#view-home .card-pos{ grid-column: span 12; } }
+@media(max-width:520px){
+  #view-home .pay-split{ grid-template-columns:1fr 1fr; }
+  #view-home .pay-split div:first-child{ grid-column:auto; }
+}

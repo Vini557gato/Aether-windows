@@ -42,14 +42,14 @@ function renderPositions(pos){
     el.innerHTML = `<div class="pay-empty"><p>Você ainda não tem investimentos. Escolha um ativo no Mercado para começar com o seu saldo simulado.</p><button class="btn-main" onclick="switchView('market')">Fazer o primeiro investimento</button></div>`;
     return;
   }
-  el.innerHTML = pos.slice(0, 6).map(p => {
+  el.innerHTML = pos.slice(0, 4).map(p => {
     const up = p.diff >= 0;
     return `<button type="button" class="pay-pos" onclick="openTrade('${esc(p.symbol)}')">
       <span class="market-asset-icon" style="background:${assetColor(p.symbol)}">${esc(p.symbol.slice(0, 2))}</span>
       <span class="pay-pos-id"><b>${esc(p.symbol)}</b><small>${p.qty} un · R$ ${fmt(p.price)}</small></span>
       <span class="pay-pos-val"><b>R$ ${fmt(p.value)}</b><small class="${up ? 'pos' : 'neg'}">${up ? '+' : '−'}R$ ${fmt(Math.abs(p.diff))} (${up ? '+' : '−'}${fmt(Math.abs(p.pct))}%)</small></span>
     </button>`;
-  }).join('') + (pos.length > 6 ? `<a href="#" class="pay-link pay-more" onclick="switchView('portfolio');return false">+${pos.length - 6} ativos</a>` : '');
+  }).join('') + (pos.length > 4 ? `<a href="#" class="pay-link pay-more" onclick="switchView('portfolio');return false">+${pos.length - 4} ativos</a>` : '');
 }
 
 window.renderHomeSummary = function(){

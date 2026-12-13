@@ -111,8 +111,21 @@ async function forgotPassword(){
   }
 }
 
+// olho de "mostrar senha": só no login (no cadastro fica oculto e a senha volta a ser escondida)
+function togglePassVisible(force){
+  const inp = document.getElementById('auth-pass'), btn = document.getElementById('pw-eye');
+  if(!inp || !btn) return;
+  const show = typeof force === 'boolean' ? force : inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.classList.toggle('on', show);
+  btn.setAttribute('aria-pressed', String(show));
+  btn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+  btn.title = show ? 'Ocultar senha' : 'Mostrar senha';
+}
+
 function setAuthMode(mode){
   authMode = mode;
+  togglePassVisible(false);
   const overlay = document.getElementById('auth-overlay');
   const isReg   = mode === 'register';
   overlay.classList.toggle('register', isReg);
