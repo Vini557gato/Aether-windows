@@ -2,8 +2,9 @@
 Atualiza a pasta site/ com um release novo do AetherTrade (zip ou pasta)
 e reaplica tudo que é específico do shell desktop:
 
-  - remove arquivos que só servem pro site hospedado (downloads/, start.bat,
-    ads.txt, robots.txt, vercel.json);
+  - remove arquivos que só servem pro site hospedado (downloads/, api/,
+    latest.json, start.bat, ads.txt, robots.txt, vercel.json, .well-known/,
+    captura.html etc.);
   - restaura o offline.html do shell (botão "tentar de novo" com checagem real);
   - copia connectivity.js, native-resize.js e desktop-mode.js pra site/js/;
   - injeta no index.html as linhas que ligam esses scripts.
@@ -20,7 +21,10 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "site")
 OVERRIDES = os.path.join(HERE, "shell_assets", "site_overrides")
-WEB_ONLY = ("downloads", "start.bat", "ads.txt", "robots.txt", "vercel.json")
+WEB_ONLY = ("downloads", "start.bat", "ads.txt", "robots.txt", "vercel.json",
+            "api", "latest.json", "README.md", ".gitignore", ".vercelignore",
+            ".well-known", "captura.html", os.path.join("js", "capture.js"),
+            os.path.join("aprender", "A"))
 
 HEAD_MARK = '<script src="js/connectivity.js"></script>'
 TAIL_MARK = '<script src="js/native-resize.js"></script>'

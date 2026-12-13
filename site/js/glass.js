@@ -70,6 +70,7 @@
   var OVR = window.AETHER_GLASS || {};
   var TARGETS = [
     { sel: '.bottom-nav',    key: 'dock',  radius: 26,  bezel: 22, depth: 16 },
+    { sel: '.nav-links', key: 'tabs', radius: 999, bezel: 14, depth: 10 },
     { sel: '.profile-menu',  key: 'menu',  radius: 18,  bezel: 22, depth: 14 },
     { sel: '.version-badge', key: 'badge', radius: 999, bezel: 12, depth: 9 },
     { sel: '.fb-launcher',   key: 'fab',   radius: 999, bezel: 18, depth: 12 },
