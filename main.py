@@ -652,6 +652,37 @@ class UpdateWorker(QThread):
             self.result.emit("error", str(exc))
 
 
+class BrandButton(QWidget):
+    """Logo + nome na barra de título. Clique simples emite `clicked`; arrastar
+    a janela por cima dela continua funcionando (o clique só vale se o botão
+    for solto sem ter virado um arrasto do sistema)."""
+
+    clicked = pyqtSignal()
+
+    def __init__(self, cursor=None, parent=None):
+        super().__init__(parent)
+        self.setObjectName("brandButton")
+        self.setToolTip("Voltar ao início")
+        self.setCursor(cursor if cursor is not None else Qt.CursorShape.PointingHandCursor)
+        self._pressed = False
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._pressed = True
+        event.accept()
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton and self._pressed:
+            self._pressed = False
+            if self.rect().contains(event.position().toPoint()):
+                self.clicked.emit()
+        event.accept()
+
+    def mouseDoubleClickEvent(self, event):
+        # duplo clique na logo não maximiza a janela: conta como dois cliques
+        event.accept()
+
+
 class TitleBar(QWidget):
     def __init__(self, window: "MainWindow"):
         super().__init__()
@@ -680,15 +711,24 @@ class TitleBar(QWidget):
         layout.setContentsMargins(16, 0, 0, 0)
         layout.setSpacing(0)
 
-        # --- marca ---
+        # --- marca (clicável: Início; se já estiver nele, tela pré-login) ---
+        self.brand_btn = BrandButton(link)
+        brand_layout = QHBoxLayout(self.brand_btn)
+        brand_layout.setContentsMargins(0, 0, 0, 0)
+        brand_layout.setSpacing(6)
+
         self.icon_label = QLabel()
         self.icon_label.setFixedSize(20, 20)
-        layout.addWidget(self.icon_label)
-        layout.addSpacing(6)
+        self.icon_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        brand_layout.addWidget(self.icon_label)
 
         self.brand_label = QLabel()
         self.brand_label.setTextFormat(Qt.TextFormat.RichText)
-        layout.addWidget(self.brand_label)
+        self.brand_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+        brand_layout.addWidget(self.brand_label)
+
+        layout.addWidget(self.brand_btn)
+        self.brand_btn.clicked.connect(window.on_brand_clicked)
 
         layout.addSpacing(16)
 
@@ -1462,6 +1502,21 @@ class MainWindow(QMainWindow):
     # ------------------------------------------------------------
     def run_js(self, code: str):
         self.web_view.page().runJavaScript(code)
+
+    # Mesmo comportamento da logo do site: dentro do app, fora do Início →
+    # volta pro Início; já no Início → volta pra tela de antes do login.
+    _BRAND_CLICK_JS = (
+        "(function(){"
+        "var d=document.getElementById('dashboard');"
+        "var inApp=!!(d&&d.classList.contains('enter'));"
+        "if(inApp&&typeof currentView!=='undefined'&&currentView!=='home'){"
+        "if(typeof switchView==='function')switchView('home');"
+        "}else if(typeof goHome==='function'){goHome();}"
+        "})();"
+    )
+
+    def on_brand_clicked(self):
+        self.run_js(self._BRAND_CLICK_JS)
 
     def go_back(self):
         if self.web_view.page().history().canGoBack():

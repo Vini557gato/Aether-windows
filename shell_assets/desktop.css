@@ -7,61 +7,10 @@
 
 :root { --d-ease: cubic-bezier(.22, 1, .36, 1); }
 
-/* ── Botões de navegação (barra de cima): quadrados, ocupando a altura
-      toda da barra, com área de clique generosa ─────────────── */
-.nav-logo { display: none !important; }   /* a marca já está na barra da janela */
-.navbar { padding: 0 1rem 0 0; gap: .8rem; }
-.nav-links { gap: 0; align-self: stretch; }
-.nav-link {
-  min-height: 48px;
-  padding: 0 1.05rem;
-  gap: .5rem;
-  font-size: .86rem;
-  font-weight: 600;
-  border-radius: 0;
-  transition: color .15s, background .15s;
-}
-.nav-link svg { width: 17px; height: 17px; }
-.nav-link:hover { background: rgba(var(--accent-rgb), .08); }
-.nav-link:active { background: rgba(var(--accent-rgb), .16); }
-.nav-link.active { background: rgba(var(--accent-rgb), .12); }
-.nav-link.active::after { left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; }
-
-.nav-avatar { width: 34px; height: 34px; font-size: .64rem; }
-.eng-chip { padding: .32rem .7rem; font-size: .76rem; }
-
-@media (max-width: 1240px) {
-  .navbar { gap: .65rem; padding-right: .8rem; }
-  .nav-link { padding: 0 .85rem; font-size: .82rem; gap: .42rem; }
-}
-@media (max-width: 1100px) {
-  .nav-link { padding: 0 .65rem; gap: .35rem; font-size: .78rem; }
-  .nav-link svg { width: 16px; height: 16px; }
-}
-
-/* ── Navegação inferior (janela < 1024px): botões grandes ──── */
-@media (max-width: 1023px) {
-  .bottom-nav {
-    padding: 0 0 env(safe-area-inset-bottom, 0px);
-    gap: 0;
-  }
-  .bnav-item {
-    min-height: 64px;
-    padding: .6rem .3rem;
-    gap: .32rem;
-    border-radius: 0;
-    transition: color .15s, background .15s;
-  }
-  .bnav-item svg { width: 26px; height: 26px; }
-  .bnav-item span { font-size: .76rem; font-weight: 600; }
-  .bnav-item:hover { background: rgba(var(--accent-rgb), .06); }
-  .bnav-item:active { background: rgba(var(--accent-rgb), .18); }
-  .bnav-item.active { background: rgba(var(--accent-rgb), .14); }
-
-  body.has-bottom-nav .dash-body,
-  body.has-bottom-nav #view-port,
-  body.has-bottom-nav .view-port { padding-bottom: 5.6rem; }
-}
+/* ── Navegação: idêntica à do site web ──────────────────────
+      Só escondemos a logo da barra do site porque a marca já fica na barra
+      da janela (clicável: Início → tela pré-login, igual à logo do site). */
+.nav-logo { display: none !important; }
 
 /* ── Acabamento geral ────────────────────────────────────── */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -91,8 +40,20 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   outline-offset: 2px;
 }
 
-.btn-main:hover { box-shadow: 0 8px 26px rgba(var(--accent-rgb), .28); }
-.btn-ghost, .btn-main { transition: transform .14s var(--d-ease), box-shadow .2s, background .15s, border-color .15s, color .15s; }
+/* ── Contêiner igual ao do site ───────────────────────────────
+      O site esconde a coluna de anúncios quando detecta o app (body.native-shell)
+      e o conteúdo estica até as bordas. Aqui a coluna volta a existir, só que
+      vazia e reservada, então o layout fica idêntico ao do site em tela cheia
+      e já tem o espaço pronto pros anúncios. Abaixo de 1100px o site também
+      esconde a coluna, e o app segue igual. */
+@media (min-width: 1101px) {
+  body.native-shell #dashboard .view-port { grid-template-columns: minmax(0, 1fr) 280px; }
+  body.native-shell #dashboard .app-ad-rail { display: flex !important; }
+  /* sem anúncio carregado, a caixa fica como espaço reservado (borda tracejada) */
+  body.native-shell .app-ad-rail .ad-rail-slot { min-height: 250px !important; border: 1px dashed var(--border2); border-radius: 12px; }
+  body.native-shell .app-ad-rail .ad-rail-slot:nth-child(2) { display: none; }
+  body.native-shell .app-ad-rail .prem-adlink { display: none !important; }
+}
 
 /* ── Coisas que só fazem sentido no site publicado ─────────── */
 .btn-download, #download-overlay { display: none !important; }

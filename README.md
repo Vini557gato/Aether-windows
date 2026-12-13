@@ -37,6 +37,12 @@ padrão e retornam para a janela desktop.
   do app desktop. Os PNGs e o GIF ficam em `shell_assets/cursors/`; o site
   publicado usa os cursores padrão do navegador e do Windows.
 
+## Navegação igual ao site
+
+A barra de navegação do site (abas arredondadas) aparece sem alterações no app.
+A logo da barra de título é clicável, como a do site: fora do Início ela leva
+ao Início; já no Início, volta para a tela de antes do login.
+
 ## Rodar
 
 ```
