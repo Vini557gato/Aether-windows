@@ -1,27 +1,27 @@
 // ═══════════════════════════════════════════════════════════════════════
-// MINI LOADING AO TROCAR DE ABA
+// LOADING AO TROCAR DE ABA — AUTOMÁTICO (só aparece se a aba demorar)
 //
-// Toda troca de aba (Início/Mercado/Dashboard/Portfólio/Histórico) mostra
-// uma tela de carregamento curta por cima do conteúdo (texto "Carregando…"),
-// enquanto o cursor do mouse fica com a animação de "carregando" (cursor.js)
-// durante o mesmo intervalo.
+// Trocar de aba (Início/Mercado/Dashboard/Portfólio/Histórico) é instantâneo: o
+// conteúdo aparece na hora e NENHUM loading é mostrado. A tela de carregamento
+// (gif "Carregando…" + cursor ocupado) só entra se a aba ainda estiver
+// carregando depois de VIEW_LOADING_DELAY_MS — por exemplo a primeira busca de
+// cotações do Mercado numa conexão lenta.
 //
-// Duração: no mínimo VIEW_LOADING_MIN_MS (pra não piscar rápido demais
-// quando a aba já tem tudo pronto em memória). Sem teto máximo — se o
-// carregamento de verdade da aba (ex: primeira busca de cotações do
-// Mercado) demorar mais que isso, a tela só some quando os dados chegarem.
+// Quando ela chega a aparecer, fica pelo menos VIEW_LOADING_MIN_SHOWN_MS na tela
+// (pra não piscar). Teto de segurança: VIEW_LOADING_MAX_MS.
 //
 // De propósito, isso NÃO passa pelo switchView e não cobre:
 //   - o menu flutuante da conta (toggleProfileMenu) — é local e instantâneo
 //   - os painéis que abrem a partir dele (Minha conta / Configurações /
 //     Meu desempenho) e o "Sobre" — mesma lógica, nada ali depende de rede
-//   - a transição inicial landing → app (openDashboard) — já tem a própria
-//     animação de entrada, dobrar loading ali só ia atrapalhar
+//   - a entrada no app (openDashboard) — o esqueleto do Início (boot-skeleton.css)
+//     cuida da espera ali
 // ═══════════════════════════════════════════════════════════════════════
 
-const VIEW_LOADING_MIN_MS = 0500; // "de 2 a ∞", conforme o sistema
+const VIEW_LOADING_DELAY_MS     = 400;   // só mostra o loading se a aba demorar mais que isso
+const VIEW_LOADING_MIN_SHOWN_MS = 300;   // depois de aparecer, não some antes disso (evita piscar)
+const VIEW_LOADING_MAX_MS       = 8000;  // teto: depois disso o loading some mesmo sem os dados
 
-const VIEW_LOADING_MAX_MS = 8000; // teto: depois disso o loading some mesmo sem os dados
 let _viewLoadingMaxTimer = null;
 let _viewLoadingEl    = null;
 let _viewLoadingDepth = 0; // troca de aba rápida demais não fecha a tela cedo
@@ -44,7 +44,7 @@ function ensureViewLoadingEl(){
   return el;
 }
 
-async function showViewLoading(){
+function showViewLoading(){
   _viewLoadingDepth++;
   const el = ensureViewLoadingEl();
   el.classList.add('open');
@@ -69,21 +69,27 @@ function hideViewLoading(){
   if(window.setBusyCursor) setBusyCursor(false);
 }
 
-// Roda `task` (síncrona ou async) exibindo o mini loading por, no mínimo,
-// VIEW_LOADING_MIN_MS — e por mais tempo que isso se `task` demorar mais
-// que o mínimo (ex: primeiro carregamento do Mercado).
-async function runViewLoading(task){
-  const start = Date.now();
-  await showViewLoading();
+// Roda `task` (síncrona ou async) sem mostrar nada. O loading só aparece se `task`
+// ainda estiver rodando depois de VIEW_LOADING_DELAY_MS — e mesmo assim só se
+// `isStale()` (opcional) disser que a pessoa não saiu dessa aba nesse meio tempo.
+async function runViewLoading(task, isStale){
+  let shownAt = 0;
+  const timer = setTimeout(() => {
+    if(isStale && isStale()) return;           // já foi pra outra aba: não cobre a tela à toa
+    shownAt = Date.now();
+    showViewLoading();
+  }, VIEW_LOADING_DELAY_MS);
+
   try {
     await task();
   } finally {
-    const elapsed   = Date.now() - start;
-    const remaining = VIEW_LOADING_MIN_MS - elapsed;
-    if(remaining > 0) await new Promise(r => setTimeout(r, remaining));
-    hideViewLoading();
+    clearTimeout(timer);
+    if(shownAt){
+      const remaining = VIEW_LOADING_MIN_SHOWN_MS - (Date.now() - shownAt);
+      if(remaining > 0) await new Promise(r => setTimeout(r, remaining));
+      hideViewLoading();
+    }
   }
 }
 
 window.runViewLoading = runViewLoading;
-

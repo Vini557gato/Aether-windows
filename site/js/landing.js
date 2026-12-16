@@ -35,14 +35,18 @@ function showVersionBadgeOnce(){
 
 // ── transition ──
 let simStarted = false;
-function openDashboard(view){
+// opts.instant: pessoa já logada abrindo o app (html.boot-session, ver js/boot.js) — sem animação de
+// saída da landing e sem o atraso de 300ms: o app já está na tela, direto na aba pedida (Início por padrão).
+function openDashboard(view, opts){
   const landing   = document.getElementById('landing');
   const dashboard = document.getElementById('dashboard');
   const targetView = view || 'home';
+  const instant = !!(opts && opts.instant);
+  // conta logada cujos dados ainda não chegaram: esqueleto no Início até a carteira carregar (finishLogin esconde)
+  if(window._loggedIn && !window._homeReady && window.HomeSkeleton) HomeSkeleton.show();
   if(landing)   landing.classList.add('exit');
   if(dashboard){
-    // small delay so CSS transition plays, but not too long
-    setTimeout(()=>{
+    const enterApp = () => {
       dashboard.classList.add('enter');
       if(!simStarted){ simStarted = true; startSim(); }
       switchView(targetView, false, false); // false, false: não mexe na URL e não mostra o mini loading (é a entrada, não uma troca de aba)
@@ -56,11 +60,20 @@ function openDashboard(view){
       document.getElementById('bottom-nav')?.classList.add('show');
       document.body.classList.add('has-bottom-nav');
       showVersionBadgeOnce();
-    }, 300);
+    };
+    if(instant){
+      enterApp();
+      // landing já está com .exit e o app com .enter: o "modo boot" não é mais necessário
+      document.documentElement.classList.remove('boot-session');
+    } else {
+      // small delay so CSS transition plays, but not too long
+      setTimeout(enterApp, 300);
+    }
   }
 }
 
 function goHome(){
+  document.documentElement.classList.remove('boot-session');
   document.getElementById('dashboard').classList.remove('enter');
   document.getElementById('landing').classList.remove('exit');
   // openDashboard() liga a barra inferior (mobile) e a classe no body — precisa

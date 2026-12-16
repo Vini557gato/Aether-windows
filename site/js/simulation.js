@@ -3,7 +3,6 @@ let orderInterval = null;
 let chartInterval = null;
 let stratInterval = null;
 let marketRefreshInterval = null;
-let conservativeMode = false;
 let winBias = 0.45; // realista: mercado levemente negativo para iniciantes
 
 function startSim(){

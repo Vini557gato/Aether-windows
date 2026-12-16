@@ -38,10 +38,7 @@ async function addOrder(){
     else return;
   }
 
-  // modo conservador: nunca deixa o caixa ficar negativo, reduzindo a
-  // quantidade pra caber no saldo disponível (pula a ordem se nem 1 unidade
-  // couber). Fora do modo conservador (padrão), o caixa pode ficar
-  // negativo — como uma conta em margem — mas com um limite sensato: no
+  // O caixa pode ficar negativo — como uma conta em margem — mas com um limite sensato: no
   // máximo o equivalente ao patrimônio inicial da sessão (~2x de
   // alavancagem total), não uma dívida sem fim. Sem esse teto, o robô
   // continuava comprando de um saldo já bem negativo, cavando um buraco
@@ -50,15 +47,9 @@ async function addOrder(){
     const maxLeverageDebt = sessionBaselineEquity();
     const roomLeft = Math.max(0, cap - owned); // teto da compra manual
     if(roomLeft < 1) return;
-    if(conservativeMode){
-      const maxAffordable = Math.floor(realCash / price);
-      if(maxAffordable < 1) return;
-      qty = Math.min(qty, maxAffordable, roomLeft);
-    } else {
-      const maxAffordableWithMargin = Math.floor((realCash + maxLeverageDebt) / price);
-      if(maxAffordableWithMargin < 1) return;
-      qty = Math.min(qty, maxAffordableWithMargin, roomLeft);
-    }
+    const maxAffordableWithMargin = Math.floor((realCash + maxLeverageDebt) / price);
+    if(maxAffordableWithMargin < 1) return;
+    qty = Math.min(qty, maxAffordableWithMargin, roomLeft);
   }
 
   const total = +(qty * price).toFixed(2);
@@ -477,8 +468,7 @@ async function confirmTrade(){
 
   if(tradeSide === 'buy'){
     const maxLeverageDebt = sessionBaselineEquity();
-    if(conservativeMode && total > realCash) return; // modo conservador: nunca deixa negativar
-    if(!conservativeMode && total > realCash + maxLeverageDebt) return; // limite de alavancagem (~2x)
+    if(total > realCash + maxLeverageDebt) return; // limite de alavancagem (~2x)
     realCash = +(realCash - total).toFixed(2);
     let h = holdings[tradeSymbol];
     if(!h || h.qty <= 0 || !Number.isFinite(h.avgPrice)) h = { qty: 0, avgPrice: price };

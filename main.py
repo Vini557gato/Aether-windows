@@ -1416,10 +1416,6 @@ class MainWindow(QMainWindow):
         act_reload.triggered.connect(self.reload_site)
         menu.addAction(act_reload)
 
-        act_reset = QAction("Resetar saldo simulado…", self)
-        act_reset.triggered.connect(lambda: self.run_js("resetSaldo()"))
-        menu.addAction(act_reset)
-
         menu.addSeparator()
 
         act_logout = QAction("Sair da conta", self)

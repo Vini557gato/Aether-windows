@@ -19,7 +19,7 @@
 (function(){
 'use strict';
 
-const START_EQUITY   = 10000;  // patrimônio inicial (mesmo valor do resetSaldo)
+const START_EQUITY   = 10000;  // patrimônio inicial (R$ 10.000 virtuais)
 const FREE_PTS_CAP   = 60;     // teto diário de pontos vindos de operações (metas não entram)
 const MIN_ORDERS_RET = 3;      // operações mínimas para entrar no ranking de rentabilidade
 const LS_PREFIX      = 'aether_eng_v2_';

@@ -45,7 +45,7 @@ const Sandbox = (function(){
     const realEquity = +(realCash + portfolioValue()).toFixed(2);
 
     snap = {
-      realCash, totalOrders, conservativeMode,
+      realCash, totalOrders,
       holdings: clone(holdings), orderHistory: clone(orderHistory), manualQty: clone(manualQty),
       strategyConfig: clone(strategyConfig), marketData: clone(marketData), priceTicks: clone(priceTicks),
       equityData: equityData.slice(), equityTimes: equityTimes.slice(), equityMarks: equityMarks.slice(), recentDeltas: recentDeltas.slice(),
@@ -84,7 +84,7 @@ const Sandbox = (function(){
     closePanel();
     window.SANDBOX_ACTIVE = false; on = false; delete window.SANDBOX_REAL;
 
-    ({ realCash, totalOrders, conservativeMode } = snap);
+    ({ realCash, totalOrders } = snap);
     holdings = snap.holdings; orderHistory = snap.orderHistory; manualQty = snap.manualQty;
     strategyConfig = snap.strategyConfig; marketData = snap.marketData; priceTicks = snap.priceTicks;
     equityData = snap.equityData; equityTimes = snap.equityTimes; equityMarks = snap.equityMarks; recentDeltas = snap.recentDeltas;

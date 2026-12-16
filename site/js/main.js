@@ -34,15 +34,28 @@ let currentView = 'home';
 window._initialView = viewFromHash(window.location.hash);
 
 // showLoading fica true por padrão porque isso cobre a troca "de verdade"
-// entre abas (clique no nav, bottom-nav, voltar/avançar do navegador). O
-// único chamador que passa false é a transição inicial landing → app em
-// landing.js (openDashboard), que já tem sua própria animação de entrada —
-// ver view-loading.js pro resto das exceções (menu de conta, painéis, etc).
+// entre abas (clique no nav, bottom-nav, voltar/avançar do navegador) — mas o
+// loading é automático: só aparece se a aba demorar (ver view-loading.js). O
+// único chamador que passa false é a entrada no app em landing.js
+// (openDashboard), onde quem cuida da espera é o esqueleto do Início.
 async function switchView(view, updateUrl = true, showLoading = true){
+  const prevView = currentView;
   currentView = view;
   document.querySelectorAll('.view').forEach(v => v.style.display = 'none');
   const target = document.getElementById('view-' + view);
   if(target) target.style.display = 'grid';
+
+  // transição entre abas: a nova aba desliza vindo do lado da direção do menu (Início → Mercado = vem da direita).
+  // Fica de fora a entrada no app (showLoading=false) e o clique na aba em que já está.
+  // botão "Animações" desligado nas configurações: troca seca, sem transição
+  const animOn = document.getElementById('cfg-animations')?.checked !== false;
+  if(target && showLoading && prevView !== view && animOn){
+    const dir = VALID_VIEWS.indexOf(view) >= VALID_VIEWS.indexOf(prevView) ? 'view-in-fwd' : 'view-in-back';
+    target.classList.remove('view-in-fwd', 'view-in-back');
+    void target.offsetWidth; // reinicia a animação mesmo em trocas rápidas
+    target.classList.add(dir);
+    target.addEventListener('animationend', () => target.classList.remove(dir), { once: true });
+  }
 
   document.querySelectorAll('.nav-link').forEach(b => {
     b.classList.toggle('active', b.dataset.view === view);
@@ -75,7 +88,9 @@ async function switchView(view, updateUrl = true, showLoading = true){
     if(view === 'dashboard'){ renderStrategyList(); ensureEquityChart('perfChart'); }
   };
 
-  if(showLoading && window.runViewLoading) await runViewLoading(loadView);
+  // sem loading entre abas: o conteúdo já está na tela. O loading só entra sozinho se loadView
+  // demorar (ver view-loading.js) e se a pessoa ainda estiver nesta aba.
+  if(showLoading && window.runViewLoading) await runViewLoading(loadView, () => currentView !== view);
   else await loadView();
 }
 
@@ -129,7 +144,7 @@ async function handleOAuthRedirect(){
     }
 
     const { data: { session } } = await _supabase.auth.getSession();
-    if(!session) return;
+    if(!session){ if(window.HomeSkeleton) HomeSkeleton.bootAbort(); return; }   // sessão salva não valeu: volta a landing
     const uid   = session.user.id;
     const email = session.user.email;
     const meta  = session.user.user_metadata || {};
@@ -141,72 +156,15 @@ async function handleOAuthRedirect(){
       name: profile?.name || oauthName || email.split('@')[0],
       avatarUrl: oauthAvatarUrl,
     });
-  } catch(e) {}
+  } catch(e) {
+    if(!window._loggedIn && window.HomeSkeleton) HomeSkeleton.bootAbort();       // falhou antes de entrar: não deixa o app "fantasma" na tela
+  }
 })();
 
 // nota: registro de Service Worker (pwabuilder-sw.js) removido — esse
 // arquivo nunca existiu no projeto, então a chamada só gerava um 404 e um
 // erro no console a cada carregamento, sem nenhum benefício real.
 
-// ── custom confirm ──
-let _confirmResolve = null;
-
-function showConfirm(){
-  document.getElementById('confirm-overlay').classList.add('open');
-  return new Promise(resolve => { _confirmResolve = resolve; });
-}
-
-function closeConfirm(result){
-  document.getElementById('confirm-overlay').classList.remove('open');
-  if(_confirmResolve){ _confirmResolve(result); _confirmResolve = null; }
-}
-
-function confirmBgClose(e){
-  if(e.target === document.getElementById('confirm-overlay')) closeConfirm(false);
-}
-
-// ── reset saldo ──
-async function resetSaldo(){
-  if(window.SANDBOX_ACTIVE && window.Sandbox){ Sandbox.resetPortfolio(); closePanel(); return; }   // no sandbox só zera o sandbox
-  const ok = await showConfirm();
-  if(!ok) return;
-
-  // resetar conta por completo: caixa, posições, histórico e contador de ordens
-  realCash = 10000;
-  holdings = {};
-  orderHistory = [];
-  totalOrders = 0;
-  ordersBuf.length = 0;
-
-  document.getElementById('orders-body').innerHTML =
-    '<tr><td colspan="6" style="color:var(--sub);font-size:.75rem;text-align:center;padding:1rem 0">Aguardando primeiras ordens…</td></tr>';
-
-  resetEquitySeries(10000);
-  resetEquityHistory(10000);
-  sessionStartEquity = 10000;
-  sessionStartHoldings = {};
-  lastEquityValue = 10000;
-  flatStreak = 0;
-  Object.values(equityCharts).forEach(c => {
-    if(!c) return;
-    syncChartSeries(c);
-    c.update('none');
-  });
-
-  refreshWalletUI();
-  renderPortfolio();
-  renderHistory();
-
-  if(window._uid){
-    try {
-      await _supabase.from('real_wallet').upsert({ id: window._uid, cash: 10000, updated_at: new Date().toISOString() });
-      await _supabase.from('real_holdings').delete().eq('user_id', window._uid);
-      await _supabase.from('real_orders').delete().eq('user_id', window._uid);
-    } catch(e) {}
-  }
-
-  closePanel();
-}
 // ── PWA: registra o service worker (página offline) ──
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
