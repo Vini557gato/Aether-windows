@@ -219,7 +219,6 @@ function getSettingsObj(){
   return {
     autoOrders:   document.getElementById('cfg-auto-orders').checked,
     speed:        parseInt(document.getElementById('cfg-speed').value),
-    conservative: document.getElementById('cfg-conservative').checked,
     animations:   document.getElementById('cfg-animations').checked,
     grid:         document.getElementById('cfg-grid').checked,
     theme:        currentTheme,
@@ -241,8 +240,6 @@ function applySettingsObj(s){
   if(s.theme) selectTheme(s.theme);
   if(s.autoOrders  !== undefined) document.getElementById('cfg-auto-orders').checked  = s.autoOrders;
   if(s.speed       !== undefined) document.getElementById('cfg-speed').value           = s.speed;
-  if(s.conservative!== undefined) document.getElementById('cfg-conservative').checked  = s.conservative;
-
   if(s.animations  !== undefined) document.getElementById('cfg-animations').checked    = s.animations;
   if(s.grid        !== undefined) document.getElementById('cfg-grid').checked          = s.grid;
   if(s.notifRisk   !== undefined) document.getElementById('cfg-notif-risk').checked    = s.notifRisk;
@@ -255,9 +252,6 @@ function applySettingsObj(s){
     applyPaperMode(paperModeEnabled);
     updatePaperButtonUI();
   }
-
-  // apply conservative mode
-  conservativeMode = s.conservative ?? false;
 
   // apply animations
   const anim = s.animations ?? true;
@@ -308,9 +302,6 @@ function saveSettings(){
     marketRefreshInterval = setInterval(()=>{ if(marketLoadedOnce) loadMarketData(); }, Math.max(15000, speed * 5));
   }
 
-  // 3. modo conservador
-  conservativeMode = document.getElementById('cfg-conservative').checked;
-
   // 4. animações
   const anim = document.getElementById('cfg-animations').checked;
   let animStyle = document.getElementById('anim-toggle-style');
@@ -328,8 +319,7 @@ function saveSettings(){
     const settings = {
       autoOrders:   document.getElementById('cfg-auto-orders').checked,
       speed:        parseInt(document.getElementById('cfg-speed').value),
-      conservative: document.getElementById('cfg-conservative').checked,
-      animations:   document.getElementById('cfg-animations').checked,
+        animations:   document.getElementById('cfg-animations').checked,
       grid:         document.getElementById('cfg-grid').checked,
       theme:        currentTheme,
       customColorEnabled: customColorEnabled,

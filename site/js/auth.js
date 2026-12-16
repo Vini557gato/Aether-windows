@@ -272,6 +272,7 @@ async function finishLogin({ uid, email, name, avatarUrl: oauthAvatarUrl }){
   if(!(await ensureTermsAccepted(uid))){       // recusou os termos: encerra a sessão e não entra
     try { await _supabase.auth.signOut(); } catch(e){}
     const b = document.getElementById('auth-btn'); if(b){ b.disabled = false; b.textContent = authMode === 'register' ? 'Criar conta' : 'Entrar'; }
+    if(window.HomeSkeleton) HomeSkeleton.bootAbort();   // não entrou: devolve a landing
     openAuth('login');
     return;
   }
@@ -337,10 +338,18 @@ async function finishLogin({ uid, email, name, avatarUrl: oauthAvatarUrl }){
   const homeGreet = document.getElementById('home-greet-name');
   if(homeGreet) homeGreet.textContent = displayName.split(' ')[0];
 
-  openDashboard(window._initialView);
-  await loadWallet();
-  await loadStrategyConfig();
-  reseedEquityCharts();
+  // app já estava na tela (html.boot-session, js/boot.js)? então entra direto, sem a animação da landing
+  const instant = document.documentElement.classList.contains('boot-session');
+  openDashboard(window._initialView, { instant });
+  try {
+    await loadWallet();
+    await loadStrategyConfig();
+    reseedEquityCharts();
+  } finally {
+    // carteira carregada (ou falhou): o Início mostra os dados reais no lugar do esqueleto
+    if(window.renderHomeSummary) try { renderHomeSummary(); } catch(e){}
+    if(window.HomeSkeleton) HomeSkeleton.hide();
+  }
   if(window.Engage) Engage.init({ uid });
   updateRiskBadge();
   maybePromptRiskProfile();
@@ -358,6 +367,7 @@ async function logOut(){
   if(window.Premium) Premium.reset();
   try { await _supabase.auth.signOut(); } catch(e) {}
   window._loggedIn = false;
+  window._homeReady = false;   // próximo login volta a mostrar o esqueleto do Início enquanto carrega
   window._uid      = null;
   window._currentName  = '';
   window._currentEmail = '';

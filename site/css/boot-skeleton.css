@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   BOOT RÁPIDO + ESQUELETO DO INÍCIO  (js/boot.js · js/landing.js · js/auth.js)
+
+   html.boot-session  → pessoa já logada: sem landing, app aparece direto (sem animação)
+   html.home-skel-on  → Início ainda sem dados: mostra o esqueleto por cima
+   Carregado por último de propósito, pra vencer landing.css / dashboard.css.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── entrada direta: landing fora, app visível já no primeiro desenho ── */
+html.boot-session #landing { display: none; }
+html.boot-session #dashboard {
+  opacity: 1;
+  transition: none;
+  pointer-events: none;            /* até a sessão ser confirmada, nada de clique no app "vazio" */
+}
+
+/* ── esqueleto do Início ──
+   O conteúdo real continua no layout (só fica invisível), então os gráficos nascem
+   com o tamanho certo; o esqueleto é só uma camada por cima. */
+#view-home { position: relative; }
+#view-home > #home-skel {
+  display: none;
+  grid-area: auto; grid-column: auto; grid-row: auto;
+  position: absolute; top: 0; left: 0; right: 0;
+  z-index: 3;
+  gap: 1rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  pointer-events: none;
+}
+html.home-skel-on #view-home > *:not(#home-skel) { visibility: hidden; }
+html.home-skel-on #view-home > #home-skel { display: grid; }
+
+.hs-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012) 40%), var(--card);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r-lg, 14px);
+  padding: 1.6rem 1.7rem;
+  display: flex; flex-direction: column; gap: .8rem;
+  min-width: 0;
+}
+.hs-hero  { grid-column: span 12; }
+.hs-chart { grid-column: span 7; min-height: 300px; }
+.hs-pos   { grid-column: span 5; min-height: 300px; }
+@media (max-width: 880px) {
+  .hs-chart, .hs-pos { grid-column: span 12; }
+  .hs-hero { padding: 1.45rem 1.3rem 1.35rem; }
+}
+
+/* blocos cinzas com brilho passando (mesmo brilho do .market-skel) */
+.hs-b {
+  display: block; border-radius: 6px; max-width: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.10) 50%, rgba(255,255,255,.04) 75%);
+  background-size: 200% 100%;
+  animation: skelShine 1.4s infinite;
+}
+.hs-line-sm { height: 12px; width: 38%; }
+.hs-line-xs { height: 10px; width: 24%; }
+.hs-amount  { height: 46px; width: 62%; border-radius: 10px; margin: .2rem 0; }
+.hs-badge   { height: 22px; width: 96px; border-radius: 999px; }
+.hs-split   { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .4rem; padding-top: .8rem; border-top: 1px solid rgba(255,255,255,.07); }
+.hs-split .hs-b { height: 34px; }
+.hs-row     { display: flex; gap: .6rem; align-items: center; }
+.hs-chart-area { flex: 1; min-height: 200px; border-radius: 10px; }
+.hs-pos-row { display: flex; align-items: center; gap: .7rem; padding: .35rem 0; }
+.hs-pos-row .hs-ico  { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; }
+.hs-pos-row .hs-txt  { flex: 1; display: flex; flex-direction: column; gap: .4rem; }
+.hs-pos-row .hs-txt .hs-b:first-child { height: 11px; width: 55%; }
+.hs-pos-row .hs-txt .hs-b:last-child  { height: 9px;  width: 35%; }
+.hs-pos-row .hs-val  { width: 74px; height: 14px; }
+
+html.home-skel-on .hs-b { animation-play-state: running; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-b { animation: none; }
+}
+
+/* tema claro / papel: o brilho cinza precisa ser escuro, senão some */
+body.theme-light .hs-b {
+  background: linear-gradient(90deg, rgba(0,0,0,.05) 25%, rgba(0,0,0,.11) 50%, rgba(0,0,0,.05) 75%);
+  background-size: 200% 100%;
+}
+body.theme-light .hs-card { background: var(--card); border-color: var(--border); }

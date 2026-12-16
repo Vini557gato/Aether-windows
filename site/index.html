@@ -12,6 +12,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <!-- detecta celular/tablet/PC pelo aparelho e grava em <html data-device>; precisa rodar antes do CSS desenhar -->
   <script src="js/device.js"></script>
+  <!-- pessoa já logada? marca o <html> pra app abrir direto no Início (sem landing) — precisa rodar antes do CSS desenhar -->
+  <script src="js/boot.js"></script>
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +60,7 @@
 <link rel="stylesheet" href="css/ads.css">
 <link rel="stylesheet" href="css/touch-perf.css">
 <link rel="stylesheet" href="css/aether-ui.css">
+<link rel="stylesheet" href="css/boot-skeleton.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -342,6 +345,27 @@
 
   <!-- ── VIEW: INÍCIO ── -->
   <div class="dash-body view" id="view-home">
+
+    <!-- ── esqueleto do Início: só aparece (html.home-skel-on) enquanto carteira/perfil ainda não chegaram — ver css/boot-skeleton.css ── -->
+    <div id="home-skel" aria-hidden="true">
+      <div class="hs-card hs-hero">
+        <span class="hs-b hs-line-sm"></span>
+        <span class="hs-b hs-line-xs"></span>
+        <span class="hs-b hs-amount"></span>
+        <span class="hs-b hs-badge"></span>
+        <div class="hs-split"><span class="hs-b"></span><span class="hs-b"></span></div>
+      </div>
+      <div class="hs-card hs-chart">
+        <div class="hs-row"><span class="hs-b hs-line-sm"></span></div>
+        <span class="hs-b hs-chart-area"></span>
+      </div>
+      <div class="hs-card hs-pos">
+        <span class="hs-b hs-line-xs"></span>
+        <div class="hs-pos-row"><span class="hs-b hs-ico"></span><div class="hs-txt"><span class="hs-b"></span><span class="hs-b"></span></div><span class="hs-b hs-val"></span></div>
+        <div class="hs-pos-row"><span class="hs-b hs-ico"></span><div class="hs-txt"><span class="hs-b"></span><span class="hs-b"></span></div><span class="hs-b hs-val"></span></div>
+        <div class="hs-pos-row"><span class="hs-b hs-ico"></span><div class="hs-txt"><span class="hs-b"></span><span class="hs-b"></span></div><span class="hs-b hs-val"></span></div>
+      </div>
+    </div>
 
     <!-- ── carteira (estilo app financeiro) ── -->
     <section class="card pay-hero" id="pay-hero">
@@ -1211,13 +1235,6 @@
             </div>
             <label class="toggle"><input type="checkbox" id="cfg-auto-orders" checked/><div class="toggle-track"></div></label>
           </div>
-          <div class="toggle-row">
-            <div class="toggle-info">
-              <div class="toggle-label">Modo conservador</div>
-              <div class="toggle-sub">Limitar risco máximo por operação a 2%</div>
-            </div>
-            <label class="toggle"><input type="checkbox" id="cfg-conservative"/><div class="toggle-track"></div></label>
-          </div>
           <div class="panel-field">
             <label>Velocidade da simulação</label>
             <select id="cfg-speed">
@@ -1317,18 +1334,6 @@
           </div>
         </div>
 
-        <!-- zona de perigo -->
-        <div class="panel-group">
-          <div class="panel-group-title">Zona de risco</div>
-          <div class="danger-zone">
-            <div class="danger-info">
-              <div class="danger-title">Resetar saldo virtual</div>
-              <div class="danger-sub">Volta para R$ 10.000,00 e apaga o histórico de ordens</div>
-            </div>
-            <button class="danger-btn" onclick="resetSaldo()">Resetar</button>
-          </div>
-        </div>
-
         <button class="panel-save" onclick="saveSettings()">Salvar configurações</button>
       </div>
     </div>
@@ -1410,26 +1415,6 @@
 
 
 <!-- ═══ CONFIRM MODAL ═══ -->
-<div class="modal-overlay" id="confirm-overlay" onclick="confirmBgClose(event)" style="z-index:70">
-  <div class="modal" style="max-width:380px">
-    <div class="modal-slide" style="min-height:auto;padding:1.6rem 1.8rem 1.2rem">
-      <button class="modal-close" onclick="closeConfirm(false)">✕</button>
-      <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <div class="slide-tag" style="margin:0" id="confirm-tag">// zona de risco</div>
-      </div>
-      <div class="slide-title" style="font-size:1.1rem;margin-bottom:.5rem" id="confirm-title">Resetar saldo virtual?</div>
-      <div class="slide-desc" id="confirm-desc">Isso vai restaurar seu saldo para R$ 10.000,00 e apagar todo o histórico de ordens desta sessão.</div>
-    </div>
-    <div class="modal-footer" style="justify-content:flex-end;gap:.6rem">
-      <button class="btn-ghost" style="font-size:.82rem;padding:.6rem 1.2rem" onclick="closeConfirm(false)">Cancelar</button>
-      <button id="confirm-ok-btn" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--red);color:#fff;font-family:'Instrument Sans',sans-serif;font-size:.82rem;font-weight:600;padding:.6rem 1.2rem;border:none;border-radius:7px;cursor:pointer;transition:opacity .2s" onmouseenter="this.style.opacity='.85'" onmouseleave="this.style.opacity='1'" onclick="closeConfirm(true)">
-        Sim, resetar
-      </button>
-    </div>
-  </div>
-</div>
-
 <!-- ═══ TRADE MODAL (comprar/vender ativo) ═══ -->
 <div class="modal-overlay" id="trade-overlay" onclick="tradeBgClose(event)" style="z-index:75">
   <div class="modal trade-modal-box" style="max-width:420px">
