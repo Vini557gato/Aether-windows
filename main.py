@@ -1244,6 +1244,14 @@ class MainWindow(QMainWindow):
         self.setMouseTracking(True)
         self._refresh_nav_state()
 
+        # Reajuste do layout da página quando a janela muda de tamanho/estado
+        # (janela <-> maximizada <-> tela cheia). Com janela sem moldura, o
+        # QWebEngineView às vezes mantém o viewport antigo e o site fica cortado.
+        self._relayout_timer = QTimer(self)
+        self._relayout_timer.setSingleShot(True)
+        self._relayout_timer.setInterval(60)
+        self._relayout_timer.timeout.connect(self._sync_web_layout)
+
         self._last_theme_colors = None
         self._theme_timer = QTimer(self)
         self._theme_timer.timeout.connect(self._poll_theme)
@@ -1677,7 +1685,30 @@ class MainWindow(QMainWindow):
             self.container.setProperty("maximized", maximized)
             self.container.style().unpolish(self.container)
             self.container.style().polish(self.container)
+            # o Windows anima maximizar/restaurar: sincroniza agora e de novo no fim
+            self._schedule_web_relayout()
+            QTimer.singleShot(250, self._sync_web_layout)
         super().changeEvent(event)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if hasattr(self, "_relayout_timer"):
+            self._schedule_web_relayout()
+
+    def _schedule_web_relayout(self):
+        self._relayout_timer.start()
+
+    def _sync_web_layout(self):
+        """Força o QWebEngineView a ocupar a área atual e o site a recalcular o layout."""
+        layout = self.container.layout()
+        if layout is not None:
+            layout.invalidate()
+            layout.activate()
+        self.web_view.updateGeometry()
+        self.web_view.update()
+        self.web_view.page().runJavaScript(
+            "window.dispatchEvent(new Event('resize'));"
+        )
 
     def showEvent(self, event):
         super().showEvent(event)
