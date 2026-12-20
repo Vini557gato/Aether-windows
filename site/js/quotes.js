@@ -386,9 +386,9 @@ function renderMarketList(){
   body.innerHTML = list.map(a => {
     const d = marketData[a.symbol];
     const color = assetColor(a.symbol);
-    const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? '—' : '...');
+    const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? 'Indisponível' : 'Carregando…');
     const chg = d && d.changePct != null ? d.changePct : null;
-    const chgStr = chg == null ? '—' : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
+    const chgStr = chg == null ? (d?.error ? 'sem dado' : '…') : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
     const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--up)' : 'var(--red)');
     return `
       <tr>
@@ -417,9 +417,9 @@ function renderMarketList(){
     cardsWrap.innerHTML = list.map(a => {
       const d = marketData[a.symbol];
       const color = assetColor(a.symbol);
-      const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? '—' : '...');
+      const price = d && d.price != null ? 'R$ ' + fmt(d.price) : (d?.error ? 'Indisponível' : 'Carregando…');
       const chg = d && d.changePct != null ? d.changePct : null;
-      const chgStr = chg == null ? '—' : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
+      const chgStr = chg == null ? (d?.error ? 'sem dado' : '…') : (chg >= 0 ? '▲ +' : '▼ ') + fmt(Math.abs(chg)) + '%';
       const chgColor = chg == null ? 'var(--sub)' : (chg >= 0 ? 'var(--up)' : 'var(--red)');
       return `
         <div class="market-card">

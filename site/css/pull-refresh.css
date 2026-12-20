@@ -1,0 +1,71 @@
+/* ═══ PUXAR PARA RECARREGAR — bolinha clássica (js/pull-refresh.js) ═══
+   .ae-ptr é um recorte fixo posicionado pelo JS na borda de cima da ÁREA ROLÁVEL que está sendo
+   puxada (não no topo da tela): a bolinha .ae-ptr-b nasce de dentro dessa borda.
+   Duas aparências, seguindo a configuração de vidro do app:
+     • sem vidro  (html.no-glass)   → bolinha sólida na cor do cartão do tema
+     • com vidro  (html.lg-refract) → lente de Liquid Glass (mesma refração/tokens de js/glass.js) */
+
+/* o app rola dentro de contêineres (html/body são overflow:hidden); isto só impede que o
+   navegador tente o próprio "puxar para atualizar" por cima do nosso */
+html, body { overscroll-behavior-y: contain; }
+
+.ae-ptr {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 170px;
+  z-index: 120;
+  pointer-events: none;
+  display: none;
+  overflow: hidden;        /* recorte: a bolinha surge da borda do contêiner */
+}
+.ae-ptr.on { display: block; }
+
+.ae-ptr-b {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 44px; height: 44px;
+  margin-left: -22px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  will-change: transform, opacity;
+  /* sólida (padrão e html.no-glass) */
+  background: var(--card, #131522);
+  border: 1px solid var(--border2, #2a2e47);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .25);
+  color: var(--text, #e9ebf7);
+}
+
+.ae-ptr-svg { display: block; overflow: visible; }
+.ae-ptr-track { fill: none; stroke: currentColor; stroke-opacity: .18; stroke-width: 2.2; }
+.ae-ptr-prog  { fill: none; stroke: rgb(var(--accent-rgb, 0, 229, 122)); stroke-width: 2.4; stroke-linecap: round; }
+.ae-ptr-arrow {
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: center;
+  transition: transform .22s cubic-bezier(.3, 1.4, .5, 1);
+}
+.ae-ptr-b.armed .ae-ptr-arrow { stroke: rgb(var(--accent-rgb, 0, 229, 122)); }
+
+/* recarregando: some a seta, o anel vira um arco girando */
+.ae-ptr-b.loading .ae-ptr-arrow { display: none; }
+.ae-ptr-b.loading .ae-ptr-prog  { stroke-dasharray: 18 45 !important; }
+.ae-ptr-b.loading .ae-ptr-svg   { animation: ae-ptr-spin .75s linear infinite; }
+@keyframes ae-ptr-spin { to { transform: rotate(360deg); } }
+
+/* ── com Liquid Glass: lente com refração (filtro por elemento criado por js/glass.js) ── */
+html.lg-refract .ae-ptr-b {
+  -webkit-backdrop-filter: var(--lg-f, blur(0px)) blur(var(--lg-blur)) brightness(var(--lg-bright)) saturate(var(--lg-sat));
+  backdrop-filter: var(--lg-f, blur(0px)) blur(var(--lg-blur)) brightness(var(--lg-bright)) saturate(var(--lg-sat));
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--lg-tint-top)), rgba(255, 255, 255, var(--lg-tint-bot)));
+  border-color: transparent;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .25), 0 -10px 25px inset rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+body.theme-light.lg-refract .ae-ptr-b,
+html.lg-refract body.theme-light .ae-ptr-b {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ae-ptr-arrow { transition: none; }
+}

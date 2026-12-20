@@ -23,8 +23,8 @@
 // ║  o menu "Sobre" (js/about.js) e o console do navegador (main.js) leem  ║
 // ║  direto daqui. Não crie outro número de versão em outro arquivo.       ║
 // ╚══════════════════════════════════════════════════════════════════════╝
-const APP_VERSION = '3.4.3-release';
-const APP_VERSION_DATE = '2026-12-13';       // AAAA-MM-DD — data desta versão, sempre atualizar junto
+const APP_VERSION = '3.6.3-release';
+const APP_VERSION_DATE = '2026-12-19';       // AAAA-MM-DD — data desta versão, sempre atualizar junto
 // Versão dos Termos/Privacidade que o usuário precisa aceitar. Mude esta data quando os textos mudarem
 // de forma relevante: todos terão que aceitar de novo no próximo acesso.
 const TERMS_VERSION = '2026-10-03';
