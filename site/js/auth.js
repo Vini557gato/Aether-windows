@@ -383,8 +383,8 @@ async function logOut(){
   const menuName = document.getElementById('menu-name');
   const menuEmail = document.getElementById('menu-email');
   const menuAv = document.getElementById('menu-avatar-lg');
-  if(menuName)  menuName.textContent  = 'Visitante';
-  if(menuEmail) menuEmail.textContent = '—';
+  if(menuName)  menuName.textContent  = 'Convidado';
+  if(menuEmail) menuEmail.textContent = 'Entre para salvar seu progresso';
   if(menuAv)    menuAv.textContent    = '--';
   document.getElementById('auth-email').value = '';
   document.getElementById('auth-pass').value  = '';

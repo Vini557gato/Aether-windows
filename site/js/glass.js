@@ -75,7 +75,8 @@
     { sel: '.version-badge', key: 'badge', radius: 999, bezel: 12, depth: 9 },
     { sel: '.fb-launcher',   key: 'fab',   radius: 999, bezel: 18, depth: 12 },
     { sel: '.eng-toast',     key: 'toast', radius: 999, bezel: 12, depth: 9 },
-    { sel: '.lp-float',      key: 'card',  radius: 16,  bezel: 18, depth: 12 }
+    { sel: '.lp-float',      key: 'card',  radius: 16,  bezel: 18, depth: 12 },
+    { sel: '.ae-ptr-b',      key: 'ptr',   radius: 999, bezel: 14, depth: 10 }   // bolinha de puxar para recarregar (js/pull-refresh.js)
   ];
   TARGETS.forEach(function (t) { var o = OVR[t.key]; if (o) for (var k in o) t[k] = o[k]; });
 

@@ -1,7 +1,7 @@
 # AetherTrade Desktop Shell — v20
 
 Janela nativa Windows (PyQt6) que carrega os arquivos locais do AetherTrade num
-`QWebEngineView` (Chromium embutido). Site embutido: **release 3.4.3**.
+`QWebEngineView` (Chromium embutido). Site embutido: **release 3.6.3**.
 
 O app desktop tem uma entrada própria para login e cadastro; a landing pública
 do site fica apenas no navegador. Google e GitHub autenticam no navegador
